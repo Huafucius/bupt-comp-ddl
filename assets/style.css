@@ -300,6 +300,8 @@ main { padding-top: 20px; padding-bottom: 56px; }
 .ddl-box.urgent { background: var(--urgent-soft); border-color: rgba(220, 38, 38, 0.3); }
 .ddl-box.estimated { background: var(--estimated-soft); border-color: rgba(217, 119, 6, 0.25); }
 .ddl-box.closed-season { background: var(--closed-soft); }
+.ddl-box.inactive { background: var(--closed-soft); border-style: dashed; opacity: 0.9; }
+.card.card-inactive { opacity: 0.82; }
 
 .ddl-label { font-size: 12px; color: var(--text-2); font-weight: 600; }
 .ddl-date { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }

@@ -1,6 +1,6 @@
 const TIER_RANK = { "S": 5, "A+": 4, "A": 3, "B+": 2, "B": 1 };
 const TIER_CLASS = { "S": "tier-S", "A+": "tier-Ap", "A": "tier-A", "B+": "tier-Bp", "B": "tier-B" };
-const AWARD_LABELS = { special: "特等", first: "一等", second: "二等", third: "三等" };
+const AWARD_LABELS = { special: "特等", first: "一等", second: "二等", third: "三等", awarded: "获奖", selected: "入选", oPrize: "O奖" };
 const TIMELINE_MONTHS = [
   "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05",
   "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12"
@@ -53,7 +53,7 @@ function formatAwards(tierObj, comp, teamSize) {
     return tierObj.customRule;
   }
   const parts = [];
-  for (const key of ["special", "first", "second", "third"]) {
+  for (const key of ["special", "first", "second", "third", "awarded", "selected", "oPrize"]) {
     if (tierObj.awards && tierObj.awards[key] != null) {
       const s = calcTeamPerPerson(tierObj.awards[key], teamSize, comp, tierObj);
       parts.push(`${AWARD_LABELS[key]} ${formatScore(s)}`);
@@ -86,6 +86,15 @@ function getCountdownInfo(comp, nowMs) {
       tag: isUrgent ? "即将截稿 · 已官宣" : "已官宣确切时间",
       diff,
       isUrgent
+    };
+  }
+  if (comp.dateStatus === "inactive") {
+    return {
+      boxClass: "inactive",
+      main: "近年无赛",
+      tag: "疑似停办 · 勿作主力",
+      diff: Number.MAX_SAFE_INTEGER,
+      isUrgent: false
     };
   }
   if (comp.dateStatus === "closed-season") {
@@ -152,7 +161,8 @@ function getFilteredList() {
       const diff = new Date(comp.nextDeadline).getTime() - nowMs;
       if (state.status === "confirmed" && comp.dateStatus !== "confirmed") return false;
       if (state.status === "estimated" && comp.dateStatus !== "estimated") return false;
-      if (state.status === "soon90" && !(diff > 0 && diff <= 90 * 86400000)) return false;
+      if (state.status === "inactive" && comp.dateStatus !== "inactive") return false;
+      if (state.status === "soon90" && !(comp.dateStatus !== "inactive" && diff > 0 && diff <= 90 * 86400000)) return false;
       if (state.status === "fav" && !state.favorites.has(comp.id)) return false;
 
       if (q) {
@@ -173,7 +183,10 @@ function getFilteredList() {
     if (state.sort === "name") {
       return a.comp.name.localeCompare(b.comp.name, "zh-CN");
     }
-    // Default: active confirmed first if within 60 days, then ascending deadline
+    // Inactive always last in deadline sort
+    const aInact = a.comp.dateStatus === "inactive" ? 1 : 0;
+    const bInact = b.comp.dateStatus === "inactive" ? 1 : 0;
+    if (aInact !== bInact) return aInact - bInact;
     const da = new Date(a.comp.nextDeadline).getTime() - nowMs;
     const db = new Date(b.comp.nextDeadline).getTime() - nowMs;
     const aPast = da <= 0 ? 1 : 0;
@@ -208,6 +221,7 @@ function renderKPIs() {
   const inScope = state.competitions.filter(c => getEffectiveEntry(c) !== null);
   const confirmed = inScope.filter(c => c.dateStatus === "confirmed" && new Date(c.nextDeadline).getTime() > nowMs).length;
   const soon90 = inScope.filter(c => {
+    if (c.dateStatus === "inactive") return false;
     const d = new Date(c.nextDeadline).getTime() - nowMs;
     return d > 0 && d <= 90 * 86400000;
   }).length;
@@ -259,7 +273,7 @@ function renderCards(list) {
       : comp.prevSchedule;
 
     return `
-      <article class="card ${cd.isUrgent ? "card-urgent" : ""}" data-id="${comp.id}">
+      <article class="card ${cd.isUrgent ? "card-urgent" : ""} ${comp.dateStatus === "inactive" ? "card-inactive" : ""}" data-id="${comp.id}">
         <div class="card-head">
           <div class="badges">
             ${topTiers.join("")}

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
 VALID_TIERS = {"S", "A+", "A", "B+", "B"}
-VALID_STATUSES = {"confirmed", "estimated", "closed-season"}
+VALID_STATUSES = {"confirmed", "estimated", "closed-season", "inactive"}
 REQUIRED_COMP_FIELDS = {
     "id",
     "name",

@@ -188,10 +188,9 @@
         {
           "tier": "A+",
           "scope": "国创年会展示",
-          "customRule": "获奖认定2.5分，成功入选认定2分",
           "awards": {
-            "first": 2.5,
-            "second": 2.0
+            "awarded": 2.5,
+            "selected": 2.0
           }
         }
       ]
@@ -337,12 +336,7 @@
         {
           "tier": "B+",
           "scope": "北京市成果展",
-          "customRule": "视举办竞赛当年奖项设置情况而定（B+上限1.5分）",
-          "awards": {
-            "first": 1.5,
-            "second": 1.0,
-            "third": 0.5
-          }
+          "customRule": "视举办竞赛当年奖项设置情况而定（B+上限1.5分）"
         }
       ]
     },
@@ -407,7 +401,7 @@
       "tiers": [
         {
           "tier": "A",
-          "scope": "国赛",
+          "scope": "国际赛/总决赛（含0CTF前6名）",
           "awards": {
             "first": 2.0,
             "second": 1.5,
@@ -477,7 +471,7 @@
       "tiers": [
         {
           "tier": "A",
-          "scope": "国赛",
+          "scope": "国赛（注：网安目录仅含嵌入式，不含FPGA单赛）",
           "awards": {
             "first": 2.0,
             "second": 1.5,
@@ -674,9 +668,9 @@
         {
           "tier": "A",
           "scope": "O奖",
-          "customRule": "仅O奖认定2分",
+          "customRule": "仅O奖认定",
           "awards": {
-            "first": 2.0
+            "oPrize": 2.0
           }
         }
       ]

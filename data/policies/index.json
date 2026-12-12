@@ -15,8 +15,8 @@
     },
     {
       "id": "bupt_school_2021",
-      "name": "北邮校级框架（校发51号）",
-      "short": "校级总目录",
+      "name": "校级框架（计院+网安合集）",
+      "short": "校级框架（两院合集）",
       "file": "data/policies/bupt_school_2021.json"
     }
   ]
