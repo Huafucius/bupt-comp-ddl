@@ -37,6 +37,15 @@ const TIMELINE_MONTHS = [
   "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12"
 ];
 
+function loadSavedFavorites() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("bupt_comp_ddl_favs") || "[]");
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
+  }
+}
+
 const state = {
   competitions: [],
   categories: [],
@@ -56,7 +65,7 @@ const state = {
   mobileDetailOpen: false,
   cameFromTimeline: false,
   lastRenderedList: [],
-  favorites: new Set(JSON.parse(localStorage.getItem("bupt_comp_ddl_favs") || "[]"))
+  favorites: loadSavedFavorites()
 };
 
 let toastTimer = null;
@@ -205,8 +214,10 @@ function restoreFromUrl() {
   const view = params.get("view");
   if (view === "timeline" || view === "directory") state.view = view;
   const comp = params.get("comp");
-  if (comp && state.competitions.some(c => c.id === comp)) {
-    state.selectedId = comp;
+  const matchedComp = comp ? state.competitions.find(c => c.id === comp) : null;
+  if (matchedComp) {
+    state.selectedId = matchedComp.id;
+    if (matchedComp.dateStatus === "inactive") state.status = "all-with-inactive";
     if (isMobileLayout()) state.mobileDetailOpen = true;
   }
   syncHeaderTabs();
@@ -295,11 +306,11 @@ function getCountdown(comp, nowMs) {
 
   if (comp.dateStatus === "inactive") return { cls: "inactive", main: "已停办", isUrgent: false };
   if (comp.dateStatus === "confirmed") {
-    if (diff <= 0) return { cls: "closed-season", main: "本轮已截", isUrgent: false };
+    if (diff <= 0) return { cls: "closed-season", main: "本轮已截", isUrgent: false, isPast: true };
     const pad = n => String(n).padStart(2, "0");
     const isUrgent = days <= 10;
     const main = days >= 15 ? `${days}天 ${pad(hours)}h` : `${days}天 ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
-    return { cls: isUrgent ? "urgent" : "confirmed", main, isUrgent };
+    return { cls: isUrgent ? "urgent" : "confirmed", main, isUrgent, isPast: false };
   }
   if (comp.dateStatus === "closed-season") {
     return { cls: "closed-season", main: diff > 0 ? `下季约${days}天` : "本季已截", isUrgent: false };
@@ -443,9 +454,13 @@ function renderListScore(comp, entry) {
     ? (comp.maxTeamSize === 1 ? " (个人独享)" : ` (限${comp.maxTeamSize}人)`)
     : "";
   if (state.policyId === "compare") {
-    const s1 = entry.scs ? `计${entry.scs.highestTier}` : "计无";
-    const s2 = entry.scss ? `网${entry.scss.highestTier}` : "网无";
-    const refEntry = entry.scs || entry.scss;
+    const t1 = entry.scs ? (getDisplayTierObj(entry.scs).tier || entry.scs.highestTier) : null;
+    const t2 = entry.scss ? (getDisplayTierObj(entry.scss).tier || entry.scss.highestTier) : null;
+    const s1 = t1 ? `计${t1}` : "计无";
+    const s2 = t2 ? `网${t2}` : "网无";
+    const refEntry = (state.tier !== "all"
+      ? (entry.scs?.tiers.some(t => t.tier === state.tier) ? entry.scs : entry.scss)
+      : null) || entry.scs || entry.scss;
     const ref = getDisplayTierObj(refEntry);
     return `${s1}/${s2} · ${formatCompactScore(ref, comp, state.teamSize)}${capHint}`;
   }
@@ -480,8 +495,11 @@ function updateFilterUI() {
   document.querySelectorAll("#diff-chips .f-chip").forEach(b => b.classList.toggle("active", b.dataset.diff === state.compareDiff));
   document.querySelectorAll("#toolbar-team-group .tp-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.size) === state.teamSize));
 
-  // Dynamic discipline category chips with counts
-  const inScope = state.competitions.filter(c => getEffectiveEntry(c) !== null && (state.status === "all-with-inactive" || c.dateStatus !== "inactive"));
+  // Dynamic discipline category chips with counts synced to active non-category filters
+  const prevCat = state.category;
+  state.category = "all";
+  const inScope = getFilteredList().map(x => x.comp);
+  state.category = prevCat;
   const catCounts = {};
   for (const c of inScope) catCounts[c.category] = (catCounts[c.category] || 0) + 1;
   document.getElementById("cat-chips").innerHTML = [
@@ -668,6 +686,9 @@ function renderScoreSection(comp) {
     if (comp.id === "ciiic") {
       capNotes.push("国创赛全国金奖按团队排位直认（第1至6名分别为 4 / 3 / 2.5 / 2 分），不适用常规系数；银奖、铜奖及市赛按主力人数折算。");
     }
+    if (comp.id === "c4-contest") {
+      capNotes.push("注：6人主力上限仅适用于团体程序设计天梯赛（10人校队前6名计分），其余4项作品子赛每队上限为5人。");
+    }
   }
   const capNote = capNotes.join(" ");
 
@@ -710,7 +731,7 @@ function renderDetailPane() {
   const mWeb = document.getElementById("mobile-website-btn");
   if (comp.website) {
     mWeb.href = comp.website;
-    mWeb.textContent = "官网 ↗";
+    mWeb.textContent = comp.dateStatus === "inactive" ? "学会 ↗" : "官网 ↗";
     mWeb.classList.remove("hidden");
   } else {
     mWeb.removeAttribute("href");
@@ -726,7 +747,9 @@ function renderDetailPane() {
   `).join("");
 
   const rightBannerAction = comp.dateStatus === "confirmed"
-    ? `<button class="btn-outline" id="detail-ics-btn" type="button" style="height:32px;font-size:13px;">导出日历 (.ics)</button>`
+    ? (cd.isPast
+      ? `<button class="btn-outline" type="button" disabled style="height:32px;font-size:13px;" title="本轮截止时间已过，无法导出日程">本轮已截</button>`
+      : `<button class="btn-outline" id="detail-ics-btn" type="button" style="height:32px;font-size:13px;">导出日历 (.ics)</button>`)
     : `<button class="btn-outline" id="detail-jump-prev" type="button" style="height:32px;font-size:13px;">查看往届日程 ↓</button>`;
 
   const container = document.getElementById("detail-content");
@@ -761,7 +784,7 @@ function renderDetailPane() {
           <button class="btn-outline ${fav ? "faved" : ""}" id="detail-fav-btn" type="button">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
           <button class="btn-outline" id="detail-share-btn" type="button">复制链接</button>
           ${comp.website
-            ? `<a class="btn-primary" href="${esc(comp.website)}" target="_blank" rel="noopener">竞赛官网 ↗</a>`
+            ? `<a class="btn-primary" href="${esc(comp.website)}" target="_blank" rel="noopener">${comp.dateStatus === "inactive" ? "主办学会主页 ↗" : "竞赛官网 ↗"}</a>`
             : `<button class="btn-outline" type="button" disabled title="该赛事已停办且原官网已下线">原官网已下线</button>`}
         </div>
       </div>
@@ -865,9 +888,11 @@ function renderDetailPane() {
     }
   });
   document.getElementById("detail-copy-channel").addEventListener("click", async () => {
-    const text = `${comp.name}\n官网：${comp.website}\n校内报名通道：${comp.buptChannel}`;
+    const lines = [comp.name];
+    if (comp.website) lines.push(`官网：${comp.website}`);
+    lines.push(`校内报名通道：${comp.buptChannel}`);
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(lines.join("\n"));
       showToast("已复制官网与校内报名通道");
     } catch {
       showToast("复制失败，请手动选中复制");
@@ -915,6 +940,7 @@ function extractMilestoneMonths(m) {
 
   const stageText = m.stage || "";
   const isDeadlineLike = /截|提交|交稿|报名|审核|征集/.test(stageText + txt);
+  const isMajorEnd = /决赛|总决赛|公示|区域赛|国赛|市赛/.test(stageText + txt);
   const firstYearMatch = txt.match(/(20\d{2})/);
   let ctxYear = firstYearMatch ? firstYearMatch[1] : null;
   const hitMap = new Map();
@@ -971,10 +997,16 @@ function extractMilestoneMonths(m) {
     const endYm = toYm(end);
 
     if (startYm === endYm) {
-      addHit(startYm, toDayLabel(start), start.d || 32);
+      const lbl = (start.d && end.d && start.d !== end.d)
+        ? `${toDayLabel(start)}至${String(end.d).padStart(2, "0")}`
+        : toDayLabel(start);
+      addHit(startYm, lbl, start.d || 32);
     } else if (!TIMELINE_MONTHS.includes(startYm)) {
       if (TIMELINE_MONTHS.includes(endYm)) {
-        const suffix = end.d ? (isDeadlineLike ? "截止" : "结束") : "";
+        if (endYm > "2026-12") {
+          addHit("2026-12", "进行中", 33, "进行中");
+        }
+        const suffix = isDeadlineLike ? "截止" : "结束";
         addHit(endYm, toDayLabel(end), end.d || 32, suffix);
       }
     } else {
@@ -982,12 +1014,30 @@ function extractMilestoneMonths(m) {
         ? toDayLabel(start)
         : (start.y === end.y ? `${start.m}-${end.m}月` : `${start.m}月起`);
       addHit(startYm, startLabel, start.d || 1);
-      const shouldAddEnd = TIMELINE_MONTHS.includes(endYm) && (end.d !== null || start.y !== end.y || isDeadlineLike);
+      const shouldAddEnd = TIMELINE_MONTHS.includes(endYm) && (end.d !== null || start.y !== end.y || isDeadlineLike || isMajorEnd);
       if (shouldAddEnd) {
         const endLabel = end.d ? toDayLabel(end) : `${end.m}月`;
         const suffix = isDeadlineLike ? "截止" : "结束";
         addHit(endYm, endLabel, end.d || 32, suffix);
       }
+    }
+  }
+
+  // Fallback for valid seasonal 2026-2027 phrases without explicit numeric months
+  if (!hitMap.size) {
+    if (/2026年秋至2027年夏/.test(txt)) {
+      addHit("2026-12", "进行中", 33);
+      addHit("2027-07", "夏季", 32);
+    } else if (/2027年春夏季/.test(txt)) {
+      addHit("2027-05", "春夏季", 32);
+    } else if (/2027年下半年/.test(txt)) {
+      addHit("2027-10", "下半年", 32);
+    } else if (/2027年秋季/.test(txt)) {
+      addHit("2027-10", "秋季", 32);
+    } else if (/2027年春季/.test(txt)) {
+      addHit("2027-04", "春季", 32);
+    } else if (/2027年夏季/.test(txt)) {
+      addHit("2027-07", "夏季", 32);
     }
   }
 
@@ -1105,23 +1155,35 @@ function stepSelection(delta) {
 function downloadICS(comp) {
   const { nextDeadline, nextDeadlineLabel } = getEffectiveDeadlineInfo(comp);
   const dt = new Date(nextDeadline);
+  if (dt.getTime() <= Date.now()) {
+    showToast("本轮截止时间已过，暂不导出历史日程");
+    return;
+  }
   const pad = n => String(n).padStart(2, "0");
   const utc = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+  const escIcs = s => String(s || "")
+    .replaceAll("\\", "\\\\")
+    .replaceAll("\r\n", "\\n")
+    .replaceAll("\n", "\\n")
+    .replaceAll(",", "\\,")
+    .replaceAll(";", "\\;");
   const start = new Date(dt.getTime() - 3600000);
-  const ics = [
+  const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BUPT CompDDL//CN", "BEGIN:VEVENT",
-    `UID:${comp.id}-${state.policyId}-2027@bupt-comp-ddl`,
+    `UID:${comp.id}-${state.policyId}-${dt.getFullYear()}@bupt-comp-ddl`,
     `DTSTAMP:${utc(new Date())}`, `DTSTART:${utc(start)}`, `DTEND:${utc(dt)}`,
-    `SUMMARY:[截止] ${comp.name} - ${nextDeadlineLabel}`,
-    `DESCRIPTION:官网：${comp.website}\\n校内通道：${comp.buptChannel}`,
-    `URL:${comp.website}`, "END:VEVENT", "END:VCALENDAR"
-  ].join("\r\n");
-  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    `SUMMARY:${escIcs(`[截止] ${comp.name} - ${nextDeadlineLabel}`)}`,
+    `DESCRIPTION:${escIcs(`${comp.website ? `官网：${comp.website}\n` : ""}校内通道：${comp.buptChannel}`)}`
+  ];
+  if (comp.website) lines.push(`URL:${comp.website}`);
+  lines.push("END:VEVENT", "END:VCALENDAR");
+  const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = `${comp.id}-deadline.ics`;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
   showToast("已导出日历文件 (.ics)");
 }
 
@@ -1129,7 +1191,9 @@ function toggleFav(id) {
   const adding = !state.favorites.has(id);
   if (adding) state.favorites.add(id);
   else state.favorites.delete(id);
-  localStorage.setItem("bupt_comp_ddl_favs", JSON.stringify([...state.favorites]));
+  try {
+    localStorage.setItem("bupt_comp_ddl_favs", JSON.stringify([...state.favorites]));
+  } catch {}
   render();
   showToast(adding ? "已加入收藏" : "已取消收藏");
 }
@@ -1143,14 +1207,17 @@ function resetFilters() {
   state.search = "";
   state.teamSize = 1;
   document.getElementById("search-input").value = "";
-  syncUrl();
   render();
+  syncUrl();
 }
 
 function openMobileFilterSheet() {
   const body = document.getElementById("filter-sheet-body");
   const isCompare = state.policyId === "compare";
-  const inScope = state.competitions.filter(c => getEffectiveEntry(c) !== null && (state.status === "all-with-inactive" || c.dateStatus !== "inactive"));
+  const prevCat = state.category;
+  state.category = "all";
+  const inScope = getFilteredList().map(x => x.comp);
+  state.category = prevCat;
   const catCounts = {};
   for (const c of inScope) catCounts[c.category] = (catCounts[c.category] || 0) + 1;
 
@@ -1200,8 +1267,12 @@ function openMobileFilterSheet() {
       const btn = e.target.closest("[data-val]");
       if (!btn) return;
       state[grp.dataset.sheetKey] = btn.dataset.val;
-      grp.querySelectorAll(".f-chip").forEach(b => b.classList.toggle("active", b === btn));
       render();
+      if (grp.dataset.sheetKey !== "category") {
+        openMobileFilterSheet();
+      } else {
+        grp.querySelectorAll(".f-chip").forEach(b => b.classList.toggle("active", b === btn));
+      }
     });
   });
 
@@ -1258,8 +1329,8 @@ function bindEvents() {
     if (!btn) return;
     state.policyId = btn.dataset.policy;
     syncHeaderTabs();
-    syncUrl();
     render();
+    syncUrl();
   });
 
   document.getElementById("view-switcher").addEventListener("click", e => {
@@ -1366,6 +1437,14 @@ function bindEvents() {
   document.getElementById("mobile-fav-btn").addEventListener("click", () => {
     if (state.selectedId) toggleFav(state.selectedId);
   });
+  document.getElementById("mobile-share-btn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      showToast("已复制当前赛事直达链接");
+    } catch {
+      showToast("复制失败，请从地址栏复制");
+    }
+  });
 
   document.getElementById("open-rules-btn").addEventListener("click", openRulesModal);
   document.getElementById("close-rules-btn").addEventListener("click", closeRulesModal);
@@ -1376,9 +1455,11 @@ function bindEvents() {
   document.addEventListener("keydown", e => {
     const tag = document.activeElement?.tagName;
     if (e.key === "Escape") {
-      closeRulesModal();
-      closeMobileFilterSheet();
-      if (state.mobileDetailOpen) {
+      if (!document.getElementById("rules-modal-backdrop").classList.contains("hidden")) {
+        closeRulesModal();
+      } else if (!document.getElementById("filter-sheet-backdrop").classList.contains("hidden")) {
+        closeMobileFilterSheet();
+      } else if (state.mobileDetailOpen) {
         state.mobileDetailOpen = false;
         document.getElementById("detail-pane").classList.remove("is-mobile-open");
       }

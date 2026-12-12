@@ -8,7 +8,7 @@
   ],
   "category": "innovation",
   "teamType": "team",
-  "teamSize": "3至5人/队",
+  "teamSize": "团队参赛（每队不超过10人，推免前6名计分）",
   "cycle": "annual",
   "website": "https://www.spb.gov.cn/",
   "buptChannel": "赛事由国家邮政局主办。北京邮电大学由教务处、叶培大创新创业学院统筹，现代邮政学院与智能工程与自动化学院协同组织校内选拔，面向全校本科生开放跨院组队。",
@@ -25,7 +25,7 @@
     "2027-09",
     "2027-12"
   ],
-  "lastVerified": "2026-12-12",
+  "lastVerified": "2026-12-13",
   "notes": "计算机学院认定为A级（国赛一、二、三等奖分别计2.0、1.5、1.0分）；网络空间安全学院2023版细则未收录。2026届学生组按金、银、铜奖评审，12月决赛时间晚于当年推免截止日期。",
   "oneLiner": "邮政特色创新赛事，侧重人工智能调度与物流智能体应用",
   "difficulty": "中",
@@ -58,5 +58,5 @@
   "competeMode": "project",
   "aiRecommend": "AI 常规推荐",
   "aiReason": "计院A级项目作品类赛事，可依托现有课程或科研项目协作推进，结合物流软件方向适宜常规推荐。",
-  "maxTeamSize": 5
+  "maxTeamSize": 6
 }
