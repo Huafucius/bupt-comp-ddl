@@ -1,0 +1,750 @@
+{
+  "id": "scss_2023",
+  "name": "网络空间安全学院（2023修订·沿用）",
+  "fullName": "网络空间安全学院本科生实践活动加分认定实施细则（2023年修订版）",
+  "sourceNote": "依据《网络空间安全学院本科生实践活动加分认定实施细则（2023年修订版）》附表1完整录入（2023年4月24日党政联席会通过，沿用至现行推免）。",
+  "effectiveYear": "2023修订（现行沿用）",
+  "capScore": 4.0,
+  "deadlineRule": "每年8月31日前提交正式公布结果证明材料（以当年推免通知为准）",
+  "teamFormula": "团队总额度 = 个人额度 × (1 + (x - 1) × 0.6)，x <= 6 为主力队员人数，前6名平均分配。",
+  "entries": {
+    "ciiic": {
+      "highestTier": "S",
+      "tiers": [
+        {
+          "tier": "S",
+          "scope": "国赛金奖",
+          "customRule": "排名第1认4分，第2认3分，第3认2.5分，第4至6认2分，第6名后0分（不走常规团队系数）",
+          "maxSolo": 4.0,
+          "noTeamFormula": true
+        },
+        {
+          "tier": "A+",
+          "scope": "国赛银/铜奖",
+          "awards": {
+            "second": 2.5,
+            "third": 2.0
+          }
+        },
+        {
+          "tier": "B+",
+          "scope": "北京赛区",
+          "awards": {
+            "first": 1.5,
+            "second": 1.0,
+            "third": 0.5
+          }
+        }
+      ]
+    },
+    "nuedc": {
+      "highestTier": "S",
+      "tiers": [
+        {
+          "tier": "S",
+          "scope": "国家级一等奖及以上",
+          "awards": {
+            "first": 3.0
+          }
+        },
+        {
+          "tier": "A+",
+          "scope": "国家级二/三等奖（含专项邀请赛）",
+          "awards": {
+            "second": 2.5,
+            "third": 2.0
+          }
+        },
+        {
+          "tier": "B+",
+          "scope": "北京市赛/北京赛区",
+          "awards": {
+            "first": 1.5,
+            "second": 1.0,
+            "third": 0.5
+          }
+        }
+      ]
+    },
+    "icpc": {
+      "highestTier": "S",
+      "tiers": [
+        {
+          "tier": "S",
+          "scope": "世界总决赛",
+          "awards": {
+            "first": 3.0,
+            "second": 2.5,
+            "third": 2.0
+          }
+        },
+        {
+          "tier": "A+",
+          "scope": "亚洲区域赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "cumcm": {
+      "highestTier": "S",
+      "tiers": [
+        {
+          "tier": "S",
+          "scope": "国家级一等奖及以上",
+          "awards": {
+            "first": 3.0
+          }
+        },
+        {
+          "tier": "A+",
+          "scope": "国家级二/三等奖",
+          "awards": {
+            "second": 2.5,
+            "third": 2.0
+          }
+        }
+      ]
+    },
+    "robocon": {
+      "highestTier": "S",
+      "tiers": [
+        {
+          "tier": "S",
+          "scope": "国家级一等奖及以上",
+          "awards": {
+            "first": 3.0
+          }
+        },
+        {
+          "tier": "A+",
+          "scope": "国家级二/三等奖",
+          "awards": {
+            "second": 2.5,
+            "third": 2.0
+          }
+        }
+      ]
+    },
+    "challenge-cup-academic": {
+      "highestTier": "S",
+      "tiers": [
+        {
+          "tier": "S",
+          "scope": "国赛特等奖",
+          "awards": {
+            "special": 3.0
+          }
+        },
+        {
+          "tier": "A+",
+          "scope": "国赛一/二/三等奖（含专项赛）",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        },
+        {
+          "tier": "B+",
+          "scope": "首都挑战杯（含专项赛）",
+          "awards": {
+            "first": 1.5,
+            "second": 1.0,
+            "third": 0.5
+          }
+        }
+      ]
+    },
+    "challenge-cup-startup": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛金/银/铜奖",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        },
+        {
+          "tier": "B+",
+          "scope": "首都创业计划大赛",
+          "awards": {
+            "first": 1.5,
+            "second": 1.0,
+            "third": 0.5
+          }
+        }
+      ]
+    },
+    "dachuang-annual": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国创年会展示",
+          "customRule": "获奖认定2.5分，成功入选认定2分",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0
+          }
+        }
+      ]
+    },
+    "engineering-practice": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "ciciec": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "smartcar": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "sanchuang": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "cupt-physics-exp": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "fltrp": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛（演讲/辩论/写作/阅读）",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "craic": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "triz-innovation": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        }
+      ]
+    },
+    "cmc-math": {
+      "highestTier": "A+",
+      "tiers": [
+        {
+          "tier": "A+",
+          "scope": "全国决赛",
+          "awards": {
+            "first": 2.5,
+            "second": 2.0,
+            "third": 1.5
+          }
+        },
+        {
+          "tier": "A",
+          "scope": "赛区/预赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "bj-dachuang-expo": {
+      "highestTier": "B+",
+      "tiers": [
+        {
+          "tier": "B+",
+          "scope": "北京市成果展",
+          "customRule": "视举办竞赛当年奖项设置情况而定（B+上限1.5分）",
+          "awards": {
+            "first": 1.5,
+            "second": 1.0,
+            "third": 0.5
+          }
+        }
+      ]
+    },
+    "ciscn": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "lanqiao": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "c4-contest": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "ccsp": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "defcon-ctf": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "xctf": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "qiangwangbei": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "ccpc": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "neccs": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "socchina": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "jsjds": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "cnsoftbei": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "dtcup": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "raicom": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "huawei-ict": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "robotcontest": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "21st-century-english": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "wangdingcup": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "chinacodes": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "x-nuca": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "huawei-smart-design": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "iot-contest": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "3s-iot": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "国赛",
+          "awards": {
+            "first": 2.0,
+            "second": 1.5,
+            "third": 1.0
+          }
+        }
+      ]
+    },
+    "mcm-icm": {
+      "highestTier": "A",
+      "tiers": [
+        {
+          "tier": "A",
+          "scope": "O奖",
+          "customRule": "仅O奖认定2分",
+          "awards": {
+            "first": 2.0
+          }
+        }
+      ]
+    },
+    "bj-mcm": {
+      "highestTier": "B",
+      "tiers": [
+        {
+          "tier": "B",
+          "scope": "市赛",
+          "awards": {
+            "first": 1.0,
+            "second": 0.5
+          }
+        }
+      ]
+    },
+    "bj-english-speech": {
+      "highestTier": "B",
+      "tiers": [
+        {
+          "tier": "B",
+          "scope": "市赛",
+          "awards": {
+            "first": 1.0,
+            "second": 0.5
+          }
+        }
+      ]
+    },
+    "regional-physics": {
+      "highestTier": "B",
+      "tiers": [
+        {
+          "tier": "B",
+          "scope": "市赛",
+          "awards": {
+            "first": 1.0,
+            "second": 0.5
+          }
+        }
+      ]
+    },
+    "bj-cac": {
+      "highestTier": "B",
+      "tiers": [
+        {
+          "tier": "B",
+          "scope": "市赛",
+          "awards": {
+            "first": 1.0,
+            "second": 0.5
+          }
+        }
+      ]
+    },
+    "bj-robot": {
+      "highestTier": "B",
+      "tiers": [
+        {
+          "tier": "B",
+          "scope": "市赛",
+          "awards": {
+            "first": 1.0,
+            "second": 0.5
+          }
+        }
+      ]
+    }
+  }
+}

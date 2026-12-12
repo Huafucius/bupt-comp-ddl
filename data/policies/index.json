@@ -1,0 +1,23 @@
+{
+  "defaultPolicy": "scs_2026",
+  "policies": [
+    {
+      "id": "scs_2026",
+      "name": "计算机学院（2026推免）",
+      "short": "计算机学院",
+      "file": "data/policies/scs_2026.json"
+    },
+    {
+      "id": "scss_2023",
+      "name": "网络空间安全学院（现行）",
+      "short": "网安学院",
+      "file": "data/policies/scss_2023.json"
+    },
+    {
+      "id": "bupt_school_2021",
+      "name": "北邮校级框架（校发51号）",
+      "short": "校级总目录",
+      "file": "data/policies/bupt_school_2021.json"
+    }
+  ]
+}

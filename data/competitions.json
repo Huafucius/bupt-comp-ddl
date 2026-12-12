@@ -1,0 +1,1694 @@
+{
+  "meta": {
+    "schemaVersion": "1.0",
+    "lastUpdated": "2026-12-12",
+    "maintainer": "Huafucius (BUPT)",
+    "totalCompetitions": 57,
+    "categories": [
+      {
+        "id": "ai-software",
+        "label": "AI与软件工程"
+      },
+      {
+        "id": "cybersec",
+        "label": "网安与密码"
+      },
+      {
+        "id": "innovation",
+        "label": "创新创业"
+      },
+      {
+        "id": "algorithm",
+        "label": "算法与编程"
+      },
+      {
+        "id": "hardware",
+        "label": "硬件与嵌入式"
+      },
+      {
+        "id": "robotics",
+        "label": "机器人与智能车"
+      },
+      {
+        "id": "math-science",
+        "label": "数模与基础学科"
+      },
+      {
+        "id": "english-misc",
+        "label": "英语与综合"
+      }
+    ]
+  },
+  "competitions": [
+    {
+      "id": "ciiic",
+      "name": "中国国际大学生创新大赛",
+      "shortName": "国创赛",
+      "aliases": [
+        "互联网+",
+        "中国国际“互联网+”大学生创新创业大赛",
+        "国创"
+      ],
+      "category": "innovation",
+      "teamType": "team",
+      "teamSize": "3-15人（前6名计推免加分）",
+      "cycle": "annual",
+      "website": "https://cy.ncss.cn/",
+      "buptChannel": "北邮校赛通过“鸿雁杯”学生创新大赛（通常3月上旬启动）选拔推荐，随后在全国大学生创业服务网网报。",
+      "deliverable": "项目计划书 + 路演PPT + 成果佐证（原型/专利/论文/公司运营）",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-03-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计北邮“鸿雁杯”校赛启动/报名（3-4月）",
+      "timeline2027": "校赛(鸿雁杯)：预计2027年3-5月；全国网报：预计2027年8-9月；市赛：8-10月；国赛总决赛：10-11月",
+      "prevSchedule": "2026届：北邮鸿雁杯3月11日启动，全国网报约8-9月，北京赛区决赛10月下旬",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-08",
+        "2027-09",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "国金团队按排位赋分（第1名4分、第2名3分、第3名2.5分、第4至6名2分、第6名后0分），不适用常规团队系数。"
+    },
+    {
+      "id": "challenge-cup-academic",
+      "name": "“挑战杯”全国大学生课外学术科技作品竞赛（大挑）",
+      "shortName": "大挑",
+      "aliases": [
+        "挑战杯大挑",
+        "首都挑战杯",
+        "课外学术科技作品竞赛"
+      ],
+      "category": "innovation",
+      "teamType": "both",
+      "teamSize": "个人或集体（原则上<=8人，前6名计分）",
+      "cycle": "biennial-odd",
+      "website": "https://www.tiaozhanbei.net/",
+      "buptChannel": "由所在学院团委汇总报校团委（不接受个人直投）。计算机学院一轮截止12月19日12:00（scs_kcsj@163.com）；网安学院一轮截止12月19日20:00（2010815248@bupt.cn）。",
+      "deliverable": "作品申报书 + 成员表 + 重点项目统计表 + 正文（论文/调查报告/科发说明书）及实物或模型",
+      "dateStatus": "confirmed",
+      "nextDeadline": "2026-12-19T12:00:00+08:00",
+      "nextDeadlineLabel": "校内第一轮遴选截止（计算机12:00 / 网安20:00）",
+      "timeline2027": "一轮校内遴选：2026年12月19日截；二轮遴选：2027年2月；校终评(选15项)：2027年3月上旬；首都赛：4-6月；国赛：下半年",
+      "prevSchedule": "两年一届（奇数年为大挑），2027年为第二十届主赛年",
+      "months": [
+        "2026-12",
+        "2027-02",
+        "2027-03",
+        "2027-04",
+        "2027-05"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "仅2025年6月1日后完成的课外成果可报；自科论文限本科生；科发类须有实物/模型；严禁AI代写及毕设/课设复用。"
+    },
+    {
+      "id": "challenge-cup-startup",
+      "name": "“挑战杯”中国大学生创业计划竞赛（小挑）",
+      "shortName": "小挑",
+      "aliases": [
+        "挑战杯小挑",
+        "创业计划大赛",
+        "青创北京"
+      ],
+      "category": "innovation",
+      "teamType": "team",
+      "teamSize": "团队（通常<=10人，前6名计分）",
+      "cycle": "biennial-even",
+      "website": "https://www.tiaozhanbei.net/",
+      "buptChannel": "偶数年举办（下一届为2028年），北邮通常在前一年11月下旬启动校内第一轮遴选。",
+      "deliverable": "创业计划书 + 商业模式与实践成果 + 路演答辩",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-11-25T23:59:59+08:00",
+      "nextDeadlineLabel": "预计2028届校内首轮启动（2027年11月下旬）",
+      "timeline2027": "2027年为大挑主赛年，小挑预计2027年11月下旬启动2028届校内首轮遴选",
+      "prevSchedule": "2026届：2025年11月25日校内一轮启动，2026年1月二轮，2026年5月23-24日北京决赛",
+      "months": [
+        "2027-11",
+        "2027-12"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "与大挑奇偶年交替举办；2027年大一大二同学可先为2028届小挑做项目沉淀。"
+    },
+    {
+      "id": "nuedc",
+      "name": "全国大学生电子设计竞赛",
+      "shortName": "电赛",
+      "aliases": [
+        "NUEDC",
+        "电子设计竞赛",
+        "北京市大学生电子设计竞赛"
+      ],
+      "category": "hardware",
+      "teamType": "team",
+      "teamSize": "3人/队",
+      "cycle": "biennial-odd",
+      "website": "http://nuedc.xjtu.edu.cn/",
+      "buptChannel": "奇数年为全国赛（2027年正是国赛年！），偶数年为北京市赛。北邮由电子院/叶培大双创学院在春季组织校内选拔与培训。",
+      "deliverable": "4天3夜封闭完成硬件电路实物制作 + 设计报告 + 现场测评",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计2027国赛校内选拔与报名截止（5月）",
+      "timeline2027": "校内选拔与报名：预计2027年3-5月；全国正式赛：2027年7月底-8月初；国奖测评：8月",
+      "prevSchedule": "2025届全国赛于春季报名、7月底8月初开赛；2027年为新一届全国赛年",
+      "months": [
+        "2027-04",
+        "2027-05",
+        "2027-07",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "2027年为国赛奇数年，国一认定S级（3分），国二/三A+级，北京赛区B+级。"
+    },
+    {
+      "id": "icpc",
+      "name": "国际大学生程序设计竞赛（ICPC）",
+      "shortName": "ICPC",
+      "aliases": [
+        "ACM-ICPC",
+        "ICPC亚洲区域赛",
+        "ICPC世界总决赛"
+      ],
+      "category": "algorithm",
+      "teamType": "team",
+      "teamSize": "3人/队",
+      "cycle": "annual",
+      "website": "https://icpc.global/",
+      "buptChannel": "需先参加北邮ACM集训队选拔及校程序设计竞赛（通常9月校赛+网络预选赛），由校教练统一在ICPC系统注册。",
+      "deliverable": "5小时现场算法编程解题（3人共用1台机）",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-09-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计2027赛季网络预选赛/区域赛报名（9月）",
+      "timeline2027": "网络预选赛：预计2027年9月；亚洲区域赛各分站：2027年10-12月；EC-Final：次年初",
+      "prevSchedule": "常规每年9月网络赛，10-12月分站赛",
+      "months": [
+        "2027-09",
+        "2027-10",
+        "2027-11",
+        "2027-12"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "世界总决赛为S级，亚洲区域赛金/银/铜对应A+级（2.5/2/1.5分）。"
+    },
+    {
+      "id": "cumcm",
+      "name": "全国大学生数学建模竞赛",
+      "shortName": "国赛数模",
+      "aliases": [
+        "CUMCM",
+        "高教社杯",
+        "数学建模国赛"
+      ],
+      "category": "math-science",
+      "teamType": "team",
+      "teamSize": "3人/队",
+      "cycle": "annual",
+      "website": "http://www.mcm.edu.cn/",
+      "buptChannel": "北邮由理学院/数学科学学院在6-7月发校内报名通知（通常需参加校内暑期培训或选拔），统一导入全国系统。",
+      "deliverable": "3天连续建模求解 + 完整中文学术论文 + 代码附件",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-07-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计北邮校内/北京赛区报名截止（7月底）",
+      "timeline2027": "校内报名：预计2027年6-7月；正式比赛：2027年9月上中旬（周四至周日）；成绩公布：11月",
+      "prevSchedule": "2026届于6-7月报名，9月10日开赛",
+      "months": [
+        "2027-06",
+        "2027-07",
+        "2027-09"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "国一为S级（3分），国二/三为A+级；北京赛区对应“北京市大学生数学建模与计算机应用竞赛”（网安B级）。"
+    },
+    {
+      "id": "robocon",
+      "name": "全国大学生机器人大赛（RoboCon）",
+      "shortName": "RoboCon",
+      "aliases": [
+        "全国大学生机器人大赛",
+        "ABU Robocon"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "大型工程战队（前6名主力计分）",
+      "cycle": "annual",
+      "website": "https://www.robocon.org.cn/",
+      "buptChannel": "通常依托北邮校级机器人战队（如北邮机器人队/自动化与机电相关基地）提前一年招新备赛。",
+      "deliverable": "按当年主题自主研发对抗/竞技实体机器人并现场比赛",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计2027赛季战队报名与规则确认（5月）",
+      "timeline2027": "校内招新与研发：跨学年持续；赛会报名：预计2027年4-5月；全国总决赛：7月前后",
+      "prevSchedule": "常规5-6月完成正式报名与检录，暑期全国赛",
+      "months": [
+        "2027-04",
+        "2027-05",
+        "2027-07"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "国一认定S级（3分），国二/三认定A+级，硬件机械电控综合投入较大。"
+    },
+    {
+      "id": "dachuang-annual",
+      "name": "全国大学生创新创业训练计划年会展示（含成功入选）",
+      "shortName": "国创年会",
+      "aliases": [
+        "大创年会",
+        "国创计划年会"
+      ],
+      "category": "innovation",
+      "teamType": "team",
+      "teamSize": "大创项目核心成员（<=5人）",
+      "cycle": "annual",
+      "website": "https://www.gjcxcy.cn/",
+      "buptChannel": "不直接开放个人报名，须先获批北邮国家级大创项目（每年5月立项）并结题优秀，由学校在每年秋季择优推荐参评。",
+      "deliverable": "国家级大创结题学术论文 / 改革成果展示项目 / 创业推介项目",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-31T23:59:59+08:00",
+      "nextDeadlineLabel": "前置门槛：2027年北邮大创立项申报（约5月）",
+      "timeline2027": "北邮大创立项：预计2027年5月；结题优秀推荐国创年会：9-11月；年会展示：年底",
+      "prevSchedule": "2026年北邮大创立项通知于5月20日发布，国创年会推荐集中在9-11月",
+      "months": [
+        "2027-05",
+        "2027-09",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "高性价比A+级：成功入选国创年会即认2分，年会获奖认2.5分；北京市大创成果展为B+级。"
+    },
+    {
+      "id": "engineering-practice",
+      "name": "中国大学生工程实践与创新能力大赛",
+      "shortName": "工创赛",
+      "aliases": [
+        "工程训练综合能力竞赛",
+        "工创大赛"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "3-4人/队",
+      "cycle": "biennial-odd",
+      "website": "http://www.qyyyfz.com/",
+      "buptChannel": "奇数年举办全国总决赛（2027年为国赛年），关注北邮教务部/叶培大创新创业学院校赛选拔通知。",
+      "deliverable": "工程实物制作（智能物流/生活垃圾分类等）或企业运营虚拟仿真",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-03-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计校赛/省赛报名（2027年2-3月）",
+      "timeline2027": "校赛选拔：2026年底-2027年3月；市赛：3-4月；全国总决赛：5-6月",
+      "prevSchedule": "两年一届奇数年国赛，含新能源车、智能+、虚拟仿真等赛道",
+      "months": [
+        "2027-02",
+        "2027-03",
+        "2027-04",
+        "2027-05"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "A+级赛事，2027年恰逢国赛举办年。"
+    },
+    {
+      "id": "ciciec",
+      "name": "全国大学生集成电路创新创业大赛",
+      "shortName": "集创赛",
+      "aliases": [
+        "CIEC",
+        "集成电路创新创业大赛"
+      ],
+      "category": "hardware",
+      "teamType": "team",
+      "teamSize": "1-3人/队",
+      "cycle": "annual",
+      "website": "https://univ.ciciec.com/",
+      "buptChannel": "官网直接组队报名（同步关注北邮集成电路学院/电子院/教务部转发通知）。",
+      "deliverable": "IC设计/FPGA/算法与系统实现方案 + 仿真验证与答辩",
+      "dateStatus": "confirmed",
+      "nextDeadline": "2027-03-05T23:59:59+08:00",
+      "nextDeadlineLabel": "第十一届预计/常规报名截止（3月上旬）",
+      "timeline2027": "报名：2026年12月-2027年3月5日；初赛交稿：4月上旬；分赛区：7月；全国总决赛：8月",
+      "prevSchedule": "常规上年12月启动至次年3月5日截报，4月初赛交稿",
+      "months": [
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03",
+        "2027-04"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "A+级重磅赛事，含多个企业命题赛道，计算机/网安偏硬件安全、AI芯片架构方向同样可报。"
+    },
+    {
+      "id": "smartcar",
+      "name": "全国大学生智能汽车竞赛",
+      "shortName": "智能车",
+      "aliases": [
+        "智能汽车竞赛",
+        "恩智浦杯"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "3-5人/队",
+      "cycle": "annual",
+      "website": "https://www.smartcar.zone/",
+      "buptChannel": "依托北邮智能车队（计算机学院9月有新生宣讲会，wbnewsid=142489）校内选拔后官网统一注册。",
+      "deliverable": "自主寻迹/视觉/电磁/室外无人车硬件组装与控制算法调优",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-04-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计官网队伍注册截止（3-4月）",
+      "timeline2027": "校队选拔与研发：2026年11月-2027年4月；分赛区比赛：7月；全国总决赛：8月",
+      "prevSchedule": "上年11月发布新赛季规则，次年3-4月正式网报，7月分赛区、8月国赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-07",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "A+级老牌硬核赛事，北邮传统强项。"
+    },
+    {
+      "id": "sanchuang",
+      "name": "全国大学生电子商务“创新、创意及创业”挑战赛",
+      "shortName": "三创赛",
+      "aliases": [
+        "电子商务三创赛",
+        "3chuang"
+      ],
+      "category": "innovation",
+      "teamType": "team",
+      "teamSize": "3-5人/队（每人可报1常规+1实战）",
+      "cycle": "annual",
+      "website": "https://www.3chuang.net/",
+      "buptChannel": "北邮校赛正在报名（wbnewsid=143452）：2027年3月31日前将电子稿与报名表发 buptecc@163.com，并同步在 3chuang.net 注册；QQ群 328039588 / 584484834。",
+      "deliverable": "创新创业策划书/实战方案 + 校赛答辩PPT",
+      "dateStatus": "confirmed",
+      "nextDeadline": "2027-03-31T23:59:59+08:00",
+      "nextDeadlineLabel": "北邮校赛作品电子稿与报名表提交截止",
+      "timeline2027": "报名与备赛：2026年11月-2027年3月31日；北邮校决赛：2027年4月15日；市赛：5-6月；国赛：7月",
+      "prevSchedule": "第16届北邮获2项全国特等奖、1项国一、3项国二",
+      "months": [
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03",
+        "2027-04"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "A+级高性价比赛事（国一2.5/国二2/国三1.5），当前正在报名，周期充裕，极适合AI+电商/产品团队。"
+    },
+    {
+      "id": "cupt-physics-exp",
+      "name": "全国大学生物理实验竞赛",
+      "shortName": "物理实验赛",
+      "aliases": [
+        "CUPET",
+        "大学生物理实验竞赛"
+      ],
+      "category": "math-science",
+      "teamType": "team",
+      "teamSize": "3-5人/队（创新赛）",
+      "cycle": "annual",
+      "website": "http://wlsycx.moocollege.com/",
+      "buptChannel": "由北邮物理科学与技术学院组织校内选拔后统一推荐至官网平台。",
+      "deliverable": "物理实验创新作品/讲课视频/论文报告（创新赛）或现场实验（教学赛）",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计创新赛校内选拔与预报名（5月）",
+      "timeline2027": "教学赛报名：3-4月；创新赛预报名：5月，正式提交：9月，决赛：11月",
+      "prevSchedule": "2026年第12届创新赛北邮获佳绩（2026-12-08新闻报道）",
+      "months": [
+        "2027-04",
+        "2027-05",
+        "2027-09"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "A+级基础学科竞赛，适合对物理实验/光学/传感器有兴趣的本科生。"
+    },
+    {
+      "id": "fltrp",
+      "name": "“外研社·国才杯”全国大学生英语系列赛",
+      "shortName": "外研社英语",
+      "aliases": [
+        "理解当代中国",
+        "国才杯",
+        "外研社英语演讲辩论写作阅读"
+      ],
+      "category": "english-misc",
+      "teamType": "individual",
+      "teamSize": "个人（辩论赛2人）",
+      "cycle": "annual",
+      "website": "https://ucc.fltrp.com/",
+      "buptChannel": "每年9月下旬由北邮人文学院/教务部发布校赛报名通知，官网注册参加北邮校赛。",
+      "deliverable": "英语综合能力/演讲/写作/阅读/笔译/口译现场或机考竞技",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-10-10T23:59:59+08:00",
+      "nextDeadlineLabel": "预计2027校赛网报截止（10月上中旬）",
+      "timeline2027": "官网注册与校赛：预计2027年9-10月；省赛：10-11月；国赛：11-12月",
+      "prevSchedule": "2025/2026届均于9月底发校内通知，10月校赛，11-12月国赛",
+      "months": [
+        "2027-09",
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "A+级英语赛道（含演讲/辩论/写作/阅读），2027年同步开设隔年举办的英语口译赛项。"
+    },
+    {
+      "id": "craic",
+      "name": "中国机器人及人工智能大赛",
+      "shortName": "CRAIC",
+      "aliases": [
+        "机器人及人工智能大赛",
+        "CAAI机器人"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "1-3人/队",
+      "cycle": "annual",
+      "website": "https://www.caairobot.com/",
+      "buptChannel": "每年4月中旬北邮教务部发布校内组织报名通知（2026年为4月17日，wbnewsid=138749），同步官网注册。",
+      "deliverable": "AI创新作品/大模型应用/机器人算法仿真或实物竞技",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计官网与校内报名截止（4-5月）",
+      "timeline2027": "报名：预计2027年3-5月；北京省赛：6月；全国总决赛：8月",
+      "prevSchedule": "2026年第28届北邮4月17日发通知，6月省赛，8月国赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-06"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "极高性价比A+级！包含纯软件/AI创新与大模型应用赛道，无需重硬件也能冲A+级加分。"
+    },
+    {
+      "id": "triz-innovation",
+      "name": "全国大学生创新方法应用大赛",
+      "shortName": "创新方法赛",
+      "aliases": [
+        "TRIZ大赛",
+        "创新方法应用大赛"
+      ],
+      "category": "innovation",
+      "teamType": "team",
+      "teamSize": "3-5人/队",
+      "cycle": "annual",
+      "website": "https://www.chinatriz.org/",
+      "buptChannel": "关注中国创新方法大赛组委会及北京市科协/北邮叶培大创新创业学院夏季通知。",
+      "deliverable": "基于TRIZ等创新方法解决工程/技术难题的方案报告与答辩",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-08-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计区域赛/国赛报名（6-8月）",
+      "timeline2027": "动员与报名：预计2027年6-8月；省赛：9-10月；国赛：11月",
+      "prevSchedule": "往届集中于夏季报名、秋季赛",
+      "months": [
+        "2027-06",
+        "2027-07",
+        "2027-08",
+        "2027-09"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "A+级相对小众赛道，竞争烈度低于国创赛/挑战杯。"
+    },
+    {
+      "id": "cmc-math",
+      "name": "全国大学生数学竞赛",
+      "shortName": "全国数竞",
+      "aliases": [
+        "CMC",
+        "全国大学生数学竞赛决赛"
+      ],
+      "category": "math-science",
+      "teamType": "individual",
+      "teamSize": "个人",
+      "cycle": "annual",
+      "website": "http://www.cmathc.cn/",
+      "buptChannel": "每年9月下旬至10月上旬由北邮数学科学学院/教务部统一组织初赛报名。",
+      "deliverable": "闭卷笔试（数学类/非数学类，初赛优异者晋级次年全国决赛）",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-10-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计第19届初赛校内报名截止（10月上中旬）",
+      "timeline2027": "上届决赛：2027年4月；本届初赛报名：2027年9-10月；初赛笔试：2027年11月",
+      "prevSchedule": "每年9-10月报名，11月全国初赛，次年4月全国决赛",
+      "months": [
+        "2027-04",
+        "2027-09",
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "全国决赛获奖认定A+级，赛区/初赛获奖认定A级（需以学院最新推免解释核对初赛/国赛分档）。"
+    },
+    {
+      "id": "bj-dachuang-expo",
+      "name": "北京市大学生科学研究与创业行动计划成果展",
+      "shortName": "北京大创展",
+      "aliases": [
+        "北京市大创成果展"
+      ],
+      "category": "innovation",
+      "teamType": "team",
+      "teamSize": "大创项目成员",
+      "cycle": "annual",
+      "website": "https://win.bupt.edu.cn/",
+      "buptChannel": "由叶培大创新创业学院从北京市级/国家级大创结题优秀项目中择优推荐参展。",
+      "deliverable": "大创学术论文 / 创新展示项目 / 创业成果展板与答辩",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-09-30T23:59:59+08:00",
+      "nextDeadlineLabel": "预计校内遴选推荐参展（秋季）",
+      "timeline2027": "校内大创结题与推优：2027年5-9月；北京市成果展：秋季",
+      "prevSchedule": "依托大创结题推优产生",
+      "months": [
+        "2027-05",
+        "2027-09",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "B+级（全校通用），具体分值视当年奖项设置而定。"
+    },
+    {
+      "id": "swcontest",
+      "name": "全国大学生软件创新大赛",
+      "shortName": "软件创新赛",
+      "aliases": [
+        "示范性软件学院联盟大赛",
+        "软件定义世界"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "1-4名学生 + <=2名指导教师（可跨院）",
+      "cycle": "annual",
+      "website": "https://www.swcontest.com.cn/",
+      "buptChannel": "正在报名（wbnewsid=143911）！由计算机学院组织，官网实名注册报名，免报名费；北邮QQ群：827831422；联系人雷老师 yxlei@bupt.edu.cn。",
+      "deliverable": "命题软件原型系统 + 源码 + 演示视频 + 设计文档（4大AI方向：学习生产力/融入日常/影像/健康）",
+      "dateStatus": "confirmed",
+      "nextDeadline": "2027-01-15T18:00:00+08:00",
+      "nextDeadlineLabel": "第二十届官网报名及初赛作品提交截止",
+      "timeline2027": "报名与初赛交稿：2026-10-30 至 2027-01-15 18:00；区域赛评审：1-4月；全国复赛：4月；全国决赛：5月22-23日",
+      "prevSchedule": "本届已官宣全部精确时间表",
+      "months": [
+        "2026-12",
+        "2027-01",
+        "2027-04",
+        "2027-05"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（注意网安学院2023版A级未列此项！）。当前正在报名，免费且全AI命题，最适合带计算机本科生冲刺。"
+    },
+    {
+      "id": "lanqiao",
+      "name": "蓝桥杯全国软件和信息技术专业人才大赛",
+      "shortName": "蓝桥杯",
+      "aliases": [
+        "蓝桥杯软件赛",
+        "蓝桥杯大赛"
+      ],
+      "category": "algorithm",
+      "teamType": "individual",
+      "teamSize": "个人（本科报大学A组）",
+      "cycle": "annual",
+      "website": "https://dasai.lanqiao.cn/",
+      "buptChannel": "正在报名（wbnewsid=143391）！官网注册后等北邮管理员审核（最后一批审核为2026年12月17日），审核通过后缴费；西土城/沙河均设考点。",
+      "deliverable": "4小时现场个人编程机试（C/C++、Java、Python、Web应用开发）",
+      "dateStatus": "confirmed",
+      "nextDeadline": "2026-12-18T23:59:59+08:00",
+      "nextDeadlineLabel": "第十八届软件赛报名截止（最后校审12月17日）",
+      "timeline2027": "报名截止：2026-12-18；省赛：2027-04-10（周六9:00-13:00）；全国总决赛：2027年6月中上旬",
+      "prevSchedule": "本届已官宣全部精确时间表",
+      "months": [
+        "2026-12",
+        "2027-04",
+        "2027-06"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级（全国总决赛一/二/三等奖对应2/1.5/1分），低年级大一大二刷算法拿国奖门槛最友好。"
+    },
+    {
+      "id": "c4-contest",
+      "name": "中国高校计算机大赛（5大子赛）",
+      "shortName": "C4高校计算机",
+      "aliases": [
+        "大数据挑战赛",
+        "团体程序设计天梯赛",
+        "移动应用创新赛",
+        "网络技术挑战赛",
+        "人工智能创意赛",
+        "C4"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "3-5人/队（天梯赛10人/校队）",
+      "cycle": "annual",
+      "website": "http://www.c4best.cn/",
+      "buptChannel": "各子赛独立通知（如北邮2026年3月13日发网络技术挑战赛校内通知 wbnewsid=137670），官网及分赛站注册。",
+      "deliverable": "按子赛分：算法天梯机试 / 大数据赛题评测 / 移动App原型 / 网络系统作品 / AI创意应用",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-03-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计天梯赛/移动应用/网络技术子赛春季启动（3-4月）",
+      "timeline2027": "天梯赛：3月报/4月赛；网络技术：3-4月报/6月选拔/8月决赛；移动应用：3月起；大数据：4月热身/6月初赛/8月决赛；AI创意：8月截稿/11月决赛",
+      "prevSchedule": "5个子赛分季开展，贯穿全年3月至11月",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-06",
+        "2027-08",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级王牌矩阵！含大数据挑战赛、天梯赛、移动应用创新赛(appcontest.net)、网络技术挑战赛(net.c4best.cn)、AI创意赛，覆盖几乎全部CS/网安方向。"
+    },
+    {
+      "id": "jsjds",
+      "name": "中国大学生计算机设计大赛",
+      "shortName": "计算机设计赛",
+      "aliases": [
+        "4C",
+        "中国大学生计算机设计大赛"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "1-5人/队",
+      "cycle": "annual",
+      "website": "https://jsjds.blcu.edu.cn/",
+      "buptChannel": "通常每年春季由北邮教务部/计算机学院/数媒学院组织校赛推荐至北京市赛及国赛。",
+      "deliverable": "软件应用与开发 / 大数据应用 / 人工智能应用 / 物联网 / 信息可视化 / 数媒作品",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-04-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计校赛/市赛报名与交稿（3-4月）",
+      "timeline2027": "校赛选拔：预计2027年2-4月；北京市赛：5月；国赛决赛：7-8月",
+      "prevSchedule": "常规1-4月启动校省选拔，4月中下旬交初赛稿，7-8月全国决赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-07",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级，赛道非常全，AI应用/软件开发类极适合带低年级本科生做完整全栈项目。"
+    },
+    {
+      "id": "cnsoftbei",
+      "name": "“中国软件杯”大学生软件设计大赛",
+      "shortName": "中国软件杯",
+      "aliases": [
+        "软件杯",
+        "中国软件杯"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "1-4人/队",
+      "cycle": "annual",
+      "website": "https://www.cnsoftbei.com/",
+      "buptChannel": "官网直接组队报名，选择企业发布的真实产业赛题（无需前置校赛淘汰）。",
+      "deliverable": "按企业命题完成可运行软件系统 + 测试报告 + 演示视频 + 源码",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-07-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计赛题发布(4月)与初赛作品截止(7月中)",
+      "timeline2027": "赛题上线与报名：预计2027年4月中旬；初赛作品截止：7月中旬；全国决赛：8月",
+      "prevSchedule": "往届4月中旬发赛题，7月中旬截初赛，8月南京总决赛",
+      "months": [
+        "2027-04",
+        "2027-05",
+        "2027-06",
+        "2027-07",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级！工信部/教育部主办，企业命题偏工程实战（大模型/Agent/安全/云原生题多），获奖面友好。"
+    },
+    {
+      "id": "fwwb",
+      "name": "中国大学生服务外包创新创业大赛",
+      "shortName": "服创赛",
+      "aliases": [
+        "服务外包大赛",
+        "中国大学生服务外包创新创业大赛"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "1-5人/队",
+      "cycle": "annual",
+      "website": "http://www.fwwb.org.cn/",
+      "buptChannel": "官网直接报名（分企业命题A类与创业实践B类），关注计算机学院春季转发通知。",
+      "deliverable": "软件工程项目方案 + 可运行系统Demo + 商业/应用说明",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-03-20T23:59:59+08:00",
+      "nextDeadlineLabel": "预计官网报名截止（3月中下旬）",
+      "timeline2027": "报名：预计2027年2月中旬-3月20日；初赛作品提交：4-5月；区域赛：6月；国赛决赛：8月",
+      "prevSchedule": "第17届约2月11日至3月20日网报，夏季区域与全国决赛",
+      "months": [
+        "2027-02",
+        "2027-03",
+        "2027-04",
+        "2027-05"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列），企业命题工程导向强，非常适合软件工程/AI项目。"
+    },
+    {
+      "id": "huawei-ict",
+      "name": "华为ICT大赛",
+      "shortName": "华为ICT",
+      "aliases": [
+        "华为ICT大赛",
+        "Huawei ICT Competition"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "3人/队",
+      "cycle": "annual",
+      "website": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest",
+      "buptChannel": "通过华为人才在线官网实名报名（实践赛/创新赛/编程赛/挑战赛）。",
+      "deliverable": "实践赛为理论+实验机考（网络/云/昇腾AI/算力）；创新赛为基于昇腾/鸿蒙/鲲鹏的软硬件作品",
+      "dateStatus": "closed-season",
+      "nextDeadline": "2027-10-31T23:59:59+08:00",
+      "nextDeadlineLabel": "第11届(2026-27)已于2026年10-11月截报；预计第12届2027年9-11月",
+      "timeline2027": "第11届中国总决赛：2027年3-4月；第12届(2027-28赛季)报名：预计2027年9月-11月",
+      "prevSchedule": "第11届于2026-08-31开报，实践赛10-31截、创新/编程赛11-30截",
+      "months": [
+        "2027-09",
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级；当前2026-27赛季刚截报，2027年9月下一赛季务必提前卡点。"
+    },
+    {
+      "id": "huawei-smart-design",
+      "name": "“华为杯”中国大学生智能设计竞赛",
+      "shortName": "华为杯智能设计",
+      "aliases": [
+        "中国大学生智能设计竞赛",
+        "CAAI智能设计"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "1-4人/队",
+      "cycle": "annual",
+      "website": "https://www.caai.cn/",
+      "buptChannel": "关注中国人工智能学会（CAAI）官网公告及北邮人工智能学院/计算机学院春季转发。",
+      "deliverable": "人工智能与智能系统软硬件作品 + 技术报告 + 现场演示答辩",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计官网报名与初赛交稿（4-6月）",
+      "timeline2027": "通知与报名：预计2027年3-5月；初赛评审：6-7月；全国决赛：8月",
+      "prevSchedule": "中国人工智能学会主办，常规春夏季启动报名",
+      "months": [
+        "2027-04",
+        "2027-05",
+        "2027-06",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级，与CAAI系列AI赛事同源，适合大模型/多模态/智能体应用作品。"
+    },
+    {
+      "id": "cloud-computing",
+      "name": "全国高校云计算应用创新大赛",
+      "shortName": "云计算创新赛",
+      "aliases": [
+        "云计算应用创新大赛"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "1-4人/队",
+      "cycle": "annual",
+      "website": "https://www.saikr.com/",
+      "buptChannel": "关注教育部科技发展中心/互联网应用创新开放平台联盟通知及赛氪网报名入口。",
+      "deliverable": "云计算/云原生/分布式系统命题方案或创新作品",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-10-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计报名与初赛提交（6-10月）",
+      "timeline2027": "启动报名：预计2027年6月；初赛作品提交：10-11月；总决赛：年底",
+      "prevSchedule": "往届通常6月启动，10-11月截初赛",
+      "months": [
+        "2027-06",
+        "2027-09",
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列），适合云原生/分布式/算力调度项目。"
+    },
+    {
+      "id": "ciscn",
+      "name": "全国大学生信息安全竞赛（CISCN）",
+      "shortName": "CISCN信安赛",
+      "aliases": [
+        "信息安全竞赛",
+        "信安作品赛",
+        "信安创新实践能力赛",
+        "CISCN"
+      ],
+      "category": "cybersec",
+      "teamType": "team",
+      "teamSize": "1-4人/队",
+      "cycle": "annual",
+      "website": "http://www.ciscn.cn/",
+      "buptChannel": "官网直接组队报名（分作品赛与创新实践能力赛CTF两大赛道），北邮网安学院通常在3-4月同步发动员通知。",
+      "deliverable": "作品赛：网安软硬件原型+论文/报告+现场演示；实践赛：线上CTF初赛+分区赛+全国总决赛AWD/攻防",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-04-30T23:59:59+08:00",
+      "nextDeadlineLabel": "预计2027届官网报名截止（3-4月）",
+      "timeline2027": "报名：预计2027年3-4月；作品赛初赛提交/实践赛初赛：5月；分区赛：6月；全国总决赛：7-8月",
+      "prevSchedule": "往届3-4月报名，5月初赛，7-8月全国总决赛（近年实践赛常与长城杯联办）",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-07",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级且为北邮网安绝对王牌赛事！作品赛尤其适合带低年级本科生出网安+AI安全工程作品。"
+    },
+    {
+      "id": "chinacodes",
+      "name": "全国密码技术竞赛",
+      "shortName": "密码技术赛",
+      "aliases": [
+        "中国密码学会密码竞赛",
+        "密码赛"
+      ],
+      "category": "cybersec",
+      "teamType": "team",
+      "teamSize": "3人/队",
+      "cycle": "annual",
+      "website": "https://www.chinacodes.com.cn/",
+      "buptChannel": "官网报名并关注北邮网安学院6月动员通知（北邮为传统强校与常驻协办/参赛单位）。",
+      "deliverable": "初赛：密码理论与技术线上答题；复赛/决赛：密码应用与协议软硬件作品研发+答辩",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-09-05T23:59:59+08:00",
+      "nextDeadlineLabel": "预计官网报名截止与初赛（6月启动，9月初截）",
+      "timeline2027": "通知与报名：预计2027年6-9月初；初赛：9月；复赛作品提交：10月；全国总决赛：11月",
+      "prevSchedule": "往届6月发1号通知，9月初截止报名并初赛，11月决赛",
+      "months": [
+        "2027-06",
+        "2027-08",
+        "2027-09",
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级！国家密码管理局指导、中国密码学会主办，隐私计算/后量子/隐蔽通信方向极契合。"
+    },
+    {
+      "id": "defcon-ctf",
+      "name": "DEFCON CTF（含“TCTF 国际竞赛 0CTF 决赛”前6名）",
+      "shortName": "DEFCON/0CTF",
+      "aliases": [
+        "DEFCON",
+        "0CTF",
+        "TCTF"
+      ],
+      "category": "cybersec",
+      "teamType": "team",
+      "teamSize": "CTF战队（主力前6名计分）",
+      "cycle": "annual",
+      "website": "https://defcon.org/",
+      "buptChannel": "通常依托北邮天枢战队（Dubhe）等顶尖CTF战队国际组队参赛。",
+      "deliverable": "世界顶级CTF线上资格赛 + 拉斯维加斯/国际总决赛攻防对抗",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计DEFCON Quals资格赛（5月）",
+      "timeline2027": "DEFCON Quals：预计2027年5月；DEFCON Finals：2027年8月；0CTF/TCTF：多在秋冬季",
+      "prevSchedule": "DEFCON固定每年5月预选、8月决赛",
+      "months": [
+        "2027-05",
+        "2027-08",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院独有A级（计算机学院未列），全球最高难度CTF赛事。"
+    },
+    {
+      "id": "xctf",
+      "name": "XCTF 联赛",
+      "shortName": "XCTF",
+      "aliases": [
+        "攻防世界",
+        "XCTF国际网络攻防联赛"
+      ],
+      "category": "cybersec",
+      "teamType": "team",
+      "teamSize": "CTF战队（前6名计分）",
+      "cycle": "annual",
+      "website": "https://adworld.xctf.org.cn/",
+      "buptChannel": "攻防世界官网注册战队参加全年积分分站赛（BCTF/RCTF/SCTF等）冲击总决赛。",
+      "deliverable": "CTF解题赛（Jeopardy）与总决赛攻防对抗（AWD）",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-04-30T23:59:59+08:00",
+      "nextDeadlineLabel": "全年滚动分站赛（春季各分站陆续开赛）",
+      "timeline2027": "全年滚动分站赛积分，年度总决赛一般在下半年",
+      "prevSchedule": "各分站赛贯穿全年",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-09",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院独有A级（计算机学院未列），国内最具影响力的高校CTF联赛体系。"
+    },
+    {
+      "id": "qiangwangbei",
+      "name": "“强网杯”全国网络安全挑战赛",
+      "shortName": "强网杯",
+      "aliases": [
+        "强网杯",
+        "QWB"
+      ],
+      "category": "cybersec",
+      "teamType": "team",
+      "teamSize": "4人/队",
+      "cycle": "annual",
+      "website": "https://www.qiangwangbei.com/",
+      "buptChannel": "官网注册报名（含强网拟态/常规赛），北邮网安战队常规主力出战。",
+      "deliverable": "线上CTF资格赛 + 郑州线下总决赛（RealWorld/AWD/拟态攻防）",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-10-20T23:59:59+08:00",
+      "nextDeadlineLabel": "预计2027届线上赛报名（10月）",
+      "timeline2027": "报名与线上赛：预计2027年10月；线下总决赛：11月",
+      "prevSchedule": "常规秋季10月开报开赛，11月郑州总决赛",
+      "months": [
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院独有A级（计算机学院未列），国内顶级网络安全攻防赛事。"
+    },
+    {
+      "id": "wangdingcup",
+      "name": "“网鼎杯”网络安全攻防大赛",
+      "shortName": "网鼎杯",
+      "aliases": [
+        "网鼎杯"
+      ],
+      "category": "cybersec",
+      "teamType": "team",
+      "teamSize": "4人/队（高校组）",
+      "cycle": "irregular",
+      "website": "https://www.wangdingcup.com/",
+      "buptChannel": "非固定年度赛（通常隔年举办），关注官网及公安部/工信部/网安学院公告。",
+      "deliverable": "分青龙/白虎/朱雀/玄武组线上预选 + 线下半决赛与总决赛",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-09-30T23:59:59+08:00",
+      "nextDeadlineLabel": "非固定年赛，留意2027年夏秋季官宣",
+      "timeline2027": "隔年举办，通常若当年开赛则在夏秋季启动报名",
+      "prevSchedule": "非固定周期，多为2年一届",
+      "months": [
+        "2027-08",
+        "2027-09",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院独有A级（计算机学院未列），国内规模最大网络安全赛事之一。"
+    },
+    {
+      "id": "x-nuca",
+      "name": "全国高校网安联赛 X-NUCA 总决赛",
+      "shortName": "X-NUCA",
+      "aliases": [
+        "X-NUCA",
+        "全国高校网安联赛"
+      ],
+      "category": "cybersec",
+      "teamType": "team",
+      "teamSize": "4人/队（高校战队）",
+      "cycle": "annual",
+      "website": "https://adworld.xctf.org.cn/",
+      "buptChannel": "关注中科院信工所/承办高校及北邮网安学院/天枢战队秋季通知。",
+      "deliverable": "多轮线上专题赛积分 + 线下总决赛综合攻防",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-09-30T23:59:59+08:00",
+      "nextDeadlineLabel": "预计线上专题赛与总决赛选拔（下半年）",
+      "timeline2027": "专题赛多在夏秋季，总决赛通常在11-12月",
+      "prevSchedule": "高校定向网安联赛，下半年集中开展",
+      "months": [
+        "2027-09",
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院独有A级（计算机学院未列）。"
+    },
+    {
+      "id": "ccpc",
+      "name": "中国大学生程序设计竞赛（CCPC）",
+      "shortName": "CCPC",
+      "aliases": [
+        "CCPC",
+        "中国大学生程序设计竞赛"
+      ],
+      "category": "algorithm",
+      "teamType": "team",
+      "teamSize": "3人/队",
+      "cycle": "annual",
+      "website": "https://ccpc.io/",
+      "buptChannel": "依托北邮ACM集训队选拔分配分站赛名额，由校教练统一报名。",
+      "deliverable": "5小时现场算法编程解题（含女生专场、邀请赛、网络赛、各分站赛）",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计邀请赛/女生专场（5月）与分站赛（9-11月）",
+      "timeline2027": "春季邀请赛/女生赛：5-6月；网络赛：9月；全国各分站赛：10-11月",
+      "prevSchedule": "每年5月邀请赛，9月网络赛，10-11月分站赛",
+      "months": [
+        "2027-05",
+        "2027-09",
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级，与ICPC高度同源，适合算法竞赛路线同学一鱼两吃。"
+    },
+    {
+      "id": "ccsp",
+      "name": "大学生计算机系统与程序设计竞赛（CCSP）",
+      "shortName": "CCSP",
+      "aliases": [
+        "CCF CCSP",
+        "计算机系统与程序设计竞赛"
+      ],
+      "category": "algorithm",
+      "teamType": "individual",
+      "teamSize": "个人（凭CCF CSP高分晋级）",
+      "cycle": "annual",
+      "website": "https://www.ccf.org.cn/",
+      "buptChannel": "前置须参加CCF CSP认证（每年3/6/9/12月，北邮设考点），达高分线后于9月报名10月全国决赛。",
+      "deliverable": "12小时连续高强度计算机系统+算法编程实战",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-09-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计2027决赛高分墙报名（9月；前置CSP认证3/6/9月）",
+      "timeline2027": "CSP认证：2027年3月/6月/9月；CCSP报名：9月；全国决赛：10月（CNCC同期）",
+      "prevSchedule": "常规9月开放决赛报名，10月举行决赛",
+      "months": [
+        "2027-03",
+        "2027-06",
+        "2027-09",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级！系统底层能力+算法双考验，且CSP高分本身在夏令营/保研机试中含金量极高。"
+    },
+    {
+      "id": "socchina",
+      "name": "全国大学生嵌入式芯片与系统设计竞赛（含FPGA）",
+      "shortName": "嵌入式/FPGA赛",
+      "aliases": [
+        "嵌入式芯片与系统设计竞赛",
+        "全国大学生FPGA创新设计竞赛",
+        "socchina"
+      ],
+      "category": "hardware",
+      "teamType": "team",
+      "teamSize": "1-3人/队",
+      "cycle": "annual",
+      "website": "https://www.socchina.net/",
+      "buptChannel": "官网直接组队报名，同步关注电子院/计算机院/集成电路学院转发通知。",
+      "deliverable": "基于指定芯片平台（龙芯/海思/ST/FPGA等）开发嵌入式软硬件作品并现场演示",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-04-30T23:59:59+08:00",
+      "nextDeadlineLabel": "预计应用赛道报名截止（3-4月；FPGA赛道6-9月）",
+      "timeline2027": "应用赛道：3-4月报名，7月分赛区，8月国赛；FPGA/芯片设计赛道：6-9月报名，11月决赛",
+      "prevSchedule": "应用赛道春季报暑期赛，FPGA赛道夏秋季报11月赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-06",
+        "2027-08",
+        "2027-09"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级，硬件+端侧AI推理/IoT安全原型极契合。"
+    },
+    {
+      "id": "iot-contest",
+      "name": "全国大学生物联网设计竞赛",
+      "shortName": "物联网设计赛",
+      "aliases": [
+        "TI杯物联网",
+        "华为杯物联网",
+        "iot.sjtu"
+      ],
+      "category": "hardware",
+      "teamType": "team",
+      "teamSize": "1-4人/队",
+      "cycle": "annual",
+      "website": "https://iot.sjtu.edu.cn/",
+      "buptChannel": "官网注册报名（教育部计算机类教指委主办，上海交大承办）。",
+      "deliverable": "物联网完整软硬件原型系统 + 创意说明 + 分赛区与全国答辩",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计官网报名截止（3-5月）",
+      "timeline2027": "报名：预计2027年3-5月；华北分赛区：7-8月；全国总决赛：8月下旬",
+      "prevSchedule": "常规3-5月报名，暑期分赛区及全国决赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级，硬件+云端/AIoT结合项目可重点考虑。"
+    },
+    {
+      "id": "3s-iot",
+      "name": "3S杯全国大学生物联网技术与应用“三创”大赛",
+      "shortName": "3S杯物联网",
+      "aliases": [
+        "3S杯",
+        "物联网三创大赛"
+      ],
+      "category": "hardware",
+      "teamType": "team",
+      "teamSize": "1-5人/队",
+      "cycle": "annual",
+      "website": "https://www.ciiot.com/",
+      "buptChannel": "中国通信学会主办，官网或赛氪网直接组队报名（北邮通信/计算机/网安学生常报）。",
+      "deliverable": "物联网技术与应用创意/创新/创业作品方案及演示",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-08-25T23:59:59+08:00",
+      "nextDeadlineLabel": "预计报名与作品提交截止（4-8月下旬）",
+      "timeline2027": "报名与提交：预计2027年4-8月下旬；决赛：10-11月",
+      "prevSchedule": "常规4-8月开放报名与作品提交，秋季决赛",
+      "months": [
+        "2027-04",
+        "2027-07",
+        "2027-08",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级，报名周期长、截止晚（8月下旬），非常适合暑期打磨交付。"
+    },
+    {
+      "id": "dtcup",
+      "name": "“大唐杯”全国大学生新一代信息通信技术大赛",
+      "shortName": "大唐杯",
+      "aliases": [
+        "大唐杯5G",
+        "新一代信息通信技术大赛"
+      ],
+      "category": "hardware",
+      "teamType": "team",
+      "teamSize": "2人/队（信息通信工程实践赛）",
+      "cycle": "annual",
+      "website": "http://dtcup.dtxiaotangren.com/",
+      "buptChannel": "由北邮信通院/叶培大统一组织或官网选本校报名（通常上年11月至次年2月底报名）。",
+      "deliverable": "5G/6G移动通信理论与工程仿真实践考核或产教融合创新作品",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-02-28T23:59:59+08:00",
+      "nextDeadlineLabel": "预计第14届网报截止（2027年2月底）",
+      "timeline2027": "报名：2026年11月-2027年2月底；省赛：4月；全国总决赛：7月",
+      "prevSchedule": "历年多于2月底截报，4月省赛，7月国赛",
+      "months": [
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-04",
+        "2027-07"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院独有A级（计算机学院未列），北邮信通/网安通信背景学生优势明显。"
+    },
+    {
+      "id": "raicom",
+      "name": "睿抗机器人开发者大赛（RAICOM）",
+      "shortName": "RAICOM睿抗",
+      "aliases": [
+        "RoboCom",
+        "睿抗机器人"
+      ],
+      "category": "robotics",
+      "teamType": "both",
+      "teamSize": "1-4人（含编程技能个人赛与工程团队赛）",
+      "cycle": "annual",
+      "website": "https://www.raicom.com.cn/",
+      "buptChannel": "官网直接注册报名，同步关注北邮教务部春季竞赛通知。",
+      "deliverable": "CAIP编程技能赛（算法机试）或机器人/AI数字孪生开发项目",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计各省赛/区域赛报名（3-5月）",
+      "timeline2027": "省赛报名：预计2027年3-5月；省赛：6-7月；全国总决赛：8-9月",
+      "prevSchedule": "工信部人才交流中心主办，常规春夏季省赛、暑期国赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-07",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级！其中的CAIP编程设计赛道无需硬件，纯写代码即可冲A级。"
+    },
+    {
+      "id": "robotcontest",
+      "name": "中国高校智能机器人创意大赛",
+      "shortName": "智能机器人创意赛",
+      "aliases": [
+        "高校智能机器人创意大赛"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "1-3人/队",
+      "cycle": "annual",
+      "website": "http://www.robotcontest.cn/",
+      "buptChannel": "官网线上注册报名，关注北邮自动化院/教务部春季通知。",
+      "deliverable": "创意机器人/魔方/格斗/智能家居机器人原型设计与演示",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-10T23:59:59+08:00",
+      "nextDeadlineLabel": "预计区域赛线上报名截止（3月1日-5月上旬）",
+      "timeline2027": "报名：预计2027年3月-5月上旬；省赛/区域赛：5-6月；全国决赛：7月中旬",
+      "prevSchedule": "历年3月1日-5月上旬网报，7月中旬决赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05",
+        "2027-07"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级，主题赛偏创意设计，比RoboCon门槛低不少。"
+    },
+    {
+      "id": "wrc",
+      "name": "世界机器人大赛（WRC）",
+      "shortName": "世界机器人大赛",
+      "aliases": [
+        "WRC",
+        "World Robot Contest"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "2-5人/队（视赛项）",
+      "cycle": "annual",
+      "website": "https://www.worldrobotconference.com/",
+      "buptChannel": "官网按分赛项（共融机器人/BCI脑控/机器人应用等）独立报名。",
+      "deliverable": "按选定锦标赛项完成机器人/脑机接口算法或实物竞赛",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-06-30T23:59:59+08:00",
+      "nextDeadlineLabel": "全年多场选拔赛，锦标赛多在夏季（6-8月）",
+      "timeline2027": "选拔赛：全年分站；北京锦标赛：预计2027年8月；总决赛：年底",
+      "prevSchedule": "中国电子学会主办，含BCI脑控机器人等前沿赛项",
+      "months": [
+        "2027-05",
+        "2027-06",
+        "2027-08"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列），含BCI脑机接口算法赛等纯AI赛道。"
+    },
+    {
+      "id": "robocup-china",
+      "name": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+      "shortName": "RoboCup中国赛",
+      "aliases": [
+        "中国机器人大赛",
+        "RoboCup中国赛"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "3-6人/队",
+      "cycle": "annual",
+      "website": "http://crc.drct-caa.org.cn/",
+      "buptChannel": "中国自动化学会主办，官网注册报名（含足球仿真2D/3D等软件组与实物组）。",
+      "deliverable": "机器人仿真决策算法或实体机器人对抗赛",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-06-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计分赛区与专项赛报名（4-6月）",
+      "timeline2027": "报名：预计2027年4-6月；全国总决赛：10-11月",
+      "prevSchedule": "常规4-6月报名，秋季总决赛",
+      "months": [
+        "2027-04",
+        "2027-05",
+        "2027-06",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列），含仿真组可纯软件参赛。"
+    },
+    {
+      "id": "robotmatch",
+      "name": "中国工程机器人大赛暨国际公开赛",
+      "shortName": "工程机器人赛",
+      "aliases": [
+        "工程机器人大赛"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "2-4人/队",
+      "cycle": "annual",
+      "website": "http://www.robotmatch.cn/",
+      "buptChannel": "官网开放高校团队在线注册报名。",
+      "deliverable": "双足竞步、搬运、视觉追踪、光电越野等工程机器人竞技",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-06-30T23:59:59+08:00",
+      "nextDeadlineLabel": "预计官网常规赛报名截止（5月中旬-6月底）",
+      "timeline2027": "报名：预计2027年5月中旬-6月底；比赛：7-8月",
+      "prevSchedule": "往届约5月20日-6月30日开放报名",
+      "months": [
+        "2027-05",
+        "2027-06",
+        "2027-07"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列）。"
+    },
+    {
+      "id": "service-robot",
+      "name": "中国服务机器人大赛",
+      "shortName": "服务机器人赛",
+      "aliases": [
+        "服务机器人大赛"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "2-5人/队",
+      "cycle": "annual",
+      "website": "http://crc.drct-caa.org.cn/",
+      "buptChannel": "由中国自动化学会机器人竞赛与培训部统一发布报名通道。",
+      "deliverable": "家庭/医疗/助老服务机器人软硬件系统与场景任务测评",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-06-30T23:59:59+08:00",
+      "nextDeadlineLabel": "预计赛项报名（4-6月）",
+      "timeline2027": "报名：预计2027年4-6月；决赛：下半年",
+      "prevSchedule": "常与自动化学会机器人系列赛联动发布",
+      "months": [
+        "2027-04",
+        "2027-05",
+        "2027-06",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列）。"
+    },
+    {
+      "id": "mcm-icm",
+      "name": "美国大学生数学建模竞赛（MCM/ICM）",
+      "shortName": "美赛MCM/ICM",
+      "aliases": [
+        "美赛",
+        "MCM",
+        "ICM",
+        "COMAP"
+      ],
+      "category": "math-science",
+      "teamType": "team",
+      "teamSize": "3人/队",
+      "cycle": "annual",
+      "website": "https://www.contest.comap.com/undergraduate/contests/",
+      "buptChannel": "正在报名！团队在COMAP官网注册并缴纳报名费（通常由指导老师作为Advisor注册），无需校内前置淘汰。",
+      "deliverable": "4天连续完成英文数学建模学术论文（25页以内）",
+      "dateStatus": "confirmed",
+      "nextDeadline": "2027-01-29T04:00:00+08:00",
+      "nextDeadlineLabel": "2027美赛官方报名截止（美东1/28 15:00 = 北京1/29 04:00）",
+      "timeline2027": "报名截止：2027-01-29 04:00；开赛：2027-01-29 06:00 至 2027-02-02 09:00；成绩公布：约4-5月",
+      "prevSchedule": "2027届确切日期已官宣",
+      "months": [
+        "2026-12",
+        "2027-01",
+        "2027-02"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "重要避坑：北邮计算机/网安推免目录中，美赛仅 O 奖（Outstanding Winner，全球极少数）认定A级2分，F/M/H奖不计入此表加分！"
+    },
+    {
+      "id": "3dds",
+      "name": "全国三维数字化创新设计大赛",
+      "shortName": "3D大赛",
+      "aliases": [
+        "3DDS",
+        "三维数字化创新设计大赛"
+      ],
+      "category": "hardware",
+      "teamType": "team",
+      "teamSize": "2-5人/队",
+      "cycle": "annual",
+      "website": "https://ds.3ddl.net/",
+      "buptChannel": "官网直接注册组队（年度赛与精英联赛并行）。",
+      "deliverable": "3D数字孪生 / 元宇宙 / 工业建模 / 数字人居设计作品",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-03-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计精英联赛截报(3月15日) / 年度赛3-8月报名",
+      "timeline2027": "精英联赛：截报约2027年3月15日；年度赛：3-8月报名，9-10月省赛，12月总决赛",
+      "prevSchedule": "年度赛3-8月初赛、12月国赛",
+      "months": [
+        "2027-03",
+        "2027-06",
+        "2027-08",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列），含数字孪生与元宇宙/3D视觉方向。"
+    },
+    {
+      "id": "express-innovation",
+      "name": "快递产业创新大赛（原全国“互联网+”快递业创新创业大赛）",
+      "shortName": "快递创新赛",
+      "aliases": [
+        "互联网+快递",
+        "快递业创新创业大赛"
+      ],
+      "category": "innovation",
+      "teamType": "team",
+      "teamSize": "3-5人/队",
+      "cycle": "annual",
+      "website": "https://www.spb.gov.cn/",
+      "buptChannel": "北邮现代邮政学院/教务部常规重点组织（北邮邮政特色传统强赛），关注夏季校内通知。",
+      "deliverable": "智慧物流/快递算法优化/无人配送/绿色包装创新创业方案或产品",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-09-30T23:59:59+08:00",
+      "nextDeadlineLabel": "预计动员(4-5月)与初赛报送截止(9月底)",
+      "timeline2027": "动员部署：预计2027年4-5月；单位初赛与作品报送：6-9月；全国总决赛：秋季",
+      "prevSchedule": "2026届4-5月动员，6-9月30日前初赛报送",
+      "months": [
+        "2027-05",
+        "2027-06",
+        "2027-09"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列），北邮特色高获奖率赛事，AI路径优化/智能分拣很对口。"
+    },
+    {
+      "id": "nactrans",
+      "name": "全国大学生交通运输科技大赛",
+      "shortName": "交科赛",
+      "aliases": [
+        "NACTranS",
+        "交通运输科技大赛",
+        "北京市大学生交通科技竞赛"
+      ],
+      "category": "hardware",
+      "teamType": "team",
+      "teamSize": "2-5人/队",
+      "cycle": "annual",
+      "website": "http://www.nactrans.net/",
+      "buptChannel": "关注官网年初实施方案及北邮教务部校赛选拔通知（如北京市交通科技竞赛校赛）。",
+      "deliverable": "智慧交通/车联网/交通大模型作品说明书 + 实物或软件仿真",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-04-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计校赛推选与国赛系统提交（3-4月）",
+      "timeline2027": "方案发布：1-2月；校内选拔与国赛提交：3-4月；全国决赛：5月",
+      "prevSchedule": "常规3-4月提交，5月决赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "计算机学院A级（网安学院2023版未列），车联网/智慧交通方向可报。"
+    },
+    {
+      "id": "neccs",
+      "name": "全国大学生英语竞赛（NECCS）",
+      "shortName": "大英赛NECCS",
+      "aliases": [
+        "NECCS",
+        "全国大学生英语竞赛"
+      ],
+      "category": "english-misc",
+      "teamType": "individual",
+      "teamSize": "个人（非英语专业报C类）",
+      "cycle": "annual",
+      "website": "http://www.chinaneccs.cn/",
+      "buptChannel": "每年冬季至3月中旬由北邮人文学院/教务部在教务系统或赛氪网组织集体报名。",
+      "deliverable": "全国统一英语笔试（含听力），初赛特等奖晋级5月决赛",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-03-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计校内报名截止（3月上中旬）",
+      "timeline2027": "报名：预计2027年1-3月中旬；全国初赛：2027年4月中旬（周日）；决赛：5月中旬",
+      "prevSchedule": "常规3月中截报，4月中初赛，5月中决赛",
+      "months": [
+        "2027-02",
+        "2027-03",
+        "2027-04",
+        "2027-05"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有A级，个人纯英语笔试，初赛前0.6%拿特等奖进决赛即可稳拿国奖。"
+    },
+    {
+      "id": "21st-century-english",
+      "name": "“21世纪杯”全国大学生英语演讲比赛",
+      "shortName": "21世纪杯英语",
+      "aliases": [
+        "21世纪杯",
+        "21世纪杯英语演讲"
+      ],
+      "category": "english-misc",
+      "teamType": "individual",
+      "teamSize": "个人",
+      "cycle": "annual",
+      "website": "https://contest.i21st.cn/",
+      "buptChannel": "官网注册参加校园选拔赛或互联网选拔赛（3-4月启动）。",
+      "deliverable": "定题英文演讲视频/现场演讲 + 即兴演讲与问答",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-04-30T23:59:59+08:00",
+      "nextDeadlineLabel": "预计校园选拔/网报截止（3-4月）",
+      "timeline2027": "报名与初选：预计2027年3-4月；地区复赛：5-6月；全国总决赛：秋季",
+      "prevSchedule": "中国日报社主办，春季初选、秋季全国总决赛",
+      "months": [
+        "2027-03",
+        "2027-04",
+        "2027-05"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院独有A级（计算机学院未列）。"
+    },
+    {
+      "id": "bj-cac",
+      "name": "北京市大学生计算机应用大赛（同华北五省赛）",
+      "shortName": "北京计应/华北五省",
+      "aliases": [
+        "华北五省计算机应用大赛",
+        "北京市计算机应用大赛"
+      ],
+      "category": "ai-software",
+      "teamType": "team",
+      "teamSize": "1-5人/队",
+      "cycle": "annual",
+      "website": "http://bjcac.buu.moocollege.com/",
+      "buptChannel": "北邮计算机学院/教务部秋季组织校内报名并导入摩课云平台。",
+      "deliverable": "移动应用/AI应用/大模型/Web创意软件原型 + 说明书 + 答辩",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-09-10T23:59:59+08:00",
+      "nextDeadlineLabel": "预计信息填报截止（9月上旬，9月下旬交稿）",
+      "timeline2027": "报名：预计2027年9月上旬；作品提交：9月下旬；决赛答辩：11月",
+      "prevSchedule": "常规9月上旬截报，11月决赛",
+      "months": [
+        "2027-09",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有B级（一等1分、二等0.5分），适合大一大二练手打第一场工程赛。"
+    },
+    {
+      "id": "bj-robot",
+      "name": "北京市大学生机器人大赛（同华北五省赛）",
+      "shortName": "北京机器人赛",
+      "aliases": [
+        "华北五省机器人大赛",
+        "北京市机器人大赛"
+      ],
+      "category": "robotics",
+      "teamType": "team",
+      "teamSize": "2-5人/队",
+      "cycle": "annual",
+      "website": "https://jw.beijing.gov.cn/",
+      "buptChannel": "关注北京市教委及北邮教务部/自动化学院春季选拔通知。",
+      "deliverable": "按当年主题完成机器人设计与现场竞技",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-05-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计校赛与市赛报名（3-5月）",
+      "timeline2027": "校内选拔与市赛网报：预计2027年3-5月；市赛：秋季",
+      "prevSchedule": "北京市教委主办，常规春夏季启动",
+      "months": [
+        "2027-04",
+        "2027-05",
+        "2027-10"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "两院共有B级（一等1分、二等0.5分）。"
+    },
+    {
+      "id": "bj-mcm",
+      "name": "北京市大学生数学建模与计算机应用竞赛",
+      "shortName": "北京数模",
+      "aliases": [
+        "北京数学建模竞赛"
+      ],
+      "category": "math-science",
+      "teamType": "team",
+      "teamSize": "3人/队",
+      "cycle": "annual",
+      "website": "http://www.mcm.edu.cn/",
+      "buptChannel": "与全国大学生数学建模竞赛同步报名（6-7月北邮数学科学学院通知）。",
+      "deliverable": "与国赛数模同步参赛，按北京赛区成绩评定市奖",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-07-31T23:59:59+08:00",
+      "nextDeadlineLabel": "预计报名截止（7月底，9月上中旬开赛）",
+      "timeline2027": "报名：2027年6-7月；开赛：9月上中旬",
+      "prevSchedule": "与全国数模国赛同场同步",
+      "months": [
+        "2027-06",
+        "2027-07",
+        "2027-09"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院B级明确收录（与国赛数模同场，未获国奖但获北京赛区奖项可按B级认定）。"
+    },
+    {
+      "id": "bj-english-speech",
+      "name": "北京市大学生英语演讲比赛",
+      "shortName": "北京英语演讲",
+      "aliases": [
+        "北京市英语演讲比赛"
+      ],
+      "category": "english-misc",
+      "teamType": "individual",
+      "teamSize": "个人",
+      "cycle": "annual",
+      "website": "https://jw.beijing.gov.cn/",
+      "buptChannel": "每年秋季由北邮人文学院组织校赛选拔代表学校参赛。",
+      "deliverable": "现场定题英文演讲 + 即兴演讲与评委问答",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-10-15T23:59:59+08:00",
+      "nextDeadlineLabel": "预计校内选拔（10月，市赛11月）",
+      "timeline2027": "校内选拔：预计2027年10月；北京市复赛与决赛：11月",
+      "prevSchedule": "常规秋季10月校选、11月市赛",
+      "months": [
+        "2027-10",
+        "2027-11"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院B级明确收录。"
+    },
+    {
+      "id": "regional-physics",
+      "name": "全国部分地区大学生物理竞赛",
+      "shortName": "部分地区物竞",
+      "aliases": [
+        "北京物理学会大学生物理竞赛",
+        "大学生物理竞赛"
+      ],
+      "category": "math-science",
+      "teamType": "individual",
+      "teamSize": "个人",
+      "cycle": "annual",
+      "website": "http://www.bjp.org.cn/",
+      "buptChannel": "不接受个人直报，每年10月下旬至11月上旬由北邮物理科学与技术学院统一集体报名。",
+      "deliverable": "闭卷大学物理笔试（固定于每年12月第一个周日下午）",
+      "dateStatus": "estimated",
+      "nextDeadline": "2027-11-05T23:59:59+08:00",
+      "nextDeadlineLabel": "预计集体报名截止（2027年11月上旬，12月首周日开考）",
+      "timeline2027": "集体报名：预计2027年10月下旬-11月上旬；笔试：2027年12月第一个周日",
+      "prevSchedule": "第41届约11月3-7日报名，12月首周日考试",
+      "months": [
+        "2027-10",
+        "2027-11",
+        "2027-12"
+      ],
+      "lastVerified": "2026-12-12",
+      "notes": "网安学院B级明确收录，大二刚学完大学物理的同学最容易顺手拿奖。"
+    }
+  ]
+}

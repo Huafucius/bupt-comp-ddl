@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUPT CompDDL · 北邮本科生推免竞赛加分与截止日期雷达</title>
+  <meta name="description" content="北京邮电大学本科生推免竞赛加分与报名截止日期倒计时看板，支持计算机学院、网络空间安全学院及校级目录多口径切换与团队人均加分速算。" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">BUPT</div>
+        <div>
+          <h1>BUPT CompDDL <span class="brand-sub">北邮本科推免竞赛日历</span></h1>
+          <p class="brand-desc">面向大一至大三本科生 · 聚合推免加分目录、官网报名入口与 2027 赛季倒计时</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="meta-pill" id="last-updated-pill">数据核验：加载中...</span>
+        <button class="icon-btn" id="theme-toggle" type="button" title="切换浅色/深色主题" aria-label="切换主题">◐</button>
+        <a class="repo-link" href="https://github.com/Huafucius/bupt-comp-ddl" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Policy Switcher & Stats -->
+    <section class="panel policy-panel">
+      <div class="policy-top">
+        <div>
+          <div class="section-eyebrow">1. 选择学院 / 认定口径</div>
+          <div class="segmented" id="policy-switcher" role="tablist">
+            <button class="seg-btn active" data-policy="scs_2026" type="button">计算机学院（2026推免）</button>
+            <button class="seg-btn" data-policy="scss_2023" type="button">网络空间安全学院（现行）</button>
+            <button class="seg-btn" data-policy="compare" type="button">跨院对比（计院 vs 网安）</button>
+            <button class="seg-btn" data-policy="bupt_school_2021" type="button">校级总框架（校发51号）</button>
+          </div>
+        </div>
+        <div class="team-calc">
+          <div class="section-eyebrow">2. 团队人均加分速算（校发51号公式）</div>
+          <div class="segmented compact" id="team-size-switcher">
+            <button class="seg-btn active" data-size="1" type="button">个人</button>
+            <button class="seg-btn" data-size="2" type="button">2人</button>
+            <button class="seg-btn" data-size="3" type="button">3人</button>
+            <button class="seg-btn" data-size="4" type="button">4人</button>
+            <button class="seg-btn" data-size="5" type="button">5人</button>
+            <button class="seg-btn" data-size="6" type="button">6人</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-banner" id="policy-banner"></div>
+
+      <div class="kpi-strip" id="kpi-strip">
+        <div class="kpi"><div class="kpi-val" id="kpi-total">-</div><div class="kpi-lbl">当前口径收录赛事</div></div>
+        <div class="kpi kpi-open"><div class="kpi-val" id="kpi-confirmed">-</div><div class="kpi-lbl">2027 确切日程已官宣</div></div>
+        <div class="kpi kpi-soon"><div class="kpi-val" id="kpi-90d">-</div><div class="kpi-lbl">未来 90 天内截稿/开报</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-fav">0</div><div class="kpi-lbl">我已收藏盯防</div></div>
+      </div>
+    </section>
+
+    <!-- Collapsible Rules Box -->
+    <details class="rules-box">
+      <summary>
+        <span>北邮推免竞赛加分核心红线（依据校发〔2021〕51号与两院细则，点击展开）</span>
+        <span class="rules-hint">封顶 4 分 · 每年 8月31日 截点 · 前 6 名主力均分</span>
+      </summary>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <strong>累计加分封顶 4 分</strong>
+          <p>本科期间学术竞赛与科研实践活动累计认定加分上限均为 4 分；同赛多次/多级获奖或相同作品跨赛道获奖，仅取最高成果计一次，不重复累加。</p>
+        </div>
+        <div class="rule-item">
+          <strong>团队加分换算公式</strong>
+          <p>团队负责人须为北邮学生，仅前 6 名主力队员计分。公式：<code>团队总额 = 个人额度 × (1 + (x - 1) × 0.6)</code>（x ≤ 6），再由 x 名主力平均分配。<em>特例：国创赛全国金奖按排位直认 4 / 3 / 2.5 / 2 分。</em></p>
+        </div>
+        <div class="rule-item">
+          <strong>校级 vs 院级划分</strong>
+          <p><strong>S / A+ / B+</strong> 全校所有专业通用；<strong>A / B 级</strong>由各学院从校级大池中遴选（不超过 30 项）仅适用于本学院，跨院组队请切换到“跨院对比”核验。</p>
+        </div>
+        <div class="rule-item">
+          <strong>成果截点与回避原则</strong>
+          <p>以正式公布结果为准，证明材料截止日期通常为推免当年 <strong>8 月 31 日</strong>（依当年通知微调）。直系亲属担任指导教师的成果仅作参考，不认定推免加分。</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- Filters & View Switcher -->
+    <section class="panel controls-panel">
+      <div class="controls-row">
+        <div class="search-wrap">
+          <input type="search" id="search-input" placeholder="搜索竞赛名称、简称、别名（如 互联网+ / CISCN / 大挑 / AI）..." />
+        </div>
+        <div class="view-controls">
+          <select id="sort-select" aria-label="排序方式">
+            <option value="deadline">按最近截止/预估时间排序</option>
+            <option value="tier">按加分等级从高到低排序</option>
+            <option value="name">按名称拼音排序</option>
+          </select>
+          <div class="segmented compact" id="view-switcher">
+            <button class="seg-btn active" data-view="cards" type="button">DDL 卡片</button>
+            <button class="seg-btn" data-view="timeline" type="button">2027 月度时间轴</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">等级：</span>
+        <div class="chips" id="tier-chips">
+          <button class="chip active" data-tier="all" type="button">全部</button>
+          <button class="chip chip-s" data-tier="S" type="button">S 级</button>
+          <button class="chip chip-ap" data-tier="A+" type="button">A+ 级</button>
+          <button class="chip chip-a" data-tier="A" type="button">A 级</button>
+          <button class="chip chip-bp" data-tier="B+" type="button">B+ 级</button>
+          <button class="chip chip-b" data-tier="B" type="button">B 级</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">方向：</span>
+        <div class="chips" id="cat-chips"></div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">状态：</span>
+        <div class="chips" id="status-chips">
+          <button class="chip active" data-status="all" type="button">全部</button>
+          <button class="chip" data-status="confirmed" type="button">2027 已官宣日程</button>
+          <button class="chip" data-status="soon90" type="button">未来 90 天内</button>
+          <button class="chip" data-status="estimated" type="button">按上届预估</button>
+          <button class="chip" data-status="fav" type="button">★ 仅看收藏</button>
+        </div>
+      </div>
+
+      <div class="filter-group hidden" id="compare-filter-group">
+        <span class="filter-label">跨院归属：</span>
+        <div class="chips" id="compare-chips">
+          <button class="chip active" data-diff="all" type="button">全部对比</button>
+          <button class="chip" data-diff="both" type="button">两院共有（最适合跨院组队）</button>
+          <button class="chip" data-diff="scs-only" type="button">仅计算机学院</button>
+          <button class="chip" data-diff="scss-only" type="button">仅网安学院</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Header -->
+    <div class="results-bar">
+      <div id="results-count">正在加载竞赛数据...</div>
+      <div class="legend">
+        <span class="dot dot-confirmed"></span>已官宣确切日期
+        <span class="dot dot-estimated"></span>按上届周期预估（待官网更新）
+        <span class="dot dot-closed"></span>本季刚截（待下季）
+      </div>
+    </div>
+
+    <!-- Main View: Cards -->
+    <section id="cards-view" class="cards-grid"></section>
+
+    <!-- Alt View: 2027 Monthly Timeline -->
+    <section id="timeline-view" class="timeline-wrap hidden"></section>
+
+    <div id="empty-state" class="empty-state hidden">
+      <p>当前筛选条件下没有匹配的竞赛。</p>
+      <button class="btn-secondary" id="reset-filters-btn" type="button">重置全部筛选条件</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>BUPT CompDDL</strong> · 开源静态项目，由 Coding Agent 定期核验更新。
+        <span class="sep">|</span>
+        推免最终认定请以当年教务部及所在学院发布的最新红头文件为准。
+      </div>
+      <div>
+        欢迎在 <a href="https://github.com/Huafucius/bupt-comp-ddl" target="_blank" rel="noopener">GitHub</a> 提交 Issue / PR 补充更多北邮学院口径或最新截稿日期。
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" type="module"></script>
+</body>
+</html>
