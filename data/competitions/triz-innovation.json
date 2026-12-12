@@ -1,0 +1,64 @@
+{
+  "id": "triz-innovation",
+  "name": "全国大学生创新方法应用大赛",
+  "shortName": "创新方法赛",
+  "aliases": [
+    "TRIZ大赛",
+    "创新方法应用大赛"
+  ],
+  "category": "innovation",
+  "teamType": "team",
+  "teamSize": "3至5人/队",
+  "cycle": "annual",
+  "website": "https://cxffds.scei.org.cn/",
+  "buptChannel": "原教育部体系赛事已升级更名为“中创杯”（nimccs.com），中国科协体系对应“中国TRIZ杯”及中国创新方法大赛（cxffds.scei.org.cn）；校内请关注教务部与叶培大创新创业学院转发通知。",
+  "deliverable": "提交运用TRIZ理论（矛盾矩阵、物场分析、发明原理）解决工程难题的申报书，并配合实物或方案展示及现场答辩。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-06-30T23:59:59+08:00",
+  "nextDeadlineLabel": "预计TRIZ杯截报及双赛筹备（6月）",
+  "timeline2027": "中国TRIZ杯预计2027年4至6月报名、8月下旬举行全国决赛；中创杯及中国创新方法大赛预计7至9月报名、10至11月举行全国总决赛。",
+  "prevSchedule": "2026年第14届中国TRIZ杯于4月启动、8月24日至26日在哈尔滨工程大学举行国赛决赛；2026年中国创新方法大赛于11月14日至18日在兰州举行总决赛。",
+  "months": [
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-10",
+    "2027-11"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "三份细则均认定为国赛A+级（一、二、三等奖分别计2.5、2.0、1.5分）。原教育部体系赛事已更名为中创杯，参评前须向学院教务核实对TRIZ杯与中创杯的认定口径。",
+  "oneLiner": "竞争相对缓和的A+级创新方法赛事，申报前须核对更名认定",
+  "difficulty": "中",
+  "recommendedGrades": "大一至大三",
+  "milestones": [
+    {
+      "stage": "TRIZ杯报名",
+      "time": "2027年4月至6月",
+      "status": "estimated"
+    },
+    {
+      "stage": "中创与科协报名",
+      "time": "2027年7月至9月",
+      "status": "estimated"
+    },
+    {
+      "stage": "区域赛与国赛决赛",
+      "time": "2027年8月至11月",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "原赛事已升级更名为中创杯且与TRIZ杯名称不同，报名前务必向学院教务确认认定映射关系。",
+    "仅以现有软件项目套用申报书而缺乏TRIZ解题推导过程的作品，初评阶段难以通过。",
+    "中国创新方法大赛11月决赛时间偏晚，有大四推免需求者应优先关注8月决赛的TRIZ杯。"
+  ],
+  "mentorAdvice": "原教育部赛事已升级更名为中创杯，建议谨慎申报；拟依托现有大创或科研项目补齐TRIZ推导参赛者，报名前务必向学院教务核实当年推免认定映射关系。",
+  "verificationNote": "已核验2026年第14届中国TRIZ杯8月决赛及2026年中国创新方法大赛11月决赛信息，并确认原教育部体系赛事已升级更名为中创杯。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "project",
+  "aiRecommend": "AI 谨慎申报",
+  "aiReason": "项目作品类赛事，虽可依托大创或科研项目迭代协作，但原赛事已更名升级，认定口径待核实，列谨慎申报。",
+  "maxTeamSize": 5
+}

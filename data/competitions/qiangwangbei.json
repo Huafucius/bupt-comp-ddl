@@ -1,0 +1,64 @@
+{
+  "id": "qiangwangbei",
+  "name": "“强网杯”全国网络安全挑战赛",
+  "shortName": "强网杯",
+  "aliases": [
+    "强网杯",
+    "QWB"
+  ],
+  "category": "cybersec",
+  "teamType": "team",
+  "teamSize": "4人/队",
+  "cycle": "annual",
+  "website": "https://www.qiangwangbei.com/",
+  "buptChannel": "通过官网（qiangwangbei.com）自由组队注册，本校通常由天枢（Dubhe）主力与天璇梯队联合组建4人队伍参赛。",
+  "deliverable": "48小时线上CTF解题赛及郑州线下总决赛（含Real World实战漏洞挖掘与AI-AWD对抗）。",
+  "dateStatus": "closed-season",
+  "nextDeadline": "2027-10-15T23:59:59+08:00",
+  "nextDeadlineLabel": "第10届已结束；预计第11届10月中旬报名",
+  "timeline2027": "第10届已于2026年11月底结束；第11届预计2027年10月上旬启动报名，10月底举行线上赛，11月下旬在郑州举行总决赛。",
+  "prevSchedule": "第9届：2025年10月举行线上赛，11月22日至23日在郑州举行总决赛（天枢获第四名）；第10届：2026年10月报名（共3206支队伍），10月31日至11月1日举行线上赛，11月28日至29日在郑州举行总决赛。",
+  "months": [
+    "2027-10",
+    "2027-11"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "仅网络空间安全学院认定为A级竞赛（国家级一、二、三等奖对应2.0分、1.5分、1.0分，4人队按系数均分每人1.4分、1.05分、0.7分），计算机学院未列入；11月决赛晚于8月31日推免截止日期，仅对下一学年推免有效。",
+  "oneLiner": "中央网信办指导的全国网络安全赛事，网安学院A级认定",
+  "difficulty": "极高",
+  "recommendedGrades": "大二至大三",
+  "milestones": [
+    {
+      "stage": "第10届已结束",
+      "time": "2026年11月底（郑州）",
+      "status": "past"
+    },
+    {
+      "stage": "第11届报名",
+      "time": "预计2027年10月上旬",
+      "status": "estimated"
+    },
+    {
+      "stage": "线上资格赛",
+      "time": "预计2027年10月下旬",
+      "status": "estimated"
+    },
+    {
+      "stage": "线下总决赛",
+      "time": "预计2027年11月下旬（郑州）",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "仅网络空间安全学院认定为A级，计算机学院不予加分；11月底公布结果通常晚于当年推免截止时间。",
+    "商业安全战队与高校战队同场排名，仅前32名晋级线下总决赛，未晋级线下无国家级获奖认定。",
+    "线下决赛增设AI-AWD智能体对抗与Real World环境，仅掌握传统CTF题型难以应对。"
+  ],
+  "mentorAdvice": "本赛为高门槛能力竞技类赛事且仅网安学院认定为A级，仅建议CTF战队骨干专项选报。因线下含实战漏洞与攻防且决赛在11月底，拟用于推免须最晚大三上学期参赛。",
+  "verificationNote": "已于2026年12月12日核验强网杯官网与第10届闭幕报道，确认第10届已于2026年11月29日结束，2027年按第11届秋季赛程周期预估。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 专项选报",
+  "aiReason": "仅网安学院认定的高门槛能力竞技类赛事，与商业战队同场角逐且赛期靠后，适合专项选报。",
+  "maxTeamSize": 4
+}

@@ -9,29 +9,23 @@ const AI_CLASS = {
   "已停办": "ai-inactive"
 };
 const MODE_META = {
-  individual: {
-    short: "个人赛",
-    label: "个人赛（纯个人功底考核）",
-    cls: "mode-individual",
-    explain: "个人闭卷、机试或演讲独立计分，不适用团队折算公式；完全取决于个人单科功底，无法借助团队分工或项目成果整合弥补短板，不宜短期跨界突击。"
-  },
-  "team-project": {
-    short: "团队项目",
-    label: "团队项目赛（支持依托既有项目迭代）",
+  project: {
+    short: "项目作品",
+    label: "项目作品类（可依托既有项目转化）",
     cls: "mode-team-project",
-    explain: "以软硬件原型、方案报告与答辩评审为核心，支持跨年级、跨专业协作分工；可依托既有大创、科研课题或高年级团队成熟项目持续迭代申报（须符合赛事原创性与完成时间规定）。"
+    explain: "以既有软硬件系统、科研课题或大创项目成果的整理转化、原型演示及答辩评审为核心。工作重心在于技术成果整合与材料打磨，支持依托已有项目或高年级团队成熟成果持续迭代申报，无须完全从零起步（须遵守赛事原创性与完成时间规定）。"
   },
-  "team-contest": {
-    short: "团队竞技",
-    label: "团队竞技赛（限时/现场实操对抗）",
-    cls: "mode-team-contest",
-    explain: "虽为多人组队参赛，但以限时解题、现场硬件调试或实时攻防对抗为核心，高度依赖队员现场实操能力互补，难以仅靠前期材料整合参赛。"
+  skill: {
+    short: "能力竞技",
+    label: "能力竞技类（须具备学科/实操基础）",
+    cls: "mode-individual",
+    explain: "以个人或团队成员的现场解题、限时编程、闭卷考试、硬件实操或攻防对抗为核心（涵盖个人赛与限时团队竞技赛）。该类赛事难以通过既有项目成果直接转化，高度依赖长期学科积累或专项训练基础，建议具备对应方向基础的学生申报。"
   },
-  mixed: {
-    short: "混合赛道",
-    label: "混合多赛道（含个人/竞技与项目赛道）",
+  dual: {
+    short: "双轨赛道",
+    label: "双轨兼含（能力竞技 + 项目作品）",
     cls: "mode-mixed",
-    explain: "同一竞赛下并行设置多类赛道，既有侧重即时能力考核的个人或竞技赛项，也有支持依托既有项目协作迭代的作品赛项，申报时宜按自身优势选定对应赛道。"
+    explain: "同一竞赛下并行设立独立的能力竞技赛道与项目作品赛道。具备专项实操基础的学生可申报竞技赛道，拥有成熟软件或科研项目的学生可申报作品赛道，按自身条件择一参与。"
   }
 };
 
@@ -66,6 +60,77 @@ const state = {
 };
 
 let toastTimer = null;
+const guideCache = new Map();
+
+function renderSimpleMarkdown(md) {
+  const inline = txt => esc(txt)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a class="inline-link" href="$2" target="_blank" rel="noopener">$1</a>');
+
+  const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const ln = lines[i].trim();
+    if (!ln) { i++; continue; }
+    if (ln.startsWith("### ")) { out.push(`<h3>${inline(ln.slice(4))}</h3>`); i++; continue; }
+    if (ln.startsWith("## ")) { out.push(`<h3>${inline(ln.slice(3))}</h3>`); i++; continue; }
+    // Table
+    if (ln.startsWith("|") && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+      const cells = row => row.trim().replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim()));
+      const headers = cells(ln);
+      i += 2;
+      const bodyRows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        bodyRows.push(cells(lines[i]));
+        i++;
+      }
+      out.push(`<table><thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${bodyRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+      continue;
+    }
+    // Ordered list
+    if (/^\d+\.\s+/.test(ln)) {
+      const items = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push(`<li>${inline(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+        i++;
+      }
+      out.push(`<ol>${items.join("")}</ol>`);
+      continue;
+    }
+    // Unordered list
+    if (/^[-*]\s+/.test(ln)) {
+      const items = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        items.push(`<li>${inline(lines[i].trim().replace(/^[-*]\s+/, ""))}</li>`);
+        i++;
+      }
+      out.push(`<ul>${items.join("")}</ul>`);
+      continue;
+    }
+    out.push(`<p>${inline(ln)}</p>`);
+    i++;
+  }
+  return out.join("");
+}
+
+async function loadGuideInto(compId, slotEl) {
+  if (!slotEl) return;
+  try {
+    let md = guideCache.get(compId);
+    if (md == null) {
+      const res = await fetch(`guides/${compId}.md`);
+      if (!res.ok) throw new Error("not found");
+      md = await res.text();
+      guideCache.set(compId, md);
+    }
+    if (state.selectedId !== compId) return;
+    slotEl.innerHTML = renderSimpleMarkdown(md);
+  } catch {
+    slotEl.innerHTML = `<p style="color:var(--muted);">攻略加载失败，请稍后刷新重试。</p>`;
+  }
+}
 
 function esc(s) {
   return String(s ?? "")
@@ -88,6 +153,10 @@ function richText(s) {
 
 function isMobileLayout() {
   return window.innerWidth < 1024;
+}
+
+function isSoloComp(comp) {
+  return comp.teamType === "individual" || comp.maxTeamSize === 1;
 }
 
 function showToast(msg) {
@@ -141,7 +210,6 @@ function restoreFromUrl() {
     if (isMobileLayout()) state.mobileDetailOpen = true;
   }
   syncHeaderTabs();
-  syncToolbarTeamButtons();
 }
 
 function syncHeaderTabs() {
@@ -155,33 +223,21 @@ function syncHeaderTabs() {
   });
 }
 
-function syncToolbarTeamButtons() {
-  document.querySelectorAll("#toolbar-team-group .tp-btn").forEach(b => {
-    b.classList.toggle("active", Number(b.dataset.size) === state.teamSize);
-  });
-}
-
 function getEffectiveDeadlineInfo(comp) {
   const override = comp.deadlinesByPolicy?.[state.policyId];
   if (override) {
-    return {
-      nextDeadline: override.nextDeadline,
-      nextDeadlineLabel: override.nextDeadlineLabel
-    };
+    return { nextDeadline: override.nextDeadline, nextDeadlineLabel: override.nextDeadlineLabel };
   }
-  return {
-    nextDeadline: comp.nextDeadline,
-    nextDeadlineLabel: comp.nextDeadlineLabel
-  };
+  return { nextDeadline: comp.nextDeadline, nextDeadlineLabel: comp.nextDeadlineLabel };
 }
 
 function getEffectiveTeamSizeForComp(comp, desiredSize) {
-  const maxAllowed = comp.maxTeamSize || (comp.competeMode === "individual" ? 1 : 6);
+  const maxAllowed = comp.maxTeamSize || (isSoloComp(comp) ? 1 : 6);
   return Math.min(Math.max(desiredSize, 1), maxAllowed);
 }
 
 function calcTeamPerPerson(soloScore, teamSize, comp, tierObj) {
-  if (comp.competeMode === "individual" || comp.teamType === "individual" || tierObj.noTeamFormula) return soloScore;
+  if (isSoloComp(comp) || tierObj.noTeamFormula) return soloScore;
   const eff = getEffectiveTeamSizeForComp(comp, teamSize);
   if (eff <= 1) return soloScore;
   return Math.round(((soloScore * (1 + (eff - 1) * 0.6)) / eff) * 100) / 100;
@@ -206,7 +262,7 @@ function formatCompactScore(tierObj, comp, teamSize) {
       }
     }
   }
-  const isSplit = eff > 1 && comp.competeMode !== "individual" && !tierObj.noTeamFormula;
+  const isSplit = eff > 1 && !isSoloComp(comp) && !tierObj.noTeamFormula;
   const unit = isSplit ? "分/人" : "分";
   return `${vals.join("/")} ${unit}`;
 }
@@ -284,9 +340,7 @@ function getSearchHitSnippet(comp, q) {
     if (idx >= 0) {
       const start = Math.max(0, idx - 8);
       const end = Math.min(text.length, idx + q.length + 16);
-      const prefix = start > 0 ? "…" : "";
-      const suffix = end < text.length ? "…" : "";
-      return `命中${lbl}：${prefix}${text.slice(start, end)}${suffix}`;
+      return `命中${lbl}：${start > 0 ? "…" : ""}${text.slice(start, end)}${end < text.length ? "…" : ""}`;
     }
   }
   return null;
@@ -388,7 +442,7 @@ function renderListScore(comp, entry) {
   if (scope.includes("O奖")) scoreStr = scoreStr.replace(/^O奖/, "");
   if (scope.includes("特等")) scoreStr = scoreStr.replace(/^特等/, "");
   const capHint = state.teamSize > comp.maxTeamSize
-    ? (comp.maxTeamSize === 1 ? " (个人固定)" : ` (限${comp.maxTeamSize}人)`)
+    ? (comp.maxTeamSize === 1 ? " (个人独享)" : ` (限${comp.maxTeamSize}人)`)
     : "";
   return `${scope} ${scoreStr}${capHint}`;
 }
@@ -404,37 +458,35 @@ function updateFilterUI() {
   const isCompare = state.policyId === "compare";
   const isTimeline = state.view === "timeline";
 
-  document.getElementById("diff-select").classList.toggle("hidden", !isCompare);
+  document.getElementById("diff-chips").classList.toggle("hidden", !isCompare);
+  document.getElementById("compare-divider").classList.toggle("hidden", !isCompare);
   document.querySelectorAll(".dir-only").forEach(el => el.classList.toggle("hidden", isTimeline));
 
+  // Sync expanded desktop chips
+  document.querySelectorAll("#mode-chips .f-chip").forEach(b => b.classList.toggle("active", b.dataset.mode === state.competeMode));
+  document.querySelectorAll("#sort-chips .f-chip").forEach(b => b.classList.toggle("active", b.dataset.sort === state.sort));
+  document.querySelectorAll("#tier-chips .f-chip").forEach(b => b.classList.toggle("active", b.dataset.tier === state.tier));
+  document.querySelectorAll("#status-chips .f-chip").forEach(b => b.classList.toggle("active", b.dataset.status === state.status));
+  document.querySelectorAll("#diff-chips .f-chip").forEach(b => b.classList.toggle("active", b.dataset.diff === state.compareDiff));
+  document.querySelectorAll("#toolbar-team-group .tp-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.size) === state.teamSize));
+
+  // Dynamic discipline category chips with counts
   const inScope = state.competitions.filter(c => getEffectiveEntry(c) !== null && (state.status === "all-with-inactive" || c.dateStatus !== "inactive"));
   const catCounts = {};
   for (const c of inScope) catCounts[c.category] = (catCounts[c.category] || 0) + 1;
-  const catSel = document.getElementById("cat-select");
-  catSel.innerHTML = [
-    `<option value="all">全部方向 (${inScope.length})</option>`,
-    ...state.categories.map(c => `<option value="${c.id}">${esc(c.label)} (${catCounts[c.id] || 0})</option>`)
+  document.getElementById("cat-chips").innerHTML = [
+    `<span class="f-label">方向</span>`,
+    `<button class="f-chip ${state.category === "all" ? "active" : ""}" data-cat="all" type="button">全部 <span class="f-chip-cnt">${inScope.length}</span></button>`,
+    ...state.categories.map(c =>
+      `<button class="f-chip ${state.category === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${esc(c.label)} <span class="f-chip-cnt">${catCounts[c.id] || 0}</span></button>`
+    )
   ].join("");
-  catSel.value = state.category;
-
-  document.getElementById("mode-select").value = state.competeMode;
-  document.getElementById("tier-select").value = state.tier;
-  document.getElementById("status-select").value = state.status;
-  document.getElementById("diff-select").value = state.compareDiff;
-  document.getElementById("sort-select").value = state.sort;
-
-  document.getElementById("mode-select").classList.toggle("is-filtered", state.competeMode !== "all");
-  document.getElementById("tier-select").classList.toggle("is-filtered", state.tier !== "all");
-  catSel.classList.toggle("is-filtered", state.category !== "all");
-  document.getElementById("status-select").classList.toggle("is-filtered", state.status !== "active");
-  document.getElementById("diff-select").classList.toggle("is-filtered", isCompare && state.compareDiff !== "all");
 
   // Mobile quick chips active state
   document.querySelectorAll("#mobile-quick-chips .q-chip").forEach(btn => {
     const m = btn.dataset.qmode;
     const s = btn.dataset.qstatus;
-    const active = (m && state.competeMode === m) || (s && state.status === s);
-    btn.classList.toggle("active", Boolean(active));
+    btn.classList.toggle("active", Boolean((m && state.competeMode === m) || (s && state.status === s)));
   });
 
   const hasSearch = state.search.length > 0;
@@ -444,8 +496,6 @@ function updateFilterUI() {
   const activeAny = hasActiveFilters();
   document.getElementById("reset-filters-inline").classList.toggle("hidden", !activeAny);
   document.getElementById("mobile-filter-dot").classList.toggle("hidden", !activeAny);
-
-  syncToolbarTeamButtons();
 
   const formulaEl = document.getElementById("team-formula-note");
   if (state.teamSize > 1) {
@@ -473,7 +523,7 @@ function renderDirectoryList(list) {
     document.getElementById("detail-content").innerHTML = `
       <div class="doc-card" style="text-align:center;padding:56px 24px;">
         <p class="empty-title">当前筛选条件下无匹配竞赛</p>
-        <p class="empty-sub">请调整上方或左侧筛选条件，或重置筛选查看完整目录。</p>
+        <p class="empty-sub">请调整上方筛选条件，或重置筛选查看完整目录。</p>
         <button class="btn-outline" id="detail-empty-reset" type="button">重置全部筛选</button>
       </div>
     `;
@@ -492,14 +542,14 @@ function renderDirectoryList(list) {
     const cd = getCountdown(comp, nowMs);
     const selected = comp.id === state.selectedId;
     const fav = state.favorites.has(comp.id);
-    const modeInfo = MODE_META[comp.competeMode] || MODE_META["team-project"];
+    const modeInfo = MODE_META[comp.competeMode] || MODE_META.project;
     const hitSnippet = getSearchHitSnippet(comp, q);
     return `
       <div class="dir-item ${selected ? "is-selected" : ""} ${comp.dateStatus === "inactive" ? "is-inactive" : ""}"
            data-select="${comp.id}" role="option" aria-selected="${selected}" tabindex="0">
         <div class="dir-top">
           <div class="dir-title-wrap">
-            ${renderListBadge(entry)}<span class="dir-title">${esc(comp.name)}</span>${fav ? '<span class="dir-fav-mark" title="已收藏">★</span>' : ""}
+            ${renderListBadge(entry)}<span class="dir-title">${esc(comp.name)}</span>${comp.hasGuide ? '<span class="dir-guide-dot" title="含深度备赛攻略">攻略</span>' : ""}${fav ? '<span class="dir-fav-mark" title="已收藏">★</span>' : ""}
           </div>
           <div class="dir-ddl ${cd.cls}" data-cd-id="${comp.id}">${cd.isUrgent ? '<span class="pulse-dot"></span>' : ""}${cd.main}</div>
         </div>
@@ -528,7 +578,7 @@ function renderAwardChips(tierObj, comp, effSize) {
   if (!tierObj.awards) {
     return `<span class="award-chip">${esc(tierObj.customRule || "视当年奖项设置")}</span>`;
   }
-  const isSplit = effSize > 1 && comp.competeMode !== "individual" && !tierObj.noTeamFormula;
+  const isSplit = effSize > 1 && !isSoloComp(comp) && !tierObj.noTeamFormula;
   const unit = isSplit ? "分/人" : "分";
   const chips = [];
   for (const k of ["special", "first", "second", "third", "awarded", "selected", "oPrize"]) {
@@ -547,7 +597,6 @@ function renderScoreSection(comp) {
 
   const maxAllowed = comp.maxTeamSize || 6;
   const effSize = getEffectiveTeamSizeForComp(comp, state.teamSize);
-
   const samePolicy = scs && scss && JSON.stringify(scs.tiers) === JSON.stringify(scss.tiers);
 
   const renderBlock = (title, pol, badgeText = "") => {
@@ -597,18 +646,15 @@ function renderScoreSection(comp) {
   }
 
   let capNote = "";
-  if (comp.competeMode === "individual") {
-    capNote = "该赛事为个人赛，获奖分值由本人独享，不适用团队主力折算公式。";
+  if (isSoloComp(comp)) {
+    capNote = "该赛事为个人独立计分赛项，获奖分值由本人独享，不适用团队主力折算公式。";
   } else if (state.teamSize > maxAllowed) {
     capNote = `当前全局测算为 ${state.teamSize} 人，但该赛制单队上限为 ${maxAllowed} 人，已自动按上限 ${maxAllowed} 人折算。`;
   } else if (comp.id === "ciiic") {
     capNote = "国创赛全国金奖按团队排位直认（第1至6名分别为 4 / 3 / 2.5 / 2 分），不适用常规系数；银奖、铜奖及市赛按主力人数折算。";
   }
 
-  const sectionHeading = state.policyId === "bupt_school_2021"
-    ? "校级认定框架与两院对照"
-    : "两院推免认定分值";
-
+  const sectionHeading = state.policyId === "bupt_school_2021" ? "校级认定框架与两院对照" : "两院推免认定分值";
   const teamBtns = [1, 2, 3, 4, 5, 6].map(n => {
     const disabled = n > maxAllowed;
     const active = effSize === n;
@@ -638,10 +684,9 @@ function renderDetailPane() {
   const cd = getCountdown(comp, Date.now());
   const { nextDeadline, nextDeadlineLabel } = getEffectiveDeadlineInfo(comp);
   const fav = state.favorites.has(comp.id);
-  const modeInfo = MODE_META[comp.competeMode] || MODE_META["team-project"];
+  const modeInfo = MODE_META[comp.competeMode] || MODE_META.project;
   const aiCls = AI_CLASS[comp.aiRecommend] || "ai-special";
 
-  // Update mobile thumb bar
   const mFav = document.getElementById("mobile-fav-btn");
   mFav.textContent = fav ? "★ 已收藏" : "☆ 收藏";
   mFav.classList.toggle("faved", fav);
@@ -716,18 +761,14 @@ function renderDetailPane() {
         <span class="ai-disclaimer">由 AI 综合评定，仅供参考</span>
       </div>
       <p class="ai-reason">${esc(comp.aiReason)}</p>
-      <div class="mode-explain"><strong>赛制特点：</strong>${esc(modeInfo.explain)}</div>
+      <div class="mode-explain"><strong>备赛重点：</strong>${esc(modeInfo.explain)}</div>
     </section>
 
     ${renderScoreSection(comp)}
 
     <section class="doc-card" id="detail-schedule-card">
-      <div class="sec-head">
-        <h3 class="sec-title">2027 赛季日程安排</h3>
-      </div>
-      <table class="milestone-table">
-        <tbody>${milestonesHtml}</tbody>
-      </table>
+      <div class="sec-head"><h3 class="sec-title">2027 赛季日程安排</h3></div>
+      <table class="milestone-table"><tbody>${milestonesHtml}</tbody></table>
     </section>
 
     <section class="doc-card" id="detail-spec-card">
@@ -757,9 +798,19 @@ function renderDetailPane() {
       </ol>
     </section>
 
+    ${comp.hasGuide ? `
+      <section class="doc-card" id="detail-guide-card">
+        <div class="sec-head">
+          <h3 class="sec-title">深度备赛攻略</h3>
+          <span class="guide-badge">guides/${esc(comp.id)}.md</span>
+        </div>
+        <div class="guide-md" id="detail-guide-body"><p style="color:var(--muted);">正在加载深度攻略...</p></div>
+      </section>
+    ` : ""}
+
     <footer class="doc-footer">
       <span>核验日期：${esc(comp.lastVerified)}${comp.verificationNote ? " · " + esc(comp.verificationNote) : ""}</span>
-      <span>最终认定以学院当年正式通知为准</span>
+      <a class="inline-link" href="https://github.com/Huafucius/bupt-comp-ddl/${comp.hasGuide ? "edit" : "new"}/main/guides/${comp.hasGuide ? esc(comp.id) + ".md" : "?filename=" + esc(comp.id) + ".md"}" target="_blank" rel="noopener">${comp.hasGuide ? "补充完善本赛攻略 (GitHub) ↗" : "贡献本赛深度攻略 (PR) ↗"}</a>
     </footer>
   `;
 
@@ -822,12 +873,14 @@ function renderDetailPane() {
       }
     });
   });
+
+  if (comp.hasGuide) {
+    loadGuideInto(comp.id, document.getElementById("detail-guide-body"));
+  }
 }
 
 function extractMilestoneMonths(m) {
   const txt = m.time || "";
-  const results = [];
-  // Match explicit YYYY-MM-DD or YYYY年M月D日
   const isoMatch = txt.match(/(202[67])-(\d{2})(?:-(\d{2}))?/);
   if (isoMatch) {
     const ym = `${isoMatch[1]}-${isoMatch[2]}`;
@@ -841,7 +894,6 @@ function extractMilestoneMonths(m) {
     const day = zhDate[3] ? `${mm}-${String(zhDate[3]).padStart(2, "0")}` : `${zhDate[2]}月`;
     if (TIMELINE_MONTHS.includes(ym)) return [{ ym, dayLabel: day, sortDay: Number(zhDate[3] || 32) }];
   }
-  // Match month ranges without explicit year (assume 2027 unless 12月)
   const monOnly = txt.match(/(\d{1,2})月(?:(\d{1,2})日)?/);
   if (monOnly) {
     const mNum = Number(monOnly[1]);
@@ -851,7 +903,7 @@ function extractMilestoneMonths(m) {
     const day = monOnly[2] ? `${mm}-${String(monOnly[2]).padStart(2, "0")}` : `${mNum}月`;
     if (TIMELINE_MONTHS.includes(ym)) return [{ ym, dayLabel: day, sortDay: Number(monOnly[2] || 32) }];
   }
-  return results;
+  return [];
 }
 
 function renderTimeline(list) {
@@ -865,15 +917,10 @@ function renderTimeline(list) {
     if (comp.dateStatus === "inactive") continue;
     let placedAny = false;
     for (const m of (comp.milestones || [])) {
-      const hits = extractMilestoneMonths(m);
-      for (const h of hits) {
+      for (const h of extractMilestoneMonths(m)) {
         monthBuckets[h.ym].push({
-          comp, entry,
-          stage: m.stage,
-          dayLabel: h.dayLabel,
-          sortDay: h.sortDay,
-          status: m.status === "confirmed" ? "confirmed" : "estimated",
-          fullTime: m.time
+          comp, entry, stage: m.stage, dayLabel: h.dayLabel, sortDay: h.sortDay,
+          status: m.status === "confirmed" ? "confirmed" : "estimated", fullTime: m.time
         });
         placedAny = true;
       }
@@ -882,12 +929,8 @@ function renderTimeline(list) {
       const ym = getEffectiveDeadlineInfo(comp).nextDeadline.slice(0, 7);
       if (monthBuckets[ym]) {
         monthBuckets[ym].push({
-          comp, entry,
-          stage: getShortEventLabel(comp),
-          dayLabel: `${Number(ym.slice(5))}月`,
-          sortDay: 32,
-          status: comp.dateStatus === "confirmed" ? "confirmed" : "estimated",
-          fullTime: comp.timeline2027
+          comp, entry, stage: getShortEventLabel(comp), dayLabel: `${Number(ym.slice(5))}月`,
+          sortDay: 32, status: comp.dateStatus === "confirmed" ? "confirmed" : "estimated", fullTime: comp.timeline2027
         });
       }
     }
@@ -974,19 +1017,12 @@ function downloadICS(comp) {
   const utc = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
   const start = new Date(dt.getTime() - 3600000);
   const ics = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//BUPT CompDDL//CN",
-    "BEGIN:VEVENT",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BUPT CompDDL//CN", "BEGIN:VEVENT",
     `UID:${comp.id}-${state.policyId}-2027@bupt-comp-ddl`,
-    `DTSTAMP:${utc(new Date())}`,
-    `DTSTART:${utc(start)}`,
-    `DTEND:${utc(dt)}`,
+    `DTSTAMP:${utc(new Date())}`, `DTSTART:${utc(start)}`, `DTEND:${utc(dt)}`,
     `SUMMARY:[截止] ${comp.name} - ${nextDeadlineLabel}`,
     `DESCRIPTION:官网：${comp.website}\\n校内通道：${comp.buptChannel}`,
-    `URL:${comp.website}`,
-    "END:VEVENT",
-    "END:VCALENDAR"
+    `URL:${comp.website}`, "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");
   const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
   const a = document.createElement("a");
@@ -1026,81 +1062,57 @@ function openMobileFilterSheet() {
   const catCounts = {};
   for (const c of inScope) catCounts[c.category] = (catCounts[c.category] || 0) + 1;
 
+  const chipGroup = (key, options, activeVal) => `
+    <div class="sheet-chip-grid" data-sheet-key="${key}">
+      ${options.map(([v, lbl]) => `<button class="f-chip ${activeVal === v ? "active" : ""}" data-val="${v}" type="button">${esc(lbl)}</button>`).join("")}
+    </div>
+  `;
+
   body.innerHTML = `
     <div class="sheet-field">
-      <label for="m-mode">参赛形式（个人赛与团队赛区分）</label>
-      <select id="m-mode" class="ctrl-select" style="max-width:none;height:40px;">
-        <option value="all">全部赛制</option>
-        <option value="individual">个人赛（单科功底）</option>
-        <option value="team-project">团队项目赛（可依托项目）</option>
-        <option value="team-contest">团队竞技赛（现场/限时）</option>
-        <option value="mixed">混合多赛道</option>
-      </select>
+      <label>竞赛类型（项目转化 vs 能力竞技）</label>
+      ${chipGroup("competeMode", [["all", "全部"], ["project", "项目作品类"], ["skill", "能力竞技类"], ["dual", "双轨兼含"]], state.competeMode)}
     </div>
     <div class="sheet-field">
-      <label for="m-tier">认定等级</label>
-      <select id="m-tier" class="ctrl-select" style="max-width:none;height:40px;">
-        <option value="all">全部等级</option>
-        <option value="S">S 级</option><option value="A+">A+ 级</option><option value="A">A 级</option>
-        <option value="B+">B+ 级</option><option value="B">B 级</option>
-      </select>
+      <label>认定等级</label>
+      ${chipGroup("tier", [["all", "全等级"], ["S", "S"], ["A+", "A+"], ["A", "A"], ["B+", "B+"], ["B", "B"]], state.tier)}
     </div>
     <div class="sheet-field">
-      <label for="m-cat">学科方向</label>
-      <select id="m-cat" class="ctrl-select" style="max-width:none;height:40px;">
-        <option value="all">全部方向 (${inScope.length})</option>
-        ${state.categories.map(c => `<option value="${c.id}">${esc(c.label)} (${catCounts[c.id] || 0})</option>`).join("")}
-      </select>
-    </div>
-    <div class="sheet-field">
-      <label for="m-status">状态与 AI 推荐</label>
-      <select id="m-status" class="ctrl-select" style="max-width:none;height:40px;">
-        <option value="active">在办赛事</option>
-        <option value="ai-top">AI 重点推荐</option>
-        <option value="ai-good">AI 重点及常规推荐</option>
-        <option value="confirmed">已公布日期</option>
-        <option value="soon90">90日内截止</option>
-        <option value="fav">已收藏</option>
-        <option value="all-with-inactive">全部（含已停办）</option>
-      </select>
+      <label>状态与 AI 推荐</label>
+      ${chipGroup("status", [["active", "在办赛事"], ["ai-top", "AI 重点推荐"], ["ai-good", "AI 重点+常规"], ["confirmed", "已公布日期"], ["soon90", "90日内"], ["fav", "★ 收藏"], ["all-with-inactive", "含已停办"]], state.status)}
     </div>
     ${isCompare ? `
       <div class="sheet-field">
-        <label for="m-diff">跨院归属</label>
-        <select id="m-diff" class="ctrl-select" style="max-width:none;height:40px;">
-          <option value="all">两院全量</option><option value="both">两院共有</option>
-          <option value="scs-only">仅计算机院</option><option value="scss-only">仅网安院</option>
-        </select>
+        <label>跨院归属</label>
+        ${chipGroup("compareDiff", [["all", "两院全量"], ["both", "两院共有"], ["scs-only", "仅计院"], ["scss-only", "仅网安"]], state.compareDiff)}
       </div>
     ` : ""}
     <div class="sheet-field">
-      <label for="m-sort">排序方式</label>
-      <select id="m-sort" class="ctrl-select" style="max-width:none;height:40px;">
-        <option value="deadline">按截止时间</option><option value="tier">按认定等级</option>
-        <option value="ai">按AI推荐层级</option><option value="name">按名称排序</option>
-      </select>
+      <label>学科方向</label>
+      ${chipGroup("category", [["all", `全部 (${inScope.length})`], ...state.categories.map(c => [c.id, `${c.label} (${catCounts[c.id] || 0})`])], state.category)}
     </div>
     <div class="sheet-field">
-      <label>主力成员人数测算（个人赛固定不折算）</label>
+      <label>排序方式</label>
+      ${chipGroup("sort", [["deadline", "截止时间"], ["tier", "认定等级"], ["ai", "AI 推荐"], ["name", "名称"]], state.sort)}
+    </div>
+    <div class="sheet-field">
+      <label>主力成员人数测算（个人赛独享不折算）</label>
       <div class="inline-team-switch" id="m-team-switch" style="justify-content:space-between;padding:4px;">
         ${[1, 2, 3, 4, 5, 6].map(n => `<button class="inline-team-btn ${state.teamSize === n ? "active" : ""}" data-msize="${n}" type="button" style="flex:1;height:34px;">${n}人</button>`).join("")}
       </div>
     </div>
   `;
 
-  document.getElementById("m-mode").value = state.competeMode;
-  document.getElementById("m-tier").value = state.tier;
-  document.getElementById("m-cat").value = state.category;
-  document.getElementById("m-status").value = state.status;
-  if (isCompare) document.getElementById("m-diff").value = state.compareDiff;
-  document.getElementById("m-sort").value = state.sort;
+  body.querySelectorAll("[data-sheet-key]").forEach(grp => {
+    grp.addEventListener("click", e => {
+      const btn = e.target.closest("[data-val]");
+      if (!btn) return;
+      state[grp.dataset.sheetKey] = btn.dataset.val;
+      grp.querySelectorAll(".f-chip").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
 
-  document.getElementById("m-mode").addEventListener("change", e => { state.competeMode = e.target.value; render(); });
-  document.getElementById("m-tier").addEventListener("change", e => { state.tier = e.target.value; render(); });
-  document.getElementById("m-cat").addEventListener("change", e => { state.category = e.target.value; render(); });
-  document.getElementById("m-status").addEventListener("change", e => { state.status = e.target.value; render(); });
-  if (isCompare) document.getElementById("m-diff").addEventListener("change", e => { state.compareDiff = e.target.value; render(); });
-  document.getElementById("m-sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
   document.getElementById("m-team-switch").addEventListener("click", e => {
     const btn = e.target.closest("[data-msize]");
     if (!btn) return;
@@ -1175,12 +1187,21 @@ function bindEvents() {
     searchInput.focus();
   });
 
-  document.getElementById("mode-select").addEventListener("change", e => { state.competeMode = e.target.value; render(); });
-  document.getElementById("tier-select").addEventListener("change", e => { state.tier = e.target.value; render(); });
-  document.getElementById("cat-select").addEventListener("change", e => { state.category = e.target.value; render(); });
-  document.getElementById("status-select").addEventListener("change", e => { state.status = e.target.value; render(); });
-  document.getElementById("diff-select").addEventListener("change", e => { state.compareDiff = e.target.value; render(); });
-  document.getElementById("sort-select").addEventListener("change", e => { state.sort = e.target.value; render(); });
+  // Expanded direct-click filter chip groups
+  const bindChipBar = (id, stateKey, attr) => {
+    document.getElementById(id).addEventListener("click", e => {
+      const btn = e.target.closest(`[data-${attr}]`);
+      if (!btn) return;
+      state[stateKey] = btn.dataset[attr];
+      render();
+    });
+  };
+  bindChipBar("mode-chips", "competeMode", "mode");
+  bindChipBar("sort-chips", "sort", "sort");
+  bindChipBar("tier-chips", "tier", "tier");
+  bindChipBar("status-chips", "status", "status");
+  bindChipBar("diff-chips", "compareDiff", "diff");
+  bindChipBar("cat-chips", "category", "cat");
 
   document.getElementById("toolbar-team-group").addEventListener("click", e => {
     const btn = e.target.closest("[data-size]");
@@ -1190,7 +1211,6 @@ function bindEvents() {
     render();
   });
 
-  // Mobile quick chips toggle
   document.getElementById("mobile-quick-chips").addEventListener("click", e => {
     const btn = e.target.closest(".q-chip");
     if (!btn) return;
@@ -1202,7 +1222,6 @@ function bindEvents() {
     render();
   });
 
-  // Mobile filter sheet
   document.getElementById("mobile-filter-btn").addEventListener("click", openMobileFilterSheet);
   document.getElementById("close-filter-sheet").addEventListener("click", closeMobileFilterSheet);
   document.getElementById("sheet-apply-btn").addEventListener("click", closeMobileFilterSheet);
@@ -1229,7 +1248,6 @@ function bindEvents() {
     }
   });
 
-  // Timeline milestone jump -> directory detail with return breadcrumb
   document.getElementById("timeline-list").addEventListener("click", e => {
     const btn = e.target.closest("[data-jump]");
     if (!btn) return;
@@ -1244,7 +1262,6 @@ function bindEvents() {
     if (rowEl) rowEl.scrollIntoView({ block: "center" });
   });
 
-  // Mobile bottom thumb bar
   document.getElementById("mobile-back-btn").addEventListener("click", () => {
     state.mobileDetailOpen = false;
     document.getElementById("detail-pane").classList.remove("is-mobile-open");
@@ -1255,14 +1272,12 @@ function bindEvents() {
     if (state.selectedId) toggleFav(state.selectedId);
   });
 
-  // Rules modal
   document.getElementById("open-rules-btn").addEventListener("click", openRulesModal);
   document.getElementById("close-rules-btn").addEventListener("click", closeRulesModal);
   document.getElementById("rules-modal-backdrop").addEventListener("click", e => {
     if (e.target.id === "rules-modal-backdrop") closeRulesModal();
   });
 
-  // Keyboard shortcuts
   document.addEventListener("keydown", e => {
     const tag = document.activeElement?.tagName;
     if (e.key === "Escape") {
@@ -1272,10 +1287,10 @@ function bindEvents() {
         state.mobileDetailOpen = false;
         document.getElementById("detail-pane").classList.remove("is-mobile-open");
       }
-    } else if (e.key === "/" && tag !== "INPUT" && tag !== "SELECT") {
+    } else if (e.key === "/" && tag !== "INPUT") {
       e.preventDefault();
       searchInput.focus();
-    } else if (state.view === "directory" && tag !== "INPUT" && tag !== "SELECT") {
+    } else if (state.view === "directory" && tag !== "INPUT") {
       if (e.key === "ArrowDown") { e.preventDefault(); stepSelection(1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); stepSelection(-1); }
     }

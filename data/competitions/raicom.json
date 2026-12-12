@@ -1,0 +1,64 @@
+{
+  "id": "raicom",
+  "name": "睿抗机器人开发者大赛（RAICOM）",
+  "shortName": "RAICOM睿抗",
+  "aliases": [
+    "RoboCom",
+    "睿抗机器人"
+  ],
+  "category": "robotics",
+  "teamType": "both",
+  "teamSize": "1-4人/队（含编程技能个人赛与工程团队赛）",
+  "cycle": "annual",
+  "website": "https://www.raicom.com.cn/",
+  "buptChannel": "参赛人员通过赛事官网直接注册报名，并同步关注北京邮电大学教务部春季竞赛通知及各学院转发安排。",
+  "deliverable": "CAIP强脑与编程技能赛道为算法机试或人工智能大模型应用开发，其余赛道为机器人工程与仿真项目。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-05-31T23:59:59+08:00",
+  "nextDeadlineLabel": "预计各省赛报名集中窗口（4月至5月）",
+  "timeline2027": "预计2027年3月至5月启动官网报名并发布校内通知，5月至7月开展各省赛选拔，7月至10月分阶段举行全国总决赛。",
+  "prevSchedule": "2026赛季于4月至7月分批开展报名与作品提交，4月至9月举行省赛，7月至10月分阶段举行全国总决赛，设有CAIM、CAIA、CAIP、CAIR四个赛道。",
+  "months": [
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "计算机学院与网络空间安全学院共同认定为A级竞赛。CAIP编程与人工智能创新类子赛项无需实体机器人；部分子赛项国赛于9月至10月举行，大三年级参赛前须核对成绩公布时间。",
+  "oneLiner": "两院A级机器人赛事，CAIP赛道支持纯软件形式参赛",
+  "difficulty": "中",
+  "recommendedGrades": "大一至大三",
+  "milestones": [
+    {
+      "stage": "官网分赛道报名",
+      "time": "2027年3月至5月（各赛道分批）",
+      "status": "estimated"
+    },
+    {
+      "stage": "省级区域选拔赛",
+      "time": "2027年5月至7月",
+      "status": "estimated"
+    },
+    {
+      "stage": "全国总决赛",
+      "time": "2027年7月至10月（分批举行）",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "全国总决赛于7月至10月分批举行，大三申请推免学生须选择8月31日前公布成绩的赛项。",
+    "国赛阶段通常按队收取约600元参赛费，报名省赛前应提前核实所属学院的经费报销政策。",
+    "CAIP赛道细分编程机试与人工智能应用等子项，报名时须核准类别，避免误报硬件实物赛道。"
+  ],
+  "mentorAdvice": "赛事赛道多元，具备算法或大模型基础者可优先选报CAIP个人编程或纯软件子项以降低硬件投入，机器人方向可组队申报工程赛道；大三须确认所报赛项8月底前出奖。",
+  "verificationNote": "已核验2026赛季四赛道分批办赛安排及CAIP强脑赛道设置；截至2026年12月12日，2027赛季官方通知尚未发布。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "dual",
+  "aiRecommend": "AI 常规推荐",
+  "aiReason": "两院共有A级且属能力与项目双轨赛事，兼顾CAIP个人编程与团队工程赛道，受众面广宜常规推荐。",
+  "maxTeamSize": 4
+}

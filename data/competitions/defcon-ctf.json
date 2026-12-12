@@ -1,0 +1,65 @@
+{
+  "id": "defcon-ctf",
+  "name": "DEFCON CTF（含“TCTF 国际竞赛 0CTF 决赛”前6名）",
+  "shortName": "DEFCON/0CTF",
+  "aliases": [
+    "DEFCON",
+    "0CTF",
+    "TCTF"
+  ],
+  "category": "cybersec",
+  "teamType": "team",
+  "teamSize": "CTF战队（主力前6名计分）",
+  "cycle": "annual",
+  "website": "https://defcon.org/",
+  "buptChannel": "无传统教务报名渠道，主要依托北邮天枢（Dubhe）等高水平CTF战队通过DEFCON官方资格赛或CTFtime积分赛晋级。",
+  "deliverable": "48小时高强度线上资格赛（涵盖Pwn、Reverse、Web、Crypto等方向解题）及拉斯维加斯现场Attack-Defense、King of the Hill攻防对抗。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-05-15T23:59:59+08:00",
+  "nextDeadlineLabel": "预计DEFCON 35资格赛（2027年5月）",
+  "timeline2027": "DEFCON 35资格赛预计于2027年5月举行，总决赛已公布为2027年8月5日至8日（拉斯维加斯）；0CTF截至2026年12月暂无排期。",
+  "prevSchedule": "DEFCON 34于2026年5月举行资格赛、8月7日至9日举行决赛；0CTF 2025于2025年12月20日至22日举办，2026年12月暂无排期。",
+  "months": [
+    "2027-05",
+    "2027-08"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "网络空间安全学院独有A级竞赛（计算机学院未列入），含0CTF决赛前6名，仅前6名主力成员计分；常规推免建议优先关注CISCN、强网杯、XCTF与网鼎杯。",
+  "oneLiner": "国际高水平网络安全攻防赛事，仅网安学院认定为A级",
+  "difficulty": "极高",
+  "recommendedGrades": "大二及以上",
+  "milestones": [
+    {
+      "stage": "35届会期公布",
+      "time": "2027年8月5日至8日（已公布）",
+      "status": "confirmed"
+    },
+    {
+      "stage": "35届资格赛",
+      "time": "预计2027年5月（线上48小时）",
+      "status": "estimated"
+    },
+    {
+      "stage": "35届总决赛",
+      "time": "2027年8月5日至8日（拉斯维加斯）",
+      "status": "confirmed"
+    },
+    {
+      "stage": "0CTF赛程",
+      "time": "截至2026年12月暂无排期，关注2027年底动态",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "仅网络空间安全学院认定为A级，计算机学院目录未收录，计算机学院学生参赛不计入本院加分。",
+    "跨校联合战队易因主力排名超出前6名或参赛主体归属不明，导致推免加分认定受阻。",
+    "0CTF与TCTF近年赛期不再固定，截至2026年12月未见排期，不宜作为常规推免规划项目。"
+  ],
+  "mentorAdvice": "该能力竞技类赛事竞争极为激烈且仅网安学院认定为A级，0CTF赛期尚无排期，不宜作为常规推免主选，请谨慎申报。常规加分建议优先规划CISCN、XCTF与强网杯。",
+  "verificationNote": "已核验DEFCON 35官方会期为2027年8月5日至8日（LVCC），资格赛按惯例于5月举行；CTFtime平台显示0CTF截至2026年12月暂无新排期。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 谨慎申报",
+  "aiReason": "仅网安学院认定的国际顶级能力竞技类赛事，入围门槛极高且计分限前六名，建议谨慎申报。",
+  "maxTeamSize": 6
+}

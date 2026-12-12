@@ -1,6 +1,6 @@
 {
   "meta": {
-    "schemaVersion": "2.1",
+    "schemaVersion": "2.3",
     "lastUpdated": "2026-12-12",
     "maintainer": "Huafucius (BUPT)",
     "totalCompetitions": 57,
@@ -38,7 +38,8 @@
         "label": "英语与综合"
       }
     ],
-    "aiRecommendNotice": "站内“AI 推荐”分级与推荐理由由人工智能模型依据两院推免认定分档、参赛形态（个人赛与团队项目/竞技赛差异）、专业契合度及8月31日推免时间节点综合生成，仅供备赛规划参考，不代表学校或学院官方立场。"
+    "aiRecommendNotice": "站内“AI 推荐”分级与推荐理由由人工智能模型依据两院推免认定分档、竞赛类型（项目作品类与能力竞技类差异）、专业契合度及8月31日推免时间节点综合生成，仅供备赛规划参考，不代表学校或学院官方立场。",
+    "guidesAvailable": 2
   },
   "competitions": [
     {
@@ -106,10 +107,11 @@
       "mentorAdvice": "低年级学生宜先加入高年级成熟团队并确保位列前6名，大二下学期依托大创或科研成果牵头申报“鸿雁杯”，同步完备系统原型与佐证材料以避开大三推免截点。",
       "verificationNote": "已核验2026届“鸿雁杯”及国创赛实际办赛进度。截至2026年12月，教育部尚未发布2027届正式通知，暂按往年春季启动周期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "全校通用S级团队项目赛，可依托大创、科研或高年级团队既有成果协作迭代申报，推免规划价值突出。",
-      "maxTeamSize": 6
+      "aiReason": "全校通用S级项目作品类赛事，可依托大创、科研或高年级团队既有成果协作迭代申报，推免规划价值突出。",
+      "maxTeamSize": 6,
+      "hasGuide": false
     },
     {
       "id": "challenge-cup-academic",
@@ -182,9 +184,9 @@
       "mentorAdvice": "2027届校内首轮遴选已启动，具备课题组论文、大创项目或成熟软硬件原型的团队应尽快经学院团委申报并明确前6名排序，严禁以课程设计或毕业设计直接报送。",
       "verificationNote": "已核验2026年12月10日“北邮青年”发布的2027年第二十届“挑战杯”校内遴选通知，学院截止日期为12月19日，12月20日12:00前报送校团委。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "全校通用S级团队项目赛，可依托大创、科研课题或高年级团队既有成果协作推进，学术与推免价值突出。",
+      "aiReason": "全校通用S级项目作品类赛事，可依托大创、科研课题或高年级团队既有成果协作推进，学术与推免价值突出。",
       "maxTeamSize": 6,
       "deadlinesByPolicy": {
         "scs_2026": {
@@ -195,7 +197,8 @@
           "nextDeadline": "2026-12-19T20:00:00+08:00",
           "nextDeadlineLabel": "第一轮校内遴选截止（网络空间安全学院 20:00）"
         }
-      }
+      },
+      "hasGuide": true
     },
     {
       "id": "challenge-cup-startup",
@@ -247,10 +250,11 @@
       "mentorAdvice": "2027年为轮空年份，大一与大二学生宜依托大创、科研或高年级团队成果积累落地佐证，于2027年11月申报2028届首轮遴选，大三学生宜改报春季在办赛事。",
       "verificationNote": "已核验第十五届全国决赛于2026年11月2日在大连理工大学闭幕，按奇偶年交替举办机制，第十六届预计于2027年底启动校内遴选。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "全校通用A+级团队项目赛，北邮办赛基础扎实，可依托大创、科研或高年级团队成果协作转化申报。",
-      "maxTeamSize": 6
+      "aiReason": "全校通用A+级项目作品类赛事，北邮办赛基础扎实，可依托大创、科研或高年级团队成果协作转化申报。",
+      "maxTeamSize": 6,
+      "hasGuide": false
     },
     {
       "id": "nuedc",
@@ -315,10 +319,11 @@
       "mentorAdvice": "2027年适逢国赛年份，具备嵌入式与控制基础者宜联合电子、信通专业队员组建3人队并参加春季校内集训选拔，纯软件背景且无硬件积累者宜审慎评估投入产出。",
       "verificationNote": "已核验2026年北京市赛由北邮承办及官方培训网运行状态。2027年全国赛正式章程通常于春季发布，当前进度按上届国赛周期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "重硬件高门槛S级团队竞技赛，4天3夜封闭实操高度依赖队员现场调试与协同实力，宜专项选报。",
-      "maxTeamSize": 3
+      "aiReason": "重硬件高门槛S级能力竞技类赛事，4天3夜封闭实操高度依赖队员现场调试与协同实力，宜专项选报。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "icpc",
@@ -386,10 +391,11 @@
       "mentorAdvice": "无算法基础者宜审慎评估，可先在Codeforces稳定达到1600分以上再参与春季选拔；有专项规划者宜大一组建固定3人队长期训练，把握大二学年获奖窗口。",
       "verificationNote": "已核验ICPC北京总部（icpc.pku.edu.cn）发布的2026至2027赛季EC-Final时间与地点（2027年1月26日至28日，杭州）及北邮春、秋季校内选拔机制。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "高壁垒长周期团队竞技赛，5小时机试高度依赖队员现场限时解题协同实力，宜算法方向专项选报。",
-      "maxTeamSize": 3
+      "aiReason": "高壁垒长周期能力竞技类赛事，5小时机试高度依赖队员现场限时解题协同实力，宜算法方向专项选报。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "cumcm",
@@ -460,10 +466,11 @@
       "mentorAdvice": "建议最迟于大二升大三暑期按建模、编程与写作分工组建3人队，参加校内培训并演练近5年真题，规范申报人工智能工具使用，力争全国二等奖及以上。",
       "verificationNote": "已核验mcm.edu.cn官网，2026届9月竞赛及年底获奖名单均已发布并试行AI工具使用规定，2027届按历年3月发首次通知、9月开赛规律预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "全校通用S级团队竞技赛，74小时限时解题依赖建模、编程与写作协同实力，两院推免价值突出。",
-      "maxTeamSize": 3
+      "aiReason": "全校通用S级能力竞技类赛事，74小时限时解题依赖建模、编程与写作协同实力，两院推免价值突出。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "robocon",
@@ -521,10 +528,11 @@
       "mentorAdvice": "拟发展嵌入式、控制或具身智能方向者宜在大一秋季招新加入校队；若仅以推免加分为目的，因备赛耗时极长且仅前6名计分，计算机与网安学生宜审慎评估。",
       "verificationNote": "已核验robocon.org.cn，2026年8至10月已发布第26届“女娲补天”与足式赛V2版规则，2027年报名与全国赛时间暂按往年规律预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "重硬件长周期团队竞技赛，依托校队全学年研发与现场实操对抗，依赖多专业协同实力，宜专项选报。",
-      "maxTeamSize": 6
+      "aiReason": "重硬件长周期能力竞技类赛事，依托校队全学年研发与现场实操对抗，依赖多专业协同实力，宜专项选报。",
+      "maxTeamSize": 6,
+      "hasGuide": false
     },
     {
       "id": "dachuang-annual",
@@ -589,10 +597,11 @@
       "mentorAdvice": "已加入课题组开展论文撰写或系统研发者，宜在大二5月申报国家级大创项目，大三结题阶段同步申报论文或成果展示推荐，避免大三立项错过次年推免截点。",
       "verificationNote": "已核验gjcxcy.cn与北邮win.bupt.edu.cn，第19届年会定于2026年12月25日至27日举行，2027年大创立项与第20届年会进度按往年预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "在办A+级团队项目赛，可依托既有国家级大创与科研课题成果协作推进，但受限于前置1年立项周期。",
-      "maxTeamSize": 5
+      "aiReason": "在办A+级项目作品类赛事，可依托既有国家级大创与科研课题成果协作推进，但受限于前置1年立项周期。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "engineering-practice",
@@ -652,10 +661,11 @@
       "mentorAdvice": "2027年适逢第十届国赛年份，计算机与网安学生可联合自动化学院队员组队申报智能+或虚拟仿真赛道，密切关注冬季校内选拔，以全国总决赛获奖为目标。",
       "verificationNote": "已核验北京市教委第14届市赛通知及http://www.gcxl.edu.cn/（仅支持HTTP访问），市赛暂定2027年4月中旬，全国赛暂定7至8月。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "奇数年A+级团队竞技赛，侧重工程实操与仿真现场协同实力，受限于细分方向门槛及仅国赛计分。",
-      "maxTeamSize": 4
+      "aiReason": "奇数年A+级能力竞技类赛事，侧重工程实操与仿真现场协同实力，受限于细分方向门槛及仅国赛计分。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "ciciec",
@@ -721,10 +731,11 @@
       "mentorAdvice": "体系结构、硬件安全或FPGA方向学生可常规申报，依托大创或科研团队既有项目迭代，宜全本科生组队入A组；7月上旬国赛不误推免，须于3月5日前报名。",
       "verificationNote": "已核验univ.ciciec.com于2026年12月11日发布的工信人才〔2026〕258号正式通知，2027年各阶段时间节点均为官方确认日期。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "A+级团队项目赛，可依托大创、科研或高年级团队芯片项目迭代协作，硬件门槛高故列常规推荐。",
-      "maxTeamSize": 3
+      "aiReason": "A+级项目作品类赛事，可依托大创、科研或高年级团队芯片项目迭代协作，硬件门槛高故列常规推荐。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "smartcar",
@@ -788,10 +799,11 @@
       "mentorAdvice": "嵌入式与自动驾驶方向学生可常规申报，依托校车队强化硬件与控制实操互补；因分赛区不计分且8月国赛临近推免截止，建议大一入队、大二完赛。",
       "verificationNote": "已核验smartcar.zone及第22届前期规则规划，官网尚未公布第22届正式日程，现按往年6月报名及暑期办赛规律估算。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "A+级团队竞技赛，重现场制板调试与队员实操能力互补，备赛周期长且分赛区不计分，列常规推荐。",
-      "maxTeamSize": 5
+      "aiReason": "A+级能力竞技类赛事，重现场制板调试与队员实操能力互补，备赛周期长且分赛区不计分，列常规推荐。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "sanchuang",
@@ -864,10 +876,11 @@
       "mentorAdvice": "建议重点申报，可依托现有大创、科研或高年级团队AI及大数据项目迭代参赛，按规择报实战赛；务必于1月20日前完成官网组队注册，后续完善系统与答辩。",
       "verificationNote": "已核验3chuang.net公布的第十七届官方日程，2027年1月20日网报截止及校赛、省赛、国赛时间窗口均为官方确认日期。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "A+级团队项目赛，可依托现有大创、科研或高年级团队项目迭代协作，适配软件方向，列重点推荐。",
-      "maxTeamSize": 5
+      "aiReason": "A+级项目作品类赛事，可依托现有大创、科研或高年级团队项目迭代协作，适配软件方向，列重点推荐。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "cupt-physics-exp",
@@ -937,10 +950,11 @@
       "mentorAdvice": "宜作为专项选报，大一、大二修读大学物理期间可跨院与物理或电子学院组队，承担测控与仿真分工并确保真实实验数据；创新赛11月决赛，大四参赛不赶推免。",
       "verificationNote": "已核验2026年第十二届创新赛会旗移交合肥工业大学情况及本校物理学院3至4月校赛规律，2027年创新赛与奇数年教学赛具体日程待官方首轮通知。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "A+级团队竞技赛，重实验装置实操与跨学科实操能力互补，名额偏向物理类学院，列专项选报。",
-      "maxTeamSize": 5
+      "aiReason": "A+级能力竞技类赛事，重实验装置实操与跨学科实操能力互补，名额偏向物理类学院，列专项选报。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "fltrp",
@@ -1012,10 +1026,11 @@
       "mentorAdvice": "仅建议英语应用与思辨能力突出者专项选报，个人赛道分值独享但北京赛区竞争激烈；申报新赛项须先向教务核实认定，秋赛12月决赛须最晚于大三秋季获奖。",
       "verificationNote": "已核验2026年12月5日至7日理解当代中国全国总决赛办赛情况、2027年口译赛项隔年恢复安排及第29届辩论赛2026年11月校选启动动态。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "mixed",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "A+级混合多赛道赛事，含个人赛与双人辩论赛，个人赛独享分值但高度依赖英语功底，列专项选报。",
-      "maxTeamSize": 2
+      "aiReason": "A+级能力竞技类赛事，含个人演讲写作阅读与双人辩论赛，高度依赖长期英语功底，列专项选报。",
+      "maxTeamSize": 2,
+      "hasGuide": false
     },
     {
       "id": "craic",
@@ -1075,10 +1090,11 @@
       "mentorAdvice": "建议重点申报，可依托现有大创、科研或高年级团队成果迭代，优先选择大模型应用或仿真算法纯软件赛道；须同步完成校内备案，8月前完赛不误大三推免。",
       "verificationNote": "已核验2026年第28届CRAIC于5月底举行北京市赛及6月底至7月分批举行全国决赛的办赛实况，2027年第29届日程待春季官方通知。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "A+级团队项目赛，可依托现有大创、科研或高年级团队项目迭代协作，设纯软件赛道，列重点推荐。",
-      "maxTeamSize": 3
+      "aiReason": "A+级项目作品类赛事，可依托现有大创、科研或高年级团队项目迭代协作，设纯软件赛道，列重点推荐。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "triz-innovation",
@@ -1139,10 +1155,11 @@
       "mentorAdvice": "原教育部赛事已升级更名为中创杯，建议谨慎申报；拟依托现有大创或科研项目补齐TRIZ推导参赛者，报名前务必向学院教务核实当年推免认定映射关系。",
       "verificationNote": "已核验2026年第14届中国TRIZ杯8月决赛及2026年中国创新方法大赛11月决赛信息，并确认原教育部体系赛事已升级更名为中创杯。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 谨慎申报",
-      "aiReason": "团队项目赛，虽可依托大创或科研项目迭代协作，但原赛事已更名升级，认定口径待核实，列谨慎申报。",
-      "maxTeamSize": 5
+      "aiReason": "项目作品类赛事，虽可依托大创或科研项目迭代协作，但原赛事已更名升级，认定口径待核实，列谨慎申报。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "cmc-math",
@@ -1212,10 +1229,11 @@
       "mentorAdvice": "高数功底扎实者建议重点申报，个人闭卷笔试独享分值且无法依靠团队弥补短板；宜于大二或大三上学期备考冲刺省一（A级2分）及决赛国奖，大四不赶推免。",
       "verificationNote": "已核验第18届初赛于2026年11月14日举行、2026年12月处于赛区成绩公示期，2027年4月全国决赛由大连理工大学承办。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "individual",
+      "competeMode": "skill",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "双档认定个人赛，纯个人基础考核、无法借助团队协作弥补短板，独享分值但高度依赖高数功底，列重点推荐。",
-      "maxTeamSize": 1
+      "aiReason": "双档认定能力竞技类个人赛，纯个人基础考核、无法借助团队协作弥补短板，独享分值但高度依赖高数功底，列重点推荐。",
+      "maxTeamSize": 1,
+      "hasGuide": false
     },
     {
       "id": "bj-dachuang-expo",
@@ -1272,10 +1290,11 @@
       "mentorAdvice": "仅建议已立项大创且结题优秀的团队专项选报，依托既有大创项目迭代推优；因属B+级且近年市级独立设奖较少，不宜作主渠道，宜同步冲刺国创年会或挑战杯。",
       "verificationNote": "已核验2026年北京市大创项目持续开展及本校5月第17届校级大创展举办实况，同时提示市级独立设奖成果展近年较少单独举办。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "B+级团队项目赛，虽可依托现有大创或科研项目迭代推优，但近年市级独立设奖较少，列专项选报。",
-      "maxTeamSize": 5
+      "aiReason": "B+级项目作品类赛事，虽可依托现有大创或科研项目迭代推优，但近年市级独立设奖较少，列专项选报。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "swcontest",
@@ -1338,10 +1357,11 @@
       "mentorAdvice": "建议计院学生按常规推荐规划，于2027年1月15日前完成人工智能命题原型并组建3人团队参赛，网安院学生须先核实本院认定目录。",
       "verificationNote": "已核验第二十届官方赛程及高校转发通知，2027年1月15日初赛截稿、4月全国复赛及5月22日至23日全国总决赛时间均已确认。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "仅计算机学院认定A级，属免报名费团队项目赛，周期短且5月完赛，列为常规推荐。",
-      "maxTeamSize": 4
+      "aiReason": "仅计算机学院认定A级，属免报名费项目作品类赛事，周期短且5月完赛，列为常规推荐。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "lanqiao",
@@ -1403,10 +1423,11 @@
       "mentorAdvice": "适合编程与算法功底扎实的个人选手重点备赛，须报考大学A组并于2026年12月17日前完成校审缴费，围绕数据结构与动态规划强化演练以冲击国赛。",
       "verificationNote": "已核验第十八届蓝桥杯官方赛程及本校教务报名通知，2026年12月18日14:00报名截止、2027年4月10日省级赛时间及每人300元报名费用均已确认。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "individual",
+      "competeMode": "skill",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "两院共有A级个人赛，个人机试独享分值无团队折算，高度依赖编程算法功底，予以重点推荐。",
-      "maxTeamSize": 1
+      "aiReason": "两院共有A级能力竞技类个人赛，个人机试独享分值无团队折算，高度依赖编程算法功底，予以重点推荐。",
+      "maxTeamSize": 1,
+      "hasGuide": false
     },
     {
       "id": "c4-contest",
@@ -1480,10 +1501,11 @@
       "mentorAdvice": "建议结合专长重点选报对应子赛，大三用于推免者宜选4月天梯赛或8月完赛的网络技术与大数据赛道，低年级可规划11月决赛的移动应用或人工智能赛道。",
       "verificationNote": "已核验中国高校计算机大赛官网（HTTP协议可访问）及2026年五大子赛实际排期（含11月移动应用与人工智能全国总决赛），2027年正式通知预计于春季3月起陆续发布。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "mixed",
+      "competeMode": "dual",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "两院共有A级混合多赛道赛事，兼含天梯赛团队竞技与四类项目赛，专业契合度高，予以重点推荐。",
-      "maxTeamSize": 5
+      "aiReason": "两院共有A级能力与项目双轨赛事，兼含天梯赛团队竞技与四类项目赛，专业契合度高，予以重点推荐。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "jsjds",
@@ -1548,10 +1570,11 @@
       "mentorAdvice": "建议大一至大三学生依托课程或大创项目重点筹备，控制3人以内团队以减少分值折算，按春季校赛与市赛节点逐级申报，大三须留意国赛公示时限。",
       "verificationNote": "已核验官网2026年第十九届7月至8月分场全国决赛及9月14日获奖公告节点，2027年第二十届总通知预计于年初发布。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "两院共有A级团队项目赛，赛道覆盖广泛，可依托课程设计或大创成果迭代参赛，予以重点推荐。",
-      "maxTeamSize": 5
+      "aiReason": "两院共有A级项目作品类赛事，赛道覆盖广泛，可依托课程设计或大创成果迭代参赛，予以重点推荐。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "cnsoftbei",
@@ -1621,10 +1644,11 @@
       "mentorAdvice": "建议有工程基础的团队重点关注3月下旬企业赛题，依托课程或大创成果严格对标评测指标开发，于6月底前提交完整系统，大三须留意8月下旬终榜窗口。",
       "verificationNote": "已核验官网2026年12月9日发布的第十六届赛题原型征集通知（截止2027年1月20日），学生报名及决赛排期参照2026年第十五届周期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "两院共有A级团队项目赛，免校赛直报企业命题，可依托课程或大创成果迭代开发，予以重点推荐。",
-      "maxTeamSize": 4
+      "aiReason": "两院共有A级项目作品类赛事，免校赛直报企业命题，可依托课程或大创成果迭代开发，予以重点推荐。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "fwwb",
@@ -1695,10 +1719,11 @@
       "mentorAdvice": "建议计院学生按常规推荐择优申报无校内限额的A类企业命题，宜组3人团队兼顾系统开发与商业可行性论证，网安院学生须核实本院认定政策。",
       "verificationNote": "已核验官网2026年10月30日启动仪式信息及11月20日第十八届A、D赛道征题函件，学生网络报名及各阶段赛程按第十七届周期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "仅计算机学院认定A级的团队项目赛，A类企业命题无校内限额，兼考工程与商业方案，列为常规推荐。",
-      "maxTeamSize": 5
+      "aiReason": "仅计算机学院认定A级的项目作品类赛事，A类企业命题无校内限额，兼考工程与商业方案，列为常规推荐。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "huawei-ict",
@@ -1763,10 +1788,11 @@
       "mentorAdvice": "第十一届已截报，建议按常规推荐规划第十二届秋季报名，组建3人团队依专长选择实践赛机考或创新与算子项目赛道，并重点强化华为生态实操演练。",
       "verificationNote": "已核验2026年秋季高校转发的第十一届华为ICT大赛官方赛程，确认实践、创新、编程及算子等赛道设置与2027年3月至4月中国总决赛安排。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "mixed",
+      "competeMode": "dual",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "两院共有A级混合多赛道赛事，兼含实践赛实操与创新赛项目答辩，仅认全国赛奖项，列为常规推荐。",
-      "maxTeamSize": 3
+      "aiReason": "两院共有A级能力与项目双轨赛事，兼含实践赛实操与创新赛项目答辩，仅认全国赛奖项，列为常规推荐。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "huawei-smart-design",
@@ -1818,10 +1844,11 @@
       "mentorAdvice": "该赛事已确认停办且无2027年办赛计划，不宜纳入推免规划，人工智能方向团队建议直接改选计算机设计大赛、CRAIC或中国软件杯等在办赛事。",
       "verificationNote": "经核验中国人工智能学会（CAAI）官网及公开赛讯，该赛事自2019年第九届后至2026年无办赛记录，确认已停办。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "已停办",
-      "aiReason": "历史形态为团队项目赛，虽仍列于两院A级目录，但自2019年第九届后已停办，暂不可申报。",
-      "maxTeamSize": 5
+      "aiReason": "历史形态为项目作品类赛事，虽仍列于两院A级目录，但自2019年第九届后已停办，暂不可申报。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "cloud-computing",
@@ -1872,10 +1899,11 @@
       "mentorAdvice": "该赛事已长期停办且原官网失效，切勿与地方或企业同类竞赛混淆，拟从事云原生与分布式系统研发的团队建议改选C4、中国软件杯或华为ICT大赛。",
       "verificationNote": "经核验原东南大学赛事主页已下线，2018年第四届后至2026年底无第五届及重启通知，确认已停办。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "已停办",
-      "aiReason": "历史形态为团队项目赛，仅计院目录留存，自2018年第四届后已停办且官网下线，不宜规划。",
-      "maxTeamSize": 4
+      "aiReason": "历史形态为项目作品类赛事，仅计院目录留存，自2018年第四届后已停办且官网下线，不宜规划。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "ciscn",
@@ -1948,10 +1976,11 @@
       "mentorAdvice": "侧重攻防实践的学生须在12月13日前完成第二十届创新实践能力赛报名；侧重系统研发与论文的学生可依托既有科研或大创项目准备次年5月底启动的作品赛，注意自由作品赛仅限本专科生申报。",
       "verificationNote": "已逐页核验官网红头通知原图（view/426实践赛通知、view/412第十九届作品赛通知、view/421及view/423获奖公示与9月3日正式公布文件）。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "mixed",
+      "competeMode": "dual",
       "aiRecommend": "AI 重点推荐",
-      "aiReason": "两院共有A级混合多赛道赛事，兼含攻防竞技实践赛与项目答辩作品赛，专业契合度高，予以重点推荐。",
-      "maxTeamSize": 4
+      "aiReason": "两院共有A级能力与项目双轨赛事，兼含攻防竞技实践赛与项目答辩作品赛，专业契合度高，予以重点推荐。",
+      "maxTeamSize": 4,
+      "hasGuide": true
     },
     {
       "id": "chinacodes",
@@ -2013,13 +2042,14 @@
         "初赛考查密码学基础选择与判断题（含SM国密算法与数论），未通过初赛将直接淘汰。",
         "决赛采用匿名答辩并现场查验系统运行效果与协议安全性，须避免仅提交演示文稿而缺乏实际实现。"
       ],
-      "mentorAdvice": "本赛为团队竞技赛，适合已修密码学课程的网安与计院学生常规申报。建议大二下学期联系导师确定选题，统筹初赛机考与系统研发，最晚大三上学期参赛以衔接推免。",
+      "mentorAdvice": "本赛为能力竞技类赛事，适合已修密码学课程的网安与计院学生常规申报。建议大二下学期联系导师确定选题，统筹初赛机考与系统研发，最晚大三上学期参赛以衔接推免。",
       "verificationNote": "已核验第11届（2026年）于11月26日至28日在长沙闭幕并产生221项获奖，第12届（2027年）通知尚未发布，按历年惯例预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "两院共有A级团队竞技赛，含密码机考与系统研发答辩，具备专业基础者适宜常规申报。",
-      "maxTeamSize": 4
+      "aiReason": "两院共有A级能力竞技类赛事，含密码机考与系统研发答辩，具备专业基础者适宜常规申报。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "defcon-ctf",
@@ -2078,13 +2108,14 @@
         "跨校联合战队易因主力排名超出前6名或参赛主体归属不明，导致推免加分认定受阻。",
         "0CTF与TCTF近年赛期不再固定，截至2026年12月未见排期，不宜作为常规推免规划项目。"
       ],
-      "mentorAdvice": "该团队竞技赛竞争极为激烈且仅网安学院认定为A级，0CTF赛期尚无排期，不宜作为常规推免主选，请谨慎申报。常规加分建议优先规划CISCN、XCTF与强网杯。",
+      "mentorAdvice": "该能力竞技类赛事竞争极为激烈且仅网安学院认定为A级，0CTF赛期尚无排期，不宜作为常规推免主选，请谨慎申报。常规加分建议优先规划CISCN、XCTF与强网杯。",
       "verificationNote": "已核验DEFCON 35官方会期为2027年8月5日至8日（LVCC），资格赛按惯例于5月举行；CTFtime平台显示0CTF截至2026年12月暂无新排期。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 谨慎申报",
-      "aiReason": "仅网安学院认定的国际顶级团队竞技赛，入围门槛极高且计分限前六名，建议谨慎申报。",
-      "maxTeamSize": 6
+      "aiReason": "仅网安学院认定的国际顶级能力竞技类赛事，入围门槛极高且计分限前六名，建议谨慎申报。",
+      "maxTeamSize": 6,
+      "hasGuide": false
     },
     {
       "id": "xctf",
@@ -2142,13 +2173,14 @@
         "单次参加分站赛不足以晋级，须通过分站赛夺冠或全年累计积分获取总决赛资格。",
         "总决赛包含A&D攻防与Live Solo环节，仅熟悉常规Web或Misc解题难以满足现场要求。"
       ],
-      "mentorAdvice": "本赛为高门槛团队竞技赛且仅网安学院计分，仅建议具备CTF战队基础者专项选报。拟参赛者可于大一通过TSCTF进入天枢梯队，系统备战分站积分与攻防决赛。",
+      "mentorAdvice": "本赛为高门槛能力竞技类赛事且仅网安学院计分，仅建议具备CTF战队基础者专项选报。拟参赛者可于大一通过TSCTF进入天枢梯队，系统备战分站积分与攻防决赛。",
       "verificationNote": "已于2026年12月12日复核攻防世界官网与第9届赛况，第10届总决赛截至核验日尚未公布，沿用分站赛春秋季滚动节奏估算。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "仅网安学院认定的高门槛CTF团队竞技赛，须依托战队长期积分晋级，适合专项选报。",
-      "maxTeamSize": 6
+      "aiReason": "仅网安学院认定的高门槛CTF能力竞技类赛事，须依托战队长期积分晋级，适合专项选报。",
+      "maxTeamSize": 6,
+      "hasGuide": false
     },
     {
       "id": "qiangwangbei",
@@ -2206,13 +2238,14 @@
         "商业安全战队与高校战队同场排名，仅前32名晋级线下总决赛，未晋级线下无国家级获奖认定。",
         "线下决赛增设AI-AWD智能体对抗与Real World环境，仅掌握传统CTF题型难以应对。"
       ],
-      "mentorAdvice": "本赛为高门槛团队竞技赛且仅网安学院认定为A级，仅建议CTF战队骨干专项选报。因线下含实战漏洞与攻防且决赛在11月底，拟用于推免须最晚大三上学期参赛。",
+      "mentorAdvice": "本赛为高门槛能力竞技类赛事且仅网安学院认定为A级，仅建议CTF战队骨干专项选报。因线下含实战漏洞与攻防且决赛在11月底，拟用于推免须最晚大三上学期参赛。",
       "verificationNote": "已于2026年12月12日核验强网杯官网与第10届闭幕报道，确认第10届已于2026年11月29日结束，2027年按第11届秋季赛程周期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "仅网安学院认定的高门槛团队竞技赛，与商业战队同场角逐且赛期靠后，适合专项选报。",
-      "maxTeamSize": 4
+      "aiReason": "仅网安学院认定的高门槛能力竞技类赛事，与商业战队同场角逐且赛期靠后，适合专项选报。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "wangdingcup",
@@ -2266,13 +2299,14 @@
         "仅网络空间安全学院认定为A级，计算机学院未收录；11月底决赛晚于当年9月推免材料提交时间。",
         "报名须准确选择青龙组（高校组），误选其他分组将与企业专业安全队伍同组竞争。"
       ],
-      "mentorAdvice": "本赛为高门槛团队竞技赛且仅网安学院计分，2026年停档且第5届赛期未定，仅建议成熟CTF战队专项选报并选青龙组，常规推免仍应依托CISCN与XCTF。",
+      "mentorAdvice": "本赛为高门槛能力竞技类赛事且仅网安学院计分，2026年停档且第5届赛期未定，仅建议成熟CTF战队专项选报并选青龙组，常规推免仍应依托CISCN与XCTF。",
       "verificationNote": "已于2026年12月12日访问网鼎杯官网核验，页面仍停留在2024年第4届信息，2026年未举办且第5届暂无公布。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "仅网安学院认定的高门槛CTF团队竞技赛，且第5届赛期未定，适合有基础者专项选报。",
-      "maxTeamSize": 4
+      "aiReason": "仅网安学院认定的高门槛CTF能力竞技类赛事，且第5届赛期未定，适合有基础者专项选报。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "x-nuca",
@@ -2316,13 +2350,14 @@
         "网络空间安全学院2023版加分目录仍列此项，但2020年后已停办，不宜依旧表查找报名入口。",
         "原域名xnuca.erangelab.com已失效，检索到的第三方链接存在钓鱼风险，请勿访问。"
       ],
-      "mentorAdvice": "该团队竞技赛虽仍见于网安学院历史目录，但2020年后已停办且官网下线，已无参赛条件。请勿轻信原域名第三方链接，网安推免规划应转向CISCN或XCTF。",
+      "mentorAdvice": "该能力竞技类赛事虽仍见于网安学院历史目录，但2020年后已停办且官网下线，已无参赛条件。请勿轻信原域名第三方链接，网安推免规划应转向CISCN或XCTF。",
       "verificationNote": "已于2026年12月12日复核历史赛事公告与近年高校战队参赛记录，确认2021年至2026年均无新赛季且原官网下线，确已停办。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "已停办",
-      "aiReason": "原高校网安团队竞技赛自2020年后已事实停办且官网下线，2027年无开赛计划。",
-      "maxTeamSize": 4
+      "aiReason": "原高校网安能力竞技类赛事自2020年后已事实停办且官网下线，2027年无开赛计划。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "ccpc",
@@ -2389,13 +2424,14 @@
         "同等竞技水平下ICPC区域赛认定为A+级，CCPC认定为A级，分配名额时可优先争取ICPC分站。",
         "全国邀请赛与省赛未必等同于分站赛国家级奖项，报名前须向集训队核实学院当年加分认定口径。"
       ],
-      "mentorAdvice": "本赛为高门槛三人算法团队竞技赛，仅建议已具备ACM系统训练基础者专项选报。拟参赛须尽早通过校赛进入集训队，并与ICPC统筹规划分站名额及推免时间。",
+      "mentorAdvice": "本赛为高门槛三人算法能力竞技类赛事，仅建议已具备ACM系统训练基础者专项选报。拟参赛须尽早通过校赛进入集训队，并与ICPC统筹规划分站名额及推免时间。",
       "verificationNote": "已于2026年12月12日复核CCPC官网与第12届分站赛程，第12届分站赛已于2026年秋季结束，2027年春季总决赛及第13届秋季赛程按往届节奏预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "两院共有A级算法团队竞技赛，门槛高且需经集训队选拔，适合有ACM基础者专项选报。",
-      "maxTeamSize": 3
+      "aiReason": "两院共有A级算法能力竞技类赛事，门槛高且需经集训队选拔，适合有ACM基础者专项选报。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "ccsp",
@@ -2465,10 +2501,11 @@
       "mentorAdvice": "本赛为高门槛个人赛，全额计分不折算，仅建议具备系统编程与算法训练基础者专项选报。建议大二春季取得350分以上CSP成绩，并于同年10月参赛以衔接推免。",
       "verificationNote": "已于2026年12月12日复核CCF官网及cspro.org，确认第44次CSP于2026年12月13日开考，2026年CCSP已于10月结束，2027年赛程按年度规律预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "individual",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "两院共有A级高门槛个人赛，全额计分但须CSP高分晋级并考系统编程，适合专项选报。",
-      "maxTeamSize": 1
+      "aiReason": "两院共有A级高门槛能力竞技类个人赛，全额计分但须CSP高分晋级并考系统编程，适合专项选报。",
+      "maxTeamSize": 1,
+      "hasGuide": false
     },
     {
       "id": "socchina",
@@ -2532,13 +2569,14 @@
         "芯片应用赛道8月公布结果可计入当年推免，FPGA赛道11月决赛晚于当年8月31日截止日期。",
         "热门开发板申请与调试周期较长，建议寒假后即确定选题并购置硬件，避免4月后才搭建环境。"
       ],
-      "mentorAdvice": "本赛为团队项目赛，适宜具备嵌入式开发基础者常规申报。拟用于当年推免应优先申报8月结赛的芯片应用赛道，寒假后尽早备板调试，并注意网安不认FPGA单项赛。",
+      "mentorAdvice": "本赛为项目作品类赛事，适宜具备嵌入式开发基础者常规申报。拟用于当年推免应优先申报8月结赛的芯片应用赛道，寒假后尽早备板调试，并注意网安不认FPGA单项赛。",
       "verificationNote": "已核验官网及2026年第9届各赛道实际时间节点，2027年第10届官方通知截至2026年12月12日尚未发布，按历年规律预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "两院共有A级团队项目赛，支持协作开发嵌入式软硬件作品，须留足硬件周期，适宜常规申报。",
-      "maxTeamSize": 3
+      "aiReason": "两院共有A级项目作品类赛事，支持协作开发嵌入式软硬件作品，须留足硬件周期，适宜常规申报。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "iot-contest",
@@ -2600,13 +2638,14 @@
         "全国总决赛多在8月下旬举行，大三升大四学生须核实获奖公示是否在8月31日前发布。",
         "选择企业命题赛道须严格采用指定芯片或云平台，混用非指定器件将被取消评审资格。"
       ],
-      "mentorAdvice": "本赛为团队项目赛，适宜依托大创或课设端云项目迭代后常规申报。须配备稳定运行的硬件实物，建议6月报名前完成联调，并关注8月下旬决赛公示与推免截止衔接。",
+      "mentorAdvice": "本赛为项目作品类赛事，适宜依托大创或课设端云项目迭代后常规申报。须配备稳定运行的硬件实物，建议6月报名前完成联调，并关注8月下旬决赛公示与推免截止衔接。",
       "verificationNote": "已核验2026年第13届实际赛程与HTTP官网地址，2027年第14届通知截至2026年12月12日尚未发布，按历年周期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "两院共有A级团队项目赛，可依托大创或课设端云项目迭代并需实物演示，适宜常规申报。",
-      "maxTeamSize": 4
+      "aiReason": "两院共有A级项目作品类赛事，可依托大创或课设端云项目迭代并需实物演示，适宜常规申报。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "3s-iot",
@@ -2664,13 +2703,14 @@
         "每队人数上限为5人，推免加分按团队分配系数折算，核心成员人数越少，个人折算分值越高。",
         "创新技术赛道须提交可演示的软硬件原型系统，纯概念方案仅适用于意识创新等创意类赛道。"
       ],
-      "mentorAdvice": "本赛事采用团队项目赛模式，建议大一、大二学生暑期组队，依托既有软硬件项目迭代申报以积累A级成果；因总决赛于秋季举行，大三学生不宜将其纳入当年推免计划。",
+      "mentorAdvice": "本赛事采用项目作品类赛事模式，建议大一、大二学生暑期组队，依托既有软硬件项目迭代申报以积累A级成果；因总决赛于秋季举行，大三学生不宜将其纳入当年推免计划。",
       "verificationNote": "已核验2026年第12届原定8月31日及延期至9月10日的官方提交时间节点；截至2026年12月12日，2027年第13届通知尚未发布。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "两院共有A级且免报名费，属常规推荐团队项目赛，支持依托物联网软硬件作品在暑期持续迭代。",
-      "maxTeamSize": 4
+      "aiReason": "两院共有A级且免报名费，属常规推荐项目作品类赛事，支持依托物联网软硬件作品在暑期持续迭代。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "dtcup",
@@ -2732,10 +2772,11 @@
       "mentorAdvice": "本赛事仅网安学院认定A级，建议该院大二、大三学生2人组队报考信息通信工程实践竞技赛道，寒假起开展5G/6G仿真题库训练，6至7月出奖可衔接当年推免。",
       "verificationNote": "已核验2026年第13届延期至4月4日截止报名及赛事同步更名情况；截至2026年12月12日，2027年第14届全国统一通知尚未下发。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "网安学院A级通信仿真专项，采用2人团队竞技赛制，赛程稳定且6至7月完赛，宜常规推荐。",
-      "maxTeamSize": 2
+      "aiReason": "网安学院A级通信仿真专项，采用2人能力竞技类赛事制，赛程稳定且6至7月完赛，宜常规推荐。",
+      "maxTeamSize": 2,
+      "hasGuide": false
     },
     {
       "id": "raicom",
@@ -2796,10 +2837,11 @@
       "mentorAdvice": "赛事赛道多元，具备算法或大模型基础者可优先选报CAIP个人编程或纯软件子项以降低硬件投入，机器人方向可组队申报工程赛道；大三须确认所报赛项8月底前出奖。",
       "verificationNote": "已核验2026赛季四赛道分批办赛安排及CAIP强脑赛道设置；截至2026年12月12日，2027赛季官方通知尚未发布。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "mixed",
+      "competeMode": "dual",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "两院共有A级且属混合多赛道赛事，兼顾CAIP个人编程与团队工程赛道，受众面广宜常规推荐。",
-      "maxTeamSize": 4
+      "aiReason": "两院共有A级且属能力与项目双轨赛事，兼顾CAIP个人编程与团队工程赛道，受众面广宜常规推荐。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "robotcontest",
@@ -2862,10 +2904,11 @@
       "mentorAdvice": "赛事以团队项目制推进且7月中旬即公布总决赛成绩，利于衔接大三推免；软件方向学生可联合自动化学院团队跨院协作，承担视觉识别与控制开发并依托原型持续迭代。",
       "verificationNote": "已核验官网于2026年12月11日发布的第十届1号通知，确认2027年区域赛及7月全国总决赛官方时间安排。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "两院共有A级团队项目赛，支持跨院依托软硬件原型迭代，7月中旬完赛可衔接推免，宜常规推荐。",
-      "maxTeamSize": 3
+      "aiReason": "两院共有A级项目作品类赛事，支持跨院依托软硬件原型迭代，7月中旬完赛可衔接推免，宜常规推荐。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "wrc",
@@ -2925,10 +2968,11 @@
       "mentorAdvice": "本赛事仅计院认定A级且团队竞技门槛较高，建议依托机器人或BCI脑控课题组定向组队选报，侧重算法方向者可关注BCI赛项；大三须核实8月下旬发榜是否赶及推免。",
       "verificationNote": "已核验中国电子学会2026年9月24日发布的赛季总通知及2027年世界机器人大会定档8月18日至22日的官方信息。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "仅计院认定A级的团队竞技赛，高度依赖机器人硬件或脑电实验条件，属特定方向专项选报赛事。",
-      "maxTeamSize": 4
+      "aiReason": "仅计院认定A级的能力竞技类赛事，高度依赖机器人硬件或脑电实验条件，属特定方向专项选报赛事。",
+      "maxTeamSize": 4,
+      "hasGuide": false
     },
     {
       "id": "robocup-china",
@@ -2992,10 +3036,11 @@
       "mentorAdvice": "本赛事仅计院认定A级且对实验室平台与往届技术沉淀依赖较强，建议已加入校内机器人团队者专项选报；缺乏实体硬件条件时可依托实验室基础申报仿真竞技组别。",
       "verificationNote": "2026年12月12日核验rcccaa官网及2026届通知，杭州总决赛已于10月18日闭幕，2027届第一轮通知尚未发布。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "仅计院认定A级的团队竞技赛，高度依赖机器人硬件平台与实验室代码积累，适宜定向专项选报。",
-      "maxTeamSize": 6
+      "aiReason": "仅计院认定A级的能力竞技类赛事，高度依赖机器人硬件平台与实验室代码积累，适宜定向专项选报。",
+      "maxTeamSize": 6,
+      "hasGuide": false
     },
     {
       "id": "robotmatch",
@@ -3051,10 +3096,11 @@
       "mentorAdvice": "本赛事以实体机器人团队竞技为主，但2026届已公告暂停且2027届复办安排尚未明确，存在较高不确定性与硬件沉没风险，建议优先转向其他稳定举办的A级赛事。",
       "verificationNote": "2026年12月12日复核robotmatch.cn及公开通知，确认2026届因审批手续于10月23日公告暂停，截至目前尚无2027年恢复举办通知。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 谨慎申报",
-      "aiReason": "仅计院认定A级的硬件团队竞技赛，因2026届已公告暂停且2027届复办未明，建议谨慎申报。",
-      "maxTeamSize": 5
+      "aiReason": "仅计院认定A级的硬件能力竞技类赛事，因2026届已公告暂停且2027届复办未明，建议谨慎申报。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "service-robot",
@@ -3117,10 +3163,11 @@
       "mentorAdvice": "本赛事仅计院认定A级且高度依赖ROS导航与机械臂等实体竞技平台，不宜从零自建硬件，建议依托校内既有机器人实验室团队专项选报，并提前核对学院合并认定规则。",
       "verificationNote": "2026年12月12日核验中国自动化学会竞赛部官网，确认服务机器人及@Home赛项持续作为中国机器人大赛核心赛道举办，2027年具体日程尚未公布。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "仅计院认定A级的团队竞技赛，已并入中国机器人大赛且高度依赖实验室硬件平台，宜专项选报。",
-      "maxTeamSize": 5
+      "aiReason": "仅计院认定A级的能力竞技类赛事，已并入中国机器人大赛且高度依赖实验室硬件平台，宜专项选报。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "mcm-icm",
@@ -3185,10 +3232,11 @@
       "mentorAdvice": "本赛事属3人96小时英文建模团队竞技，因仅O奖计入推免且比例极低，以推免为目标者宜优先备战9月全国数模竞赛；仅建议有英文建模锻炼需求或冲顶实力者申报。",
       "verificationNote": "2026年12月12日核验COMAP官网2027年MCM/ICM公告，确认报名截止为1月28日15:00 EST、开赛为17:00 EST、论文提交截止为2月1日21:00 EST及5月8日公布成绩。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 谨慎申报",
-      "aiReason": "3人限时团队竞技赛，但校院细则仅认全球0.1%至0.2%的O奖，F/M/H奖不计分，应谨慎申报。",
-      "maxTeamSize": 3
+      "aiReason": "3人限时能力竞技类赛事，但校院细则仅认全球0.1%至0.2%的O奖，F/M/H奖不计分，应谨慎申报。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "3dds",
@@ -3252,10 +3300,11 @@
       "mentorAdvice": "本赛事仅计院认定A级，契合数字孪生、Web3D及AI三维生成方向团队项目迭代；建议大一、大二依托年度赛积累作品，大三有推免需求者须报考7月完赛的精英联赛。",
       "verificationNote": "2026年12月12日核验ds.3ddl.net及19周年精英联赛通知，确认2027年3月10日报名截止与3月22日初赛提交节点。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "计院认定A级团队项目赛，支持依托三维设计与AI项目迭代，且精英赛7月出奖，宜常规推荐。",
-      "maxTeamSize": 5
+      "aiReason": "计院认定A级项目作品类赛事，支持依托三维设计与AI项目迭代，且精英赛7月出奖，宜常规推荐。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "express-innovation",
@@ -3314,10 +3363,11 @@
       "mentorAdvice": "仅计院认定A级，适宜大一、大二跨院组队申报。建议依托现有软件、物流或大模型课程及科研项目协作推进，构建可演示原型，并注意12月决赛晚于大三推免截止节点。",
       "verificationNote": "2026年12月12日核验2026届全国总决赛无锡闭幕结果及本校获奖公告，2027届预计春季启动，赛程按2026届周期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "计院A级团队项目赛，可依托现有课程或科研项目协作推进，结合物流软件方向适宜常规推荐。",
-      "maxTeamSize": 5
+      "aiReason": "计院A级项目作品类赛事，可依托现有课程或科研项目协作推进，结合物流软件方向适宜常规推荐。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "nactrans",
@@ -3381,10 +3431,11 @@
       "mentorAdvice": "仅计院认定A级，5月下旬决赛、6月底公示，可有效衔接大三推免。建议依托现有车联网、轨迹预测或智能调度课程及科研项目协作推进，并按时参加校赛选拔。",
       "verificationNote": "2026年12月12日核验nactrans.net，第21届获奖名单已归档发布；第22届（2027年）通知尚未发布，赛程按第21届周期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 常规推荐",
-      "aiReason": "计院A级团队项目赛，可依托现有课程或科研项目协作推进，5月决赛衔接推免适宜常规推荐。",
-      "maxTeamSize": 5
+      "aiReason": "计院A级项目作品类赛事，可依托现有课程或科研项目协作推进，5月决赛衔接推免适宜常规推荐。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "neccs",
@@ -3448,10 +3499,11 @@
       "mentorAdvice": "两院均认A级且个人独享分值，适宜具备良好英语基础者在四、六级状态较佳时报考C类。笔试成绩完全依赖个人功底，英语薄弱者不宜短期突击，应提前按校内通知报名。",
       "verificationNote": "已核验chinaneccs.cn及第28届（2026年）实际赛程（4月12日初赛、5月10日决赛），第29届（2027年）待官网于12月中旬发布通知。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "individual",
+      "competeMode": "skill",
       "aiRecommend": "AI 常规推荐",
       "aiReason": "两院A级个人笔试独享分值，完全取决于个人基础，无法借助团队协作弥补短板，英语扎实者常规推荐。",
-      "maxTeamSize": 1
+      "maxTeamSize": 1,
+      "hasGuide": false
     },
     {
       "id": "21st-century-english",
@@ -3510,10 +3562,11 @@
       "mentorAdvice": "仅网安学院认定国赛A级，须晋级全国总决赛获奖方可计分且11月颁奖，适宜大一、大二英语口语与思辨能力突出者专项选报，英语基础一般者不宜盲目投入。",
       "verificationNote": "已核验contest.i21st.cn及第31届（2026年）实际赛程（11月23日至28日天津全国总决赛），第32届（2027年）待官网次年1月启动。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "individual",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
       "aiReason": "仅网安A级个人演讲门槛较高，完全取决于个人基础，无法借助团队协作弥补短板，限特长生专项选报。",
-      "maxTeamSize": 1
+      "maxTeamSize": 1,
+      "hasGuide": false
     },
     {
       "id": "bj-cac",
@@ -3570,10 +3623,11 @@
       "mentorAdvice": "两院均认B级，上限1.0分且须按团队系数分摊。建议大一、大二组成2至3人小队，依托现有大模型或智能体课程及科研项目协作推进，作为冲刺国赛前的专项实践项目。",
       "verificationNote": "已核验http://bjcac.buu.moocollege.com/、2026届赛程（9月28日截报、11月14日北京联合大学决赛）及2至5人组队与三赛道设置。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-project",
+      "competeMode": "project",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "两院B级团队项目赛且上限1.0分，可依托现有课程或科研项目协作推进，适宜低年级专项选报。",
-      "maxTeamSize": 5
+      "aiReason": "两院B级项目作品类赛事且上限1.0分，可依托现有课程或科研项目协作推进，适宜低年级专项选报。",
+      "maxTeamSize": 5,
+      "hasGuide": false
     },
     {
       "id": "bj-robot",
@@ -3630,10 +3684,11 @@
       "mentorAdvice": "两院均认B级，上限1.0分且须团队分摊，现场竞技对实体硬件调试要求较高。建议已加入相关社团或实验室、具备成熟底盘与机械臂平台的队伍专项选报，不宜从零投入。",
       "verificationNote": "已核验robot.bistu.edu.cn第13届（2026年）公告（10月26日截报、11月14日沙河决赛及成绩公示），第14届（2027年）暂按历年同期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "两院B级团队竞技赛，上限1.0分且硬件投入高，建议依托既有机器人平台按需专项选报。",
-      "maxTeamSize": 3
+      "aiReason": "两院B级能力竞技类赛事，上限1.0分且硬件投入高，建议依托既有机器人平台按需专项选报。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "bj-mcm",
@@ -3690,10 +3745,11 @@
       "mentorAdvice": "仅网安学院认定B级，与全国数模竞赛同场两评且不累加计分。建议大一、大二组建分工明确的3人团队，以冲刺国赛为主攻目标，将本项作为网安学生的配套替代专项选报。",
       "verificationNote": "已核验北京市教委2026年11月23日获奖公示及9月10日至13日赛期，确认与全国数模竞赛同场同步，2027届按同期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "team-contest",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
-      "aiReason": "仅网安B级团队竞技赛，与国赛同场两评且上限1.0分，适宜作为国赛配套替代的专项选报。",
-      "maxTeamSize": 3
+      "aiReason": "仅网安B级能力竞技类赛事，与国赛同场两评且上限1.0分，适宜作为国赛配套替代的专项选报。",
+      "maxTeamSize": 3,
+      "hasGuide": false
     },
     {
       "id": "bj-english-speech",
@@ -3744,10 +3800,11 @@
       "mentorAdvice": "仅网安学院认定B级且上限1.0分，个人演讲市级竞争激烈且名额有限，不建议单独备赛。同等精力应优先申报外研社等A+级赛项，可在9月联合校选中同步争取推荐名额。",
       "verificationNote": "已核验北京市教委第17届（2026年11月21日对外经济贸易大学复决赛）及本校人文学院联合校选通知，第18届（2027年）按同期预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "individual",
+      "competeMode": "skill",
       "aiRecommend": "AI 谨慎申报",
       "aiReason": "仅网安B级个人演讲且竞争激烈，完全取决于个人基础，无法借助团队协作弥补短板，建议谨慎申报。",
-      "maxTeamSize": 1
+      "maxTeamSize": 1,
+      "hasGuide": false
     },
     {
       "id": "regional-physics",
@@ -3809,10 +3866,11 @@
       "mentorAdvice": "仅网安学院认定B级且上限1.0分，笔试成绩完全依赖个人大学物理基础。建议物理基础扎实的网安学生于大二修完课程后，结合真题按10月下旬校内集体通知专项选报。",
       "verificationNote": "已核验第42届于2026年12月6日下午如期闭卷举行，第43届（2027年）按固定于12月首个周日（12月5日）的历年规律预估。",
       "reviewedBy": "gemini-4-hydrogen-high",
-      "competeMode": "individual",
+      "competeMode": "skill",
       "aiRecommend": "AI 专项选报",
       "aiReason": "仅网安B级个人笔试，完全取决于个人基础，无法借助团队协作弥补短板，限物理基础扎实者专项选报。",
-      "maxTeamSize": 1
+      "maxTeamSize": 1,
+      "hasGuide": false
     }
   ]
 }

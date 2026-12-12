@@ -1,0 +1,64 @@
+{
+  "id": "xctf",
+  "name": "XCTF 联赛",
+  "shortName": "XCTF",
+  "aliases": [
+    "攻防世界",
+    "XCTF国际网络攻防联赛"
+  ],
+  "category": "cybersec",
+  "teamType": "team",
+  "teamSize": "CTF战队（前6名计分）",
+  "cycle": "annual",
+  "website": "https://adworld.xctf.org.cn/",
+  "buptChannel": "网络空间安全学院学生可于秋季参加天枢信息安全协会TSCTF招新赛进入天璇梯队参与训练，或在攻防世界官网注册高校战队参加分站赛。",
+  "deliverable": "分站赛为线上CTF解题（涵盖Web、Pwn、逆向、密码、Misc方向）；总决赛包含解题、Live Solo及A&D攻防对抗。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-04-30T23:59:59+08:00",
+  "nextDeadlineLabel": "春季分站积分赛陆续开赛（预计3月至5月）",
+  "timeline2027": "2027年3月至5月开展春季分站积分赛，7月至9月开展夏秋分站积分赛，年度总决赛预计下半年举办（第10届具体时间待公布）。",
+  "prevSchedule": "第8届总决赛于2024年6月在成都举办（天枢获殿军）；第9届于2025年10月26日至28日在宁波举办（天枢获高校组亚军）；第10届分站赛于2026年滚动开展，总决赛截至2026年12月尚未公布。",
+  "months": [
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "仅网络空间安全学院认定为A级竞赛（国家级一、二、三等奖分别对应2.0分、1.5分、1.0分，前6名团队成员按公式均分），计算机学院未列入加分目录。",
+  "oneLiner": "国内高校重要CTF积分联赛，网络空间安全学院A级赛事",
+  "difficulty": "极高",
+  "recommendedGrades": "大一至大三",
+  "milestones": [
+    {
+      "stage": "春季分站积分赛",
+      "time": "2027年3月至5月",
+      "status": "estimated"
+    },
+    {
+      "stage": "夏秋分站积分赛",
+      "time": "2027年7月至9月",
+      "status": "estimated"
+    },
+    {
+      "stage": "年度总决赛",
+      "time": "预计2027年10月前后（待公布）",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "仅网络空间安全学院认定为A级，计算机学院推免加分目录未收录，跨院组队前须核对本院细则。",
+    "单次参加分站赛不足以晋级，须通过分站赛夺冠或全年累计积分获取总决赛资格。",
+    "总决赛包含A&D攻防与Live Solo环节，仅熟悉常规Web或Misc解题难以满足现场要求。"
+  ],
+  "mentorAdvice": "本赛为高门槛能力竞技类赛事且仅网安学院计分，仅建议具备CTF战队基础者专项选报。拟参赛者可于大一通过TSCTF进入天枢梯队，系统备战分站积分与攻防决赛。",
+  "verificationNote": "已于2026年12月12日复核攻防世界官网与第9届赛况，第10届总决赛截至核验日尚未公布，沿用分站赛春秋季滚动节奏估算。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 专项选报",
+  "aiReason": "仅网安学院认定的高门槛CTF能力竞技类赛事，须依托战队长期积分晋级，适合专项选报。",
+  "maxTeamSize": 6
+}

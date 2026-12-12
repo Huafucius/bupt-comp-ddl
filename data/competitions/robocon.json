@@ -1,0 +1,61 @@
+{
+  "id": "robocon",
+  "name": "全国大学生机器人大赛（RoboCon）",
+  "shortName": "RoboCon",
+  "aliases": [
+    "全国大学生机器人大赛",
+    "ABU Robocon"
+  ],
+  "category": "robotics",
+  "teamType": "team",
+  "teamSize": "大型工程战队（前6名主力计分）",
+  "cycle": "annual",
+  "website": "https://www.robocon.org.cn/",
+  "buptChannel": "不面向临时自由组队，须于前一年9月通过北邮机器人队（依托智能工程与自动化学院及校双创基地）秋季招新进入机械、电控或视觉组，由校队统一在data.robocon.org.cn完成注册。",
+  "deliverable": "依据第26届“女娲补天”或足式赛规则自主加工并调试多台实体机器人，现场完成对抗或挑战任务并提交技术报告。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-05-15T23:59:59+08:00",
+  "nextDeadlineLabel": "预计第26届官网正式报名截止",
+  "timeline2027": "2026年8至10月已发布第26届“女娲补天”及足式赛规则；预计2027年3至5月官网报名，7月举行全国赛。",
+  "prevSchedule": "往年于秋冬季启动校队集训，次年春季完成官网报名检录，7月暑期举办全国赛。",
+  "months": [
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-07"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "全国一等奖及以上认定为S级（3.0分），全国二、三等奖认定为A+级（2.5分、2.0分），仅前6名主力成员按团队公式折算计分。",
+  "oneLiner": "全国实体机器人重点赛事，技术门槛高且备赛周期长",
+  "difficulty": "极高",
+  "recommendedGrades": "大一至大二",
+  "milestones": [
+    {
+      "stage": "校队秋招与规则",
+      "time": "2026年9至11月",
+      "status": "past"
+    },
+    {
+      "stage": "官网正式报名",
+      "time": "2027年3至5月",
+      "status": "estimated"
+    },
+    {
+      "stage": "全国赛及选拔赛",
+      "time": "2027年7月",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "战队规模常超过15人，但校发51号文件仅认可前6名主力，6人满额获全国一等奖折算人均2分。",
+    "备赛周期横跨整个学年且常需长时间现场调试，对大二、大三核心课程学业成绩影响较大。",
+    "第26届竞赛规则已更新至V2版本，不得直接沿用往届底盘结构与视觉识别方案。"
+  ],
+  "mentorAdvice": "拟发展嵌入式、控制或具身智能方向者宜在大一秋季招新加入校队；若仅以推免加分为目的，因备赛耗时极长且仅前6名计分，计算机与网安学生宜审慎评估。",
+  "verificationNote": "已核验robocon.org.cn，2026年8至10月已发布第26届“女娲补天”与足式赛V2版规则，2027年报名与全国赛时间暂按往年规律预估。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 专项选报",
+  "aiReason": "重硬件长周期能力竞技类赛事，依托校队全学年研发与现场实操对抗，依赖多专业协同实力，宜专项选报。",
+  "maxTeamSize": 6
+}

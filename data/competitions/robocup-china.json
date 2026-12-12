@@ -1,0 +1,67 @@
+{
+  "id": "robocup-china",
+  "name": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+  "shortName": "RoboCup中国赛",
+  "aliases": [
+    "中国机器人大赛",
+    "RoboCup中国赛"
+  ],
+  "category": "robotics",
+  "teamType": "team",
+  "teamSize": "3-6人/队",
+  "cycle": "annual",
+  "website": "https://rcccaa.drct-caa.org.cn/",
+  "buptChannel": "由中国自动化学会主办，在官网查阅各轮通知并通过统一报名系统（https://robotreg.drct-caa.org.cn/）注册。校内通常由教务处、叶培大创新创业学院联合自动化院、计院及IR智能机器人社团组织选拔并汇总推报。",
+  "deliverable": "提交机器人仿真决策代码（如足球2D/3D、救援仿真）或开展实体机器人现场任务对抗。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-03-31T23:59:59+08:00",
+  "nextDeadlineLabel": "预计RoboCup赛区报名截止（中国大赛6月）",
+  "timeline2027": "RoboCup春季赛区预计2027年3月底截止报名、5月初开赛；中国机器人大赛秋季赛区预计6月启动报名，8月至10月完成专项赛及全国总决赛。",
+  "prevSchedule": "2026届RoboCup赛区于3月31日截止报名、5月2日至4日在北京雁栖湖开赛；中国机器人大赛赛区于10月16日至18日在杭州举行总决赛。",
+  "months": [
+    "2027-03",
+    "2027-05",
+    "2027-06",
+    "2027-08",
+    "2027-10"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "计算机学院认定为A级竞赛（国赛一、二、三等奖分别计2.0、1.5、1.0分）；网络空间安全学院2023版细则未收录。赛事分为RoboCup赛区（春季）与中国机器人大赛赛区（夏秋季）两个阶段。",
+  "oneLiner": "计院A级传统机器人赛事，设纯软件仿真与实体对抗组",
+  "difficulty": "高",
+  "recommendedGrades": "大一至大三",
+  "milestones": [
+    {
+      "stage": "春季赛区报名截止",
+      "time": "2027年3月底（预计）",
+      "status": "estimated"
+    },
+    {
+      "stage": "春季赛区开赛",
+      "time": "2027年5月初（预计）",
+      "status": "estimated"
+    },
+    {
+      "stage": "秋季赛区报名",
+      "time": "2027年6月（预计）",
+      "status": "estimated"
+    },
+    {
+      "stage": "专项赛与总决赛",
+      "time": "2027年8月至10月（预计）",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "网络空间安全学院2023版细则未收录本赛事，该院学生参赛不计入推免加分。",
+    "仅参加校内选拔而未在robotreg官网系统完成注册及校级负责人审核者，不具备正式参赛资格。",
+    "春季（RoboCup）与秋季（中国大赛）两赛区日程相隔半年，须核准所报赛道对应时间节点。"
+  ],
+  "mentorAdvice": "本赛事仅计院认定A级且对实验室平台与往届技术沉淀依赖较强，建议已加入校内机器人团队者专项选报；缺乏实体硬件条件时可依托实验室基础申报仿真竞技组别。",
+  "verificationNote": "2026年12月12日核验rcccaa官网及2026届通知，杭州总决赛已于10月18日闭幕，2027届第一轮通知尚未发布。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 专项选报",
+  "aiReason": "仅计院认定A级的能力竞技类赛事，高度依赖机器人硬件平台与实验室代码积累，适宜定向专项选报。",
+  "maxTeamSize": 6
+}

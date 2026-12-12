@@ -1,0 +1,62 @@
+{
+  "id": "21st-century-english",
+  "name": "“21世纪杯”全国大学生英语演讲比赛",
+  "shortName": "21世纪杯英语",
+  "aliases": [
+    "21世纪杯",
+    "21世纪杯英语演讲"
+  ],
+  "category": "english-misc",
+  "teamType": "individual",
+  "teamSize": "个人",
+  "cycle": "annual",
+  "website": "https://contest.i21st.cn/",
+  "buptChannel": "通过大赛官网或“21世纪杯”官方微信服务号注册大学组并提交定题演讲作品，可同步关注本校人文学院校园选拔赛通知，或直接通过互联网选拔赛通道报名。",
+  "deliverable": "已备定题英文演讲（视频初选及现场脱稿）、现场抽题即兴演讲及评委英文问答。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-04-30T23:59:59+08:00",
+  "nextDeadlineLabel": "预计初选投稿与校园选拔截止（4月）",
+  "timeline2027": "第32届报名及校园、互联网选拔预计于2027年1月至4月开展；北京地区复决赛预计于4月至7月举行；全国总决赛预计于10月至11月举行。",
+  "prevSchedule": "第31届（2026年）于1月至4月开展报名初选（定题为Setbacks are one's greatest guarantee of success），4月至7月举行地区决赛，11月23日至28日在天津举行全国总决赛。",
+  "months": [
+    "2027-01",
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-11"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "网络空间安全学院独有A级（全国一、二、三等奖分别计2.0、1.5、1.0分）；计算机学院2026版目录未列入。国赛于11月颁奖，须注意8月31日推免认定截止日期。",
+  "oneLiner": "全国级个人英语演讲赛事，仅网络空间安全学院认定A级",
+  "difficulty": "高",
+  "recommendedGrades": "大一至大二",
+  "milestones": [
+    {
+      "stage": "官网网报与校选",
+      "time": "2027年1月至4月（预计）",
+      "status": "estimated"
+    },
+    {
+      "stage": "北京地区复决赛",
+      "time": "2027年4月至7月（预计）",
+      "status": "estimated"
+    },
+    {
+      "stage": "全国半决赛总决赛",
+      "time": "2027年10月至11月（预计）",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "计算机学院2026版目录未收录该项，仅网络空间安全学院按国赛A级予以认定加分。",
+    "校园选拔赛及北京赛区奖项不纳入A级加分，须晋级全国总决赛并获全国一、二、三等奖。",
+    "全国总决赛于11月下旬举行，须于大三上学期完成决赛方能满足大四前8月31日推免截止要求。"
+  ],
+  "mentorAdvice": "仅网安学院认定国赛A级，须晋级全国总决赛获奖方可计分且11月颁奖，适宜大一、大二英语口语与思辨能力突出者专项选报，英语基础一般者不宜盲目投入。",
+  "verificationNote": "已核验contest.i21st.cn及第31届（2026年）实际赛程（11月23日至28日天津全国总决赛），第32届（2027年）待官网次年1月启动。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 专项选报",
+  "aiReason": "仅网安A级个人演讲门槛较高，完全取决于个人基础，无法借助团队协作弥补短板，限特长生专项选报。",
+  "maxTeamSize": 1
+}

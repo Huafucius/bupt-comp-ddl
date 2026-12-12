@@ -1,0 +1,71 @@
+{
+  "id": "icpc",
+  "name": "国际大学生程序设计竞赛（ICPC）",
+  "shortName": "ICPC",
+  "aliases": [
+    "ACM-ICPC",
+    "ICPC亚洲区域赛",
+    "ICPC世界总决赛"
+  ],
+  "category": "algorithm",
+  "teamType": "team",
+  "teamSize": "3人/队",
+  "cycle": "annual",
+  "website": "https://icpc.global/",
+  "buptChannel": "不支持个人在官网直接报名，须参加北邮计算机学院ACM集训队春季新生选拔赛（3至5月）或秋季校级程序设计竞赛（9至10月）入选集训队，由校队教练在ICPC系统统一按配额注册，并经8至9月网络预选赛获取区域赛名额。",
+  "deliverable": "3名队员共用1台计算机开展5小时现场算法编程机试（支持C++、Java、Python等语言），按解题数量与罚时实时排名。",
+  "dateStatus": "closed-season",
+  "nextDeadline": "2027-08-28T23:59:59+08:00",
+  "nextDeadlineLabel": "本季已截止，下季网络赛预计8月底截止报名",
+  "timeline2027": "本赛季EC-Final：2027年1月26日至28日（杭州）；春季集训队选拔：3至5月；下赛季网络赛报名截止：8月底至9月初；亚洲区域赛：10至12月。",
+  "prevSchedule": "2026至2027赛季（第51届）网络赛于2026年8月底至9月初截止报名并开赛，EC-Final定于2027年1月26日至28日在杭州举办。",
+  "months": [
+    "2027-01",
+    "2027-03",
+    "2027-04",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "世界总决赛认定为S级，亚洲区域赛及EC-Final金、银、铜奖认定为A+级（2.5分、2分、1.5分）；中国大陆赛务公告以ICPC北京总部（icpc.pku.edu.cn）为准。",
+  "oneLiner": "国际高水平算法程序设计赛事，区域赛获奖即获A+认定",
+  "difficulty": "极高",
+  "recommendedGrades": "大一至大二",
+  "milestones": [
+    {
+      "stage": "EC-Final",
+      "time": "2027年1月26日至28日",
+      "status": "confirmed"
+    },
+    {
+      "stage": "春季集训队选拔",
+      "time": "2027年3至5月",
+      "status": "estimated"
+    },
+    {
+      "stage": "下季网络赛截报",
+      "time": "2027年8月底至9月初",
+      "status": "estimated"
+    },
+    {
+      "stage": "亚洲区域赛分站",
+      "time": "2027年10至12月",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "校内区域赛配额有限且须通过网络预选赛，无算法基础至大三起步难以获取参赛名额。",
+    "亚洲区域赛须获得铜奖及以上方可认定A+级，优胜奖或未获奖不计推免分，非算法方向投入产出较低。",
+    "大三秋季10至12月举行的区域赛无法计入当年9月推免，主要获奖窗口在大一与大二学年。"
+  ],
+  "mentorAdvice": "无算法基础者宜审慎评估，可先在Codeforces稳定达到1600分以上再参与春季选拔；有专项规划者宜大一组建固定3人队长期训练，把握大二学年获奖窗口。",
+  "verificationNote": "已核验ICPC北京总部（icpc.pku.edu.cn）发布的2026至2027赛季EC-Final时间与地点（2027年1月26日至28日，杭州）及北邮春、秋季校内选拔机制。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 专项选报",
+  "aiReason": "高壁垒长周期能力竞技类赛事，5小时机试高度依赖队员现场限时解题协同实力，宜算法方向专项选报。",
+  "maxTeamSize": 3
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BUPT CompDDL · 北京邮电大学本科生推免竞赛认定目录与日程看板</title>
-  <meta name="description" content="北京邮电大学本科生推荐免试研究生竞赛加分认定目录、个人与团队赛制区分、AI推荐参考及2027日程看板。" />
+  <meta name="description" content="北京邮电大学本科生推荐免试研究生竞赛加分认定目录、项目作品类与能力竞技类区分、AI推荐参考及2027日程看板。" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -41,87 +41,100 @@
       </div>
     </header>
 
-    <!-- Desktop Unified Filter Bar + Mobile Compact Search & Quick Chips -->
+    <!-- Expanded Direct-Click Filter Panel (Zero Native Selects on Desktop) -->
     <section class="filter-bar" aria-label="检索与筛选">
       <div class="filter-inner">
-        <div class="search-row">
-          <div class="search-field">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="search-input" placeholder="搜索竞赛名称、简称或关键词" aria-label="搜索竞赛" autocomplete="off" />
-            <button class="search-clear hidden" id="search-clear" type="button" aria-label="清空搜索">✕</button>
-            <kbd class="kbd-hint" id="search-kbd" aria-hidden="true">/</kbd>
+        <!-- Row 1: Search + Compete Type + Sort + Team Size -->
+        <div class="filter-row filter-row-top">
+          <div class="search-row">
+            <div class="search-field">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="search-input" placeholder="搜索竞赛名称、简称或关键词" aria-label="搜索竞赛" autocomplete="off" />
+              <button class="search-clear hidden" id="search-clear" type="button" aria-label="清空搜索">✕</button>
+              <kbd class="kbd-hint" id="search-kbd" aria-hidden="true">/</kbd>
+            </div>
+            <button class="mobile-filter-trigger" id="mobile-filter-btn" type="button">筛选<span class="filter-dot hidden" id="mobile-filter-dot"></span></button>
           </div>
-          <button class="mobile-filter-trigger" id="mobile-filter-btn" type="button">筛选<span class="filter-dot hidden" id="mobile-filter-dot"></span></button>
+
+          <div class="desktop-top-groups">
+            <div class="f-group" id="mode-chips" role="group" aria-label="按备赛类型筛选">
+              <span class="f-label">类型</span>
+              <button class="f-chip active" data-mode="all" type="button">全部</button>
+              <button class="f-chip" data-mode="project" type="button" title="可依托既有科研、大创或成熟项目转化打磨">项目作品类</button>
+              <button class="f-chip" data-mode="skill" type="button" title="个人或队员现场解题、考试与实操能力考核">能力竞技类</button>
+              <button class="f-chip" data-mode="dual" type="button" title="同时设有能力竞技与项目作品独立赛道">双轨</button>
+            </div>
+
+            <div class="f-group dir-only" id="sort-chips" role="group" aria-label="排序方式">
+              <span class="f-label">排序</span>
+              <button class="f-chip active" data-sort="deadline" type="button">截止时间</button>
+              <button class="f-chip" data-sort="tier" type="button">认定等级</button>
+              <button class="f-chip" data-sort="ai" type="button">AI 推荐</button>
+              <button class="f-chip" data-sort="name" type="button">名称</button>
+            </div>
+
+            <div class="team-pill-group dir-only" id="toolbar-team-group" role="group" aria-label="主力成员人数测算">
+              <span class="team-pill-label">主力</span>
+              <button class="tp-btn active" data-size="1" type="button">1</button>
+              <button class="tp-btn" data-size="2" type="button">2</button>
+              <button class="tp-btn" data-size="3" type="button">3</button>
+              <button class="tp-btn" data-size="4" type="button">4</button>
+              <button class="tp-btn" data-size="5" type="button">5</button>
+              <button class="tp-btn" data-size="6" type="button">6</button>
+            </div>
+
+            <button class="reset-link hidden" id="reset-filters-inline" type="button">重置</button>
+          </div>
         </div>
 
-        <!-- Mobile Quick Chips Strip (Horizontal Scroll, Saves Vertical Space) -->
+        <!-- Mobile Quick Chips Strip -->
         <div class="mobile-quick-chips" id="mobile-quick-chips" aria-label="快捷筛选">
-          <button class="q-chip" data-qmode="individual" type="button">个人赛</button>
-          <button class="q-chip" data-qmode="team-project" type="button">团队项目赛</button>
+          <button class="q-chip" data-qmode="project" type="button">项目作品类</button>
+          <button class="q-chip" data-qmode="skill" type="button">能力竞技类</button>
           <button class="q-chip" data-qstatus="ai-top" type="button">AI 重点推荐</button>
           <button class="q-chip" data-qstatus="confirmed" type="button">已公布日期</button>
           <button class="q-chip" data-qstatus="soon90" type="button">90日内</button>
           <button class="q-chip" data-qstatus="fav" type="button">★ 收藏</button>
         </div>
 
-        <!-- Desktop Inline Controls / Mobile Filter Drawer Content -->
-        <div class="filter-controls" id="filter-controls">
-          <select id="mode-select" class="ctrl-select" aria-label="按参赛形式筛选">
-            <option value="all">全部赛制</option>
-            <option value="individual">个人赛</option>
-            <option value="team-project">团队项目赛</option>
-            <option value="team-contest">团队竞技赛</option>
-            <option value="mixed">混合多赛道</option>
-          </select>
-
-          <select id="tier-select" class="ctrl-select" aria-label="按认定等级筛选">
-            <option value="all">全部等级</option>
-            <option value="S">S 级</option>
-            <option value="A+">A+ 级</option>
-            <option value="A">A 级</option>
-            <option value="B+">B+ 级</option>
-            <option value="B">B 级</option>
-          </select>
-
-          <select id="cat-select" class="ctrl-select" aria-label="按学科方向筛选">
-            <option value="all">全部方向</option>
-          </select>
-
-          <select id="status-select" class="ctrl-select" aria-label="按状态与AI推荐筛选">
-            <option value="active">在办赛事</option>
-            <option value="ai-top">AI 重点推荐</option>
-            <option value="ai-good">AI 重点+常规</option>
-            <option value="confirmed">已公布日期</option>
-            <option value="soon90">90日内截止</option>
-            <option value="fav">已收藏</option>
-            <option value="all-with-inactive">含已停办</option>
-          </select>
-
-          <select id="diff-select" class="ctrl-select hidden" aria-label="按跨院归属筛选">
-            <option value="all">两院全量</option>
-            <option value="both">两院共有</option>
-            <option value="scs-only">仅计算机院</option>
-            <option value="scss-only">仅网安院</option>
-          </select>
-
-          <select id="sort-select" class="ctrl-select dir-only" aria-label="排序方式">
-            <option value="deadline">按截止时间</option>
-            <option value="tier">按认定等级</option>
-            <option value="ai">按AI推荐层级</option>
-            <option value="name">按名称排序</option>
-          </select>
-
-          <div class="team-pill-group dir-only" id="toolbar-team-group" role="group" aria-label="主力成员人数测算">
-            <span class="team-pill-label">主力</span>
-            <button class="tp-btn active" data-size="1" type="button">1</button>
-            <button class="tp-btn" data-size="2" type="button">2</button>
-            <button class="tp-btn" data-size="3" type="button">3</button>
-            <button class="tp-btn" data-size="4" type="button">4</button>
-            <button class="tp-btn" data-size="5" type="button">5</button>
-            <button class="tp-btn" data-size="6" type="button">6</button>
+        <!-- Row 2 (Desktop Expanded): Tier + Status/AI + Compare Diff -->
+        <div class="filter-row filter-row-facets">
+          <div class="f-group" id="tier-chips" role="group" aria-label="按认定等级筛选">
+            <span class="f-label">等级</span>
+            <button class="f-chip active" data-tier="all" type="button">全等级</button>
+            <button class="f-chip" data-tier="S" type="button">S</button>
+            <button class="f-chip" data-tier="A+" type="button">A+</button>
+            <button class="f-chip" data-tier="A" type="button">A</button>
+            <button class="f-chip" data-tier="B+" type="button">B+</button>
+            <button class="f-chip" data-tier="B" type="button">B</button>
           </div>
 
-          <button class="reset-link hidden" id="reset-filters-inline" type="button">重置筛选</button>
+          <span class="f-divider" aria-hidden="true"></span>
+
+          <div class="f-group" id="status-chips" role="group" aria-label="按状态与AI推荐筛选">
+            <span class="f-label">范围</span>
+            <button class="f-chip active" data-status="active" type="button">在办赛事</button>
+            <button class="f-chip f-chip-ai" data-status="ai-top" type="button">AI 重点推荐</button>
+            <button class="f-chip" data-status="ai-good" type="button">AI 重点+常规</button>
+            <button class="f-chip f-chip-confirmed" data-status="confirmed" type="button">已公布日期</button>
+            <button class="f-chip" data-status="soon90" type="button">90日内</button>
+            <button class="f-chip" data-status="fav" type="button">★ 收藏</button>
+            <button class="f-chip" data-status="all-with-inactive" type="button">含已停办</button>
+          </div>
+
+          <span class="f-divider hidden" id="compare-divider" aria-hidden="true"></span>
+          <div class="f-group hidden" id="diff-chips" role="group" aria-label="按跨院归属筛选">
+            <span class="f-label">归属</span>
+            <button class="f-chip active" data-diff="all" type="button">两院全量</button>
+            <button class="f-chip" data-diff="both" type="button">两院共有</button>
+            <button class="f-chip" data-diff="scs-only" type="button">仅计院</button>
+            <button class="f-chip" data-diff="scss-only" type="button">仅网安</button>
+          </div>
+        </div>
+
+        <!-- Row 3 (Desktop Expanded): Discipline Categories -->
+        <div class="filter-row filter-row-cats">
+          <div class="f-group f-group-scroll" id="cat-chips" role="group" aria-label="按学科方向筛选"></div>
         </div>
       </div>
     </section>
@@ -178,7 +191,7 @@
     </section>
   </div>
 
-  <!-- Mobile Filter Bottom Sheet Backdrop -->
+  <!-- Mobile Filter Bottom Sheet (Expanded Chips, Zero Native Selects) -->
   <div class="sheet-backdrop hidden" id="filter-sheet-backdrop">
     <div class="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title">
       <div class="sheet-header">
@@ -234,8 +247,8 @@
             <p>所有奖项均以主办方正式公布结果为准，材料截止时间一般为推免当年 <b>8 月 31 日</b>。直系亲属指导的项目不予认定推免加分。</p>
           </div>
           <div class="rule-row">
-            <strong>五、AI 推荐标注与赛制分类说明</strong>
-            <p>站内“AI 重点推荐 / AI 常规推荐 / AI 专项选报 / AI 谨慎申报”分级及理由均由人工智能依据两院认定分档、参赛形态（个人单科能力考核 vs 团队项目协作迭代 vs 团队现场实操）、专业契合度及 8 月 31 日时间节点综合评定，<b>仅供备赛规划参考，不代表学校或学院官方立场</b>。</p>
+            <strong>五、AI 推荐标注与竞赛类型划分说明</strong>
+            <p>站内“AI 重点推荐 / AI 常规推荐 / AI 专项选报 / AI 谨慎申报”分级及理由由人工智能依据两院认定分档、竞赛类型（<b>项目作品类</b>侧重依托既有项目或课题转化打磨；<b>能力竞技类</b>侧重个人或队员现场解题、考试与实操基础）、专业契合度及 8 月 31 日时间节点综合评定，<b>仅供备赛规划参考，不代表学校或学院官方立场</b>。</p>
           </div>
         </div>
       </div>

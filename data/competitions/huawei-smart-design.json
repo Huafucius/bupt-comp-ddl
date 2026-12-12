@@ -1,0 +1,55 @@
+{
+  "id": "huawei-smart-design",
+  "name": "“华为杯”中国大学生智能设计竞赛",
+  "shortName": "华为杯智能设计",
+  "aliases": [
+    "中国大学生智能设计竞赛",
+    "CAAI智能设计"
+  ],
+  "category": "ai-software",
+  "teamType": "team",
+  "teamSize": "每队1至4人",
+  "cycle": "irregular",
+  "website": "https://www.caai.cn/",
+  "buptChannel": "原由中国人工智能学会（CAAI）主办，目前已处于停办状态，本校暂无对应报名通道，建议改选认定目录内其他在办人工智能类赛事。",
+  "deliverable": "历史赛制要求提交人工智能软硬件系统作品与技术文档，并参加现场演示答辩（目前赛事已停办）。",
+  "dateStatus": "inactive",
+  "nextDeadline": "2027-12-31T23:59:59+08:00",
+  "nextDeadlineLabel": "已停办（2019年后无新届），请改选他赛",
+  "timeline2027": "2019年第九届结束后已停办，2020年至2026年无公开办赛通知，2027年暂无举办安排。",
+  "prevSchedule": "公开可查最后一届为2019年第九届，2020年至2026年均未举办。",
+  "months": [],
+  "lastVerified": "2026-12-12",
+  "notes": "虽仍保留于计算机学院与网络空间安全学院A级目录中，但2019年第九届后已停办；人工智能方向建议改选CRAIC（A+级）、计算机设计大赛或软件创新大赛。",
+  "oneLiner": "已停办的中国人工智能学会旧赛，不宜纳入推免规划",
+  "difficulty": "中",
+  "recommendedGrades": "暂不建议",
+  "milestones": [
+    {
+      "stage": "第9届举办",
+      "time": "2019年",
+      "status": "past"
+    },
+    {
+      "stage": "停办状态核查",
+      "time": "2020年至2026年无重启",
+      "status": "past"
+    },
+    {
+      "stage": "2027赛程状态",
+      "time": "暂无办赛计划",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "该项赛事仍列于校发51号历史目录但实际已停办，若据此编制参赛计划将影响推免加分进度。",
+    "须注意区分本项本科生赛事与华为杯研究生数学建模等研究生赛事，本科生切勿混淆错报。"
+  ],
+  "mentorAdvice": "该赛事已确认停办且无2027年办赛计划，不宜纳入推免规划，人工智能方向团队建议直接改选计算机设计大赛、CRAIC或中国软件杯等在办赛事。",
+  "verificationNote": "经核验中国人工智能学会（CAAI）官网及公开赛讯，该赛事自2019年第九届后至2026年无办赛记录，确认已停办。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "project",
+  "aiRecommend": "已停办",
+  "aiReason": "历史形态为项目作品类赛事，虽仍列于两院A级目录，但自2019年第九届后已停办，暂不可申报。",
+  "maxTeamSize": 5
+}

@@ -1,0 +1,68 @@
+{
+  "id": "mcm-icm",
+  "name": "美国大学生数学建模竞赛（MCM/ICM）",
+  "shortName": "美赛MCM/ICM",
+  "aliases": [
+    "美赛",
+    "MCM",
+    "ICM",
+    "COMAP"
+  ],
+  "category": "math-science",
+  "teamType": "team",
+  "teamSize": "3人/队",
+  "cycle": "annual",
+  "website": "https://www.contest.comap.com/undergraduate/contests/",
+  "buptChannel": "无校内前置选拔，同校1至3人组队（常规为3人），由本校指导教师或学生担任Advisor在COMAP官网注册，并通过Visa或MasterCard信用卡缴纳每队100美元报名费。",
+  "deliverable": "在4天赛期内连续完成并提交全英文数学建模学术论文（通常限25页以内PDF格式）。",
+  "dateStatus": "confirmed",
+  "nextDeadline": "2027-01-29T04:00:00+08:00",
+  "nextDeadlineLabel": "2027美赛报名截止（01-29 04:00）",
+  "timeline2027": "报名截止时间为2027-01-29 04:00，比赛窗口为2027-01-29 06:00至02-02 09:00（论文提交截止时间为10:00），官方成绩于2027-05-08公布。",
+  "prevSchedule": "2027届正式赛程已于COMAP官网公布，全部时间节点已由美东标准时间（EST）精确换算为北京时间。",
+  "months": [
+    "2026-12",
+    "2027-01",
+    "2027-02",
+    "2027-05"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "特别提示：计算机学院（2026版）、网络空间安全学院（2023沿用版）及校发〔2021〕51号文件均严格限定仅O奖（Outstanding Winner）按A级2.0分认定，Finalist（F奖）、M奖、H奖均不计入推免加分。",
+  "oneLiner": "校院细则仅认定全球O奖为A级，推免申报难度极高",
+  "difficulty": "极高",
+  "recommendedGrades": "暂不建议",
+  "milestones": [
+    {
+      "stage": "官网报名截止",
+      "time": "2027-01-29 04:00",
+      "status": "confirmed"
+    },
+    {
+      "stage": "正式开赛",
+      "time": "2027-01-29 06:00",
+      "status": "confirmed"
+    },
+    {
+      "stage": "论文提交截止",
+      "time": "2027-02-02 10:00",
+      "status": "confirmed"
+    },
+    {
+      "stage": "官方成绩公布",
+      "time": "2027-05-08",
+      "status": "confirmed"
+    }
+  ],
+  "pitfalls": [
+    "计院、网安及校级细则均明确仅认定O奖为A级，F、M、H、S奖均不计入推免加分。",
+    "全球O奖获奖比例仅约0.1%至0.2%，以推免为目标宜优先选择9月全国数模竞赛（S级3分）。",
+    "开赛后队员名单锁定且不可修改，100美元报名费不予退还，提交论文须准确核对美东时差。"
+  ],
+  "mentorAdvice": "本赛事属3人96小时英文建模团队竞技，因仅O奖计入推免且比例极低，以推免为目标者宜优先备战9月全国数模竞赛；仅建议有英文建模锻炼需求或冲顶实力者申报。",
+  "verificationNote": "2026年12月12日核验COMAP官网2027年MCM/ICM公告，确认报名截止为1月28日15:00 EST、开赛为17:00 EST、论文提交截止为2月1日21:00 EST及5月8日公布成绩。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 谨慎申报",
+  "aiReason": "3人限时能力竞技类赛事，但校院细则仅认全球0.1%至0.2%的O奖，F/M/H奖不计分，应谨慎申报。",
+  "maxTeamSize": 3
+}

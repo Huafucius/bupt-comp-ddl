@@ -1,0 +1,50 @@
+{
+  "id": "x-nuca",
+  "name": "全国高校网安联赛 X-NUCA 总决赛",
+  "shortName": "X-NUCA",
+  "aliases": [
+    "X-NUCA",
+    "全国高校网安联赛"
+  ],
+  "category": "cybersec",
+  "teamType": "team",
+  "teamSize": "4人/队（高校战队）",
+  "cycle": "irregular",
+  "website": "https://adworld.xctf.org.cn/",
+  "buptChannel": "原赛事已停办，网络空间安全学院本科生可改选CISCN、XCTF、强网杯或长城杯等正常举办的A级赛事。",
+  "deliverable": "已停办（原赛制包含多轮线上专题积分赛及线下靶场攻防总决赛）。",
+  "dateStatus": "inactive",
+  "nextDeadline": "2027-12-31T23:59:59+08:00",
+  "nextDeadlineLabel": "2020年后已停办，2027年无开赛计划",
+  "timeline2027": "原官网已下线，2021年至2026年均无公开办赛记录，2027年无开赛计划。",
+  "prevSchedule": "2016年至2020年共举办5届，末届于2020年12月在深圳大学与中科院网络安全运维大师赛合并举办，此后停办。",
+  "months": [],
+  "lastVerified": "2026-12-12",
+  "notes": "虽仍保留在网络空间安全学院2023版A级加分目录中，但自2020年第5届后已事实停办且原官网下线，2027年无参赛可能。",
+  "oneLiner": "中科院信工所原高校网安联赛，2020年后已停办",
+  "difficulty": "高",
+  "recommendedGrades": "暂不建议",
+  "milestones": [
+    {
+      "stage": "末届总决赛",
+      "time": "2020年12月（深圳）",
+      "status": "past"
+    },
+    {
+      "stage": "官网下线停办",
+      "time": "2021年至2026年无赛事举办",
+      "status": "past"
+    }
+  ],
+  "pitfalls": [
+    "网络空间安全学院2023版加分目录仍列此项，但2020年后已停办，不宜依旧表查找报名入口。",
+    "原域名xnuca.erangelab.com已失效，检索到的第三方链接存在钓鱼风险，请勿访问。"
+  ],
+  "mentorAdvice": "该能力竞技类赛事虽仍见于网安学院历史目录，但2020年后已停办且官网下线，已无参赛条件。请勿轻信原域名第三方链接，网安推免规划应转向CISCN或XCTF。",
+  "verificationNote": "已于2026年12月12日复核历史赛事公告与近年高校战队参赛记录，确认2021年至2026年均无新赛季且原官网下线，确已停办。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "已停办",
+  "aiReason": "原高校网安能力竞技类赛事自2020年后已事实停办且官网下线，2027年无开赛计划。",
+  "maxTeamSize": 4
+}

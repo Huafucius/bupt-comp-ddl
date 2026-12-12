@@ -1,0 +1,54 @@
+{
+  "id": "cloud-computing",
+  "name": "全国高校云计算应用创新大赛",
+  "shortName": "云计算创新赛",
+  "aliases": [
+    "云计算应用创新大赛"
+  ],
+  "category": "ai-software",
+  "teamType": "team",
+  "teamSize": "每队1至4人",
+  "cycle": "irregular",
+  "website": "https://www.saikr.com/",
+  "buptChannel": "原由教育部科技发展中心主管、东南大学承办，目前原官网已下线且无校内通知，本校无可用报名通道。",
+  "deliverable": "历史赛制要求提交云计算、云原生或分布式系统命题方案及创意作品，并参加答辩（目前赛事已停办）。",
+  "dateStatus": "inactive",
+  "nextDeadline": "2027-12-31T23:59:59+08:00",
+  "nextDeadlineLabel": "已停办（2018年后无第五届），暂无安排",
+  "timeline2027": "2018年第四届决赛后已停办且原官网下线，2019年至2026年无第五届通知，2027年暂无安排。",
+  "prevSchedule": "累计举办4届（2014年至2018年），第四届决赛于2018年4月在南京举行，此后长期停办。",
+  "months": [],
+  "lastVerified": "2026-12-12",
+  "notes": "仅计算机学院A级目录保留该项名称（网络空间安全学院目录未收录），但自2018年第四届后已停办；云原生方向建议改报中国高校计算机大赛（C4）、中国软件杯或华为ICT大赛。",
+  "oneLiner": "已停办的云计算历史赛事，仅计院目录留存，不宜申报",
+  "difficulty": "中",
+  "recommendedGrades": "暂不建议",
+  "milestones": [
+    {
+      "stage": "第4届总决赛",
+      "time": "2018年4月（南京）",
+      "status": "past"
+    },
+    {
+      "stage": "官网下线停办",
+      "time": "2019年至2026年无第5届",
+      "status": "past"
+    },
+    {
+      "stage": "2027赛程状态",
+      "time": "暂无重启公告",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "计算机学院A级目录虽保留该赛事名称，但自2018年第四届后已停办八年，原官网亦已无法访问。",
+    "网络上偶见地方或企业冠名的云计算竞赛，与校发51号文件认定的本项赛事并非同一项，须防止错认。"
+  ],
+  "mentorAdvice": "该赛事已长期停办且原官网失效，切勿与地方或企业同类竞赛混淆，拟从事云原生与分布式系统研发的团队建议改选C4、中国软件杯或华为ICT大赛。",
+  "verificationNote": "经核验原东南大学赛事主页已下线，2018年第四届后至2026年底无第五届及重启通知，确认已停办。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "project",
+  "aiRecommend": "已停办",
+  "aiReason": "历史形态为项目作品类赛事，仅计院目录留存，自2018年第四届后已停办且官网下线，不宜规划。",
+  "maxTeamSize": 4
+}

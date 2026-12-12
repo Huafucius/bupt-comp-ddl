@@ -1,0 +1,60 @@
+{
+  "id": "wangdingcup",
+  "name": "“网鼎杯”网络安全攻防大赛",
+  "shortName": "网鼎杯",
+  "aliases": [
+    "网鼎杯"
+  ],
+  "category": "cybersec",
+  "teamType": "team",
+  "teamSize": "4人/队（高校组）",
+  "cycle": "irregular",
+  "website": "https://www.wangdingcup.com/",
+  "buptChannel": "关注官网（wangdingcup.com）及“网鼎杯”微信公众号通知，高校组在青龙组赛道网上报名（天枢战队通常组建多支4人队伍参赛）。",
+  "deliverable": "青龙组线上CTF资格赛及线下半决赛与总决赛（含AWD及实战场景攻防）。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-09-30T23:59:59+08:00",
+  "nextDeadlineLabel": "第5届尚未公布，关注2027年秋季是否重启",
+  "timeline2027": "原为两年一届，但2026年未如期开赛，截至2026年12月第5届仍未公布赛程；若2027年重启，预计在8月至11月开展。",
+  "prevSchedule": "第1至4届分别于2018年、2020年、2022年、2024年举办；第4届于2024年10月1日至20日报名，10月下旬线上赛，11月23日至25日在贵阳举行决赛；2026年全年未办赛。",
+  "months": [
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "仅网络空间安全学院认定为A级竞赛（国家级一、二、三等奖对应2.0分、1.5分、1.0分，前6名按系数均分），计算机学院未列入。",
+  "oneLiner": "公安部牵头主办网络安全大赛，高校赛道网安A级认定",
+  "difficulty": "高",
+  "recommendedGrades": "大二至大三",
+  "milestones": [
+    {
+      "stage": "第5届赛期未定",
+      "time": "截至2026年12月尚未公布",
+      "status": "estimated"
+    },
+    {
+      "stage": "常规报名窗口",
+      "time": "若2027年办赛预计8月至10月",
+      "status": "estimated"
+    },
+    {
+      "stage": "线上线下决赛",
+      "time": "若2027年办赛预计10月至11月",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "2026年未举办第5届且2027赛季尚未公布，不宜将其列为推免规划中的确定性赛事。",
+    "仅网络空间安全学院认定为A级，计算机学院未收录；11月底决赛晚于当年9月推免材料提交时间。",
+    "报名须准确选择青龙组（高校组），误选其他分组将与企业专业安全队伍同组竞争。"
+  ],
+  "mentorAdvice": "本赛为高门槛能力竞技类赛事且仅网安学院计分，2026年停档且第5届赛期未定，仅建议成熟CTF战队专项选报并选青龙组，常规推免仍应依托CISCN与XCTF。",
+  "verificationNote": "已于2026年12月12日访问网鼎杯官网核验，页面仍停留在2024年第4届信息，2026年未举办且第5届暂无公布。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 专项选报",
+  "aiReason": "仅网安学院认定的高门槛CTF能力竞技类赛事，且第5届赛期未定，适合有基础者专项选报。",
+  "maxTeamSize": 4
+}

@@ -13,7 +13,7 @@ DATA = ROOT / "data"
 VALID_TIERS = {"S", "A+", "A", "B+", "B"}
 VALID_STATUSES = {"confirmed", "estimated", "closed-season", "inactive"}
 VALID_DIFFICULTIES = {"低", "中", "高", "极高"}
-VALID_COMPETE_MODES = {"individual", "team-project", "team-contest", "mixed"}
+VALID_COMPETE_MODES = {"project", "skill", "dual"}
 VALID_AI_RECOMMEND = {
     "AI 重点推荐",
     "AI 常规推荐",
@@ -58,6 +58,33 @@ def main() -> int:
     if "—" in raw_text:
         errors.append("competitions.json contains forbidden em dash (—)")
 
+    # Verify split source directory stays in sync with compiled bundle
+    comp_dir = DATA / "competitions"
+    if not (DATA / "meta.json").is_file() or not comp_dir.is_dir():
+        errors.append("Missing split source files: data/meta.json or data/competitions/")
+    else:
+        src_files = sorted(comp_dir.glob("*.json"))
+        if len(src_files) != len(json.loads(raw_text)["competitions"]):
+            errors.append(
+                f"data/competitions/*.json count ({len(src_files)}) != compiled bundle count"
+            )
+        for sf in src_files:
+            stxt = sf.read_text(encoding="utf-8")
+            if "—" in stxt:
+                errors.append(f"{sf.name}: contains forbidden em dash (—)")
+            sdoc = json.loads(stxt)
+            if sdoc.get("id") != sf.stem:
+                errors.append(f"{sf.name}: id={sdoc.get('id')} != filename stem")
+
+    guides_dir = ROOT / "guides"
+    if guides_dir.is_dir():
+        for gf in sorted(guides_dir.glob("*.md")):
+            if gf.name == "README.md":
+                continue
+            gtxt = gf.read_text(encoding="utf-8")
+            if "—" in gtxt:
+                errors.append(f"guides/{gf.name}: contains forbidden em dash (—)")
+
     comp_doc = json.loads(raw_text)
     cats = {c["id"] for c in comp_doc["meta"]["categories"]}
     comps = comp_doc["competitions"]
@@ -89,7 +116,7 @@ def main() -> int:
         mts = c.get("maxTeamSize")
         if not isinstance(mts, int) or not (1 <= mts <= 6):
             errors.append(f"{cid}: invalid maxTeamSize {mts}")
-        if c.get("competeMode") == "individual" and mts != 1:
+        if c.get("teamType") == "individual" and mts != 1:
             errors.append(f"{cid}: individual competition must have maxTeamSize=1")
         if c.get("aiRecommend") not in VALID_AI_RECOMMEND:
             errors.append(f"{cid}: invalid aiRecommend {c.get('aiRecommend')}")

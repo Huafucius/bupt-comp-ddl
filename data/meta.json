@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "2.3",
+  "lastUpdated": "2026-12-12",
+  "maintainer": "Huafucius (BUPT)",
+  "totalCompetitions": 57,
+  "categories": [
+    {
+      "id": "ai-software",
+      "label": "AI与软件工程"
+    },
+    {
+      "id": "cybersec",
+      "label": "网安与密码"
+    },
+    {
+      "id": "innovation",
+      "label": "创新创业"
+    },
+    {
+      "id": "algorithm",
+      "label": "算法与编程"
+    },
+    {
+      "id": "hardware",
+      "label": "硬件与嵌入式"
+    },
+    {
+      "id": "robotics",
+      "label": "机器人与智能车"
+    },
+    {
+      "id": "math-science",
+      "label": "数模与基础学科"
+    },
+    {
+      "id": "english-misc",
+      "label": "英语与综合"
+    }
+  ],
+  "aiRecommendNotice": "站内“AI 推荐”分级与推荐理由由人工智能模型依据两院推免认定分档、竞赛类型（项目作品类与能力竞技类差异）、专业契合度及8月31日推免时间节点综合生成，仅供备赛规划参考，不代表学校或学院官方立场。",
+  "order": [
+    "ciiic",
+    "challenge-cup-academic",
+    "challenge-cup-startup",
+    "nuedc",
+    "icpc",
+    "cumcm",
+    "robocon",
+    "dachuang-annual",
+    "engineering-practice",
+    "ciciec",
+    "smartcar",
+    "sanchuang",
+    "cupt-physics-exp",
+    "fltrp",
+    "craic",
+    "triz-innovation",
+    "cmc-math",
+    "bj-dachuang-expo",
+    "swcontest",
+    "lanqiao",
+    "c4-contest",
+    "jsjds",
+    "cnsoftbei",
+    "fwwb",
+    "huawei-ict",
+    "huawei-smart-design",
+    "cloud-computing",
+    "ciscn",
+    "chinacodes",
+    "defcon-ctf",
+    "xctf",
+    "qiangwangbei",
+    "wangdingcup",
+    "x-nuca",
+    "ccpc",
+    "ccsp",
+    "socchina",
+    "iot-contest",
+    "3s-iot",
+    "dtcup",
+    "raicom",
+    "robotcontest",
+    "wrc",
+    "robocup-china",
+    "robotmatch",
+    "service-robot",
+    "mcm-icm",
+    "3dds",
+    "express-innovation",
+    "nactrans",
+    "neccs",
+    "21st-century-english",
+    "bj-cac",
+    "bj-robot",
+    "bj-mcm",
+    "bj-english-speech",
+    "regional-physics"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "ccsp",
+  "name": "大学生计算机系统与程序设计竞赛（CCSP）",
+  "shortName": "CCSP",
+  "aliases": [
+    "CCF CCSP",
+    "计算机系统与程序设计竞赛"
+  ],
+  "category": "algorithm",
+  "teamType": "individual",
+  "teamSize": "个人赛（凭CCF CSP高分晋级）",
+  "cycle": "annual",
+  "website": "https://ccsp.ccf.org.cn/",
+  "buptChannel": "先在cspro.org报考CCF CSP认证（北邮西土城校区与沙河校区均设考点，关注计算机学院团报通知），达到高分线后于9月在ccsp.ccf.org.cn申请决赛名额。",
+  "deliverable": "12小时现场连续机试（共5道试题，兼顾高难度算法与底层系统实现，按总分500分排名）。",
+  "dateStatus": "estimated",
+  "nextDeadline": "2027-03-20T23:59:59+08:00",
+  "nextDeadlineLabel": "预计第45次CSP认证报名截止（前置资格）",
+  "timeline2027": "2026年12月13日第44次CSP报名已截止；2027年预计于3月底、5月底及9月中旬举办CSP认证，9月凭CSP高分报名CCSP，10月举行全国决赛（12月另设第48次CSP认证）。",
+  "prevSchedule": "2026年CSP认证：第41次3月29日、第42次5月31日、第43次9月13日、第44次12月13日（12月6日报名截止）；2026年CCSP总决赛于10月21日至22日在成都西华大学举行。",
+  "months": [
+    "2026-12",
+    "2027-03",
+    "2027-05",
+    "2027-09",
+    "2027-10",
+    "2027-12"
+  ],
+  "lastVerified": "2026-12-12",
+  "notes": "计算机学院与网络空间安全学院均认定为A级竞赛（国家级一、二、三等奖对应2.0分、1.5分、1.0分，个人赛全额计分不折算）；10月决赛结果仅对下一年度推免有效。",
+  "oneLiner": "CCF主办12小时系统与算法个人赛，两院均认定为A级",
+  "difficulty": "极高",
+  "recommendedGrades": "大一至大二",
+  "milestones": [
+    {
+      "stage": "44次CSP认证",
+      "time": "2026年12月13日（报名已截止）",
+      "status": "confirmed"
+    },
+    {
+      "stage": "春季CSP认证",
+      "time": "预计2027年3月底与5月底",
+      "status": "estimated"
+    },
+    {
+      "stage": "秋季CSP认证",
+      "time": "预计2027年9月中旬",
+      "status": "estimated"
+    },
+    {
+      "stage": "CCSP决赛报名",
+      "time": "预计2027年9月中下旬",
+      "status": "estimated"
+    },
+    {
+      "stage": "全国总决赛",
+      "time": "预计2027年10月（CNCC同期）",
+      "status": "estimated"
+    }
+  ],
+  "pitfalls": [
+    "10月决赛并公布成绩，大三下学期后参赛已晚于当年9月推免截止日期，须最晚大二升大三的10月前获奖。",
+    "全国近400个决赛席位按CSP高分与报名先后分配，200分难以获邀，建议达到350分以上。",
+    "本赛并非纯算法竞赛，后两题常考查模拟文件系统、调度器或编译器等高强度工程编码能力。"
+  ],
+  "mentorAdvice": "本赛为高门槛个人赛，全额计分不折算，仅建议具备系统编程与算法训练基础者专项选报。建议大二春季取得350分以上CSP成绩，并于同年10月参赛以衔接推免。",
+  "verificationNote": "已于2026年12月12日复核CCF官网及cspro.org，确认第44次CSP于2026年12月13日开考，2026年CCSP已于10月结束，2027年赛程按年度规律预估。",
+  "reviewedBy": "gemini-4-hydrogen-high",
+  "competeMode": "skill",
+  "aiRecommend": "AI 专项选报",
+  "aiReason": "两院共有A级高门槛能力竞技类个人赛，全额计分但须CSP高分晋级并考系统编程，适合专项选报。",
+  "maxTeamSize": 1
+}
