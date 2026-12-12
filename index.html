@@ -4,188 +4,177 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BUPT CompDDL · 北京邮电大学本科生推免竞赛认定目录与日程看板</title>
-  <meta name="description" content="北京邮电大学本科生推荐免试研究生竞赛加分认定目录与赛事日程看板，支持计算机学院、网络空间安全学院及校级框架口径切换与团队分值测算。" />
+  <meta name="description" content="北京邮电大学本科生推荐免试研究生竞赛加分认定目录与赛事日程工作台，支持计算机学院、网络空间安全学院及校级框架口径切换与团队分值测算。" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">BUPT</div>
-        <div class="brand-title-wrap">
-          <h1>CompDDL</h1>
-          <span class="brand-tag" id="last-updated-pill">核验中</span>
+  <div class="app-shell" id="app-shell">
+    <!-- Top Application Bar -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">BUPT</span>
+          <div class="brand-text">
+            <h1>CompDDL</h1>
+            <span class="brand-meta" id="last-updated-pill">核验中</span>
+          </div>
+        </div>
+
+        <nav class="policy-tabs" id="policy-switcher" role="tablist" aria-label="学院与认定口径">
+          <button class="tab-btn active" data-policy="scs_2026" type="button" role="tab" aria-selected="true">计算机学院</button>
+          <button class="tab-btn" data-policy="scss_2023" type="button" role="tab" aria-selected="false">网安学院</button>
+          <button class="tab-btn" data-policy="compare" type="button" role="tab" aria-selected="false">跨院对比</button>
+          <button class="tab-btn" data-policy="bupt_school_2021" type="button" role="tab" aria-selected="false">校级合集</button>
+        </nav>
+
+        <div class="header-right">
+          <div class="mode-switch" id="view-switcher" role="group" aria-label="视图切换">
+            <button class="mode-btn active" data-view="directory" type="button">竞赛目录</button>
+            <button class="mode-btn" data-view="timeline" type="button">月历排期</button>
+          </div>
+          <button class="hdr-btn" id="open-rules-btn" type="button">规则说明</button>
+          <button class="hdr-icon-btn" id="theme-toggle" type="button" title="切换浅色或深色主题" aria-label="切换主题">◐</button>
+          <a class="hdr-icon-btn" href="https://github.com/Huafucius/bupt-comp-ddl" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
         </div>
       </div>
+    </header>
 
-      <nav class="policy-nav" id="policy-switcher" role="tablist" aria-label="学院与加分口径">
-        <button class="nav-pill active" data-policy="scs_2026" type="button" role="tab" aria-selected="true">计算机学院</button>
-        <button class="nav-pill" data-policy="scss_2023" type="button" role="tab" aria-selected="false">网安学院</button>
-        <button class="nav-pill" data-policy="compare" type="button" role="tab" aria-selected="false">跨院对比</button>
-        <button class="nav-pill" data-policy="bupt_school_2021" type="button" role="tab" aria-selected="false">校级合集</button>
-      </nav>
-
-      <div class="header-actions">
-        <button class="ghost-btn" id="open-rules-btn" type="button" title="查看推免加分规则与数据口径">加分规则</button>
-        <button class="icon-btn" id="theme-toggle" type="button" title="切换浅色/深色主题" aria-label="切换主题">◐</button>
-        <a class="icon-btn" href="https://github.com/Huafucius/bupt-comp-ddl" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Control Panel -->
-    <section class="toolbar" aria-label="筛选与视图控制">
-      <div class="toolbar-primary">
-        <div class="search-box">
-          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="search-input" placeholder="搜索竞赛名称、简称、类别或规则关键词" aria-label="搜索竞赛" />
+    <!-- Single-Row Unified Filter Bar -->
+    <section class="filter-bar" aria-label="检索与筛选">
+      <div class="filter-inner">
+        <div class="search-field">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="search-input" placeholder="搜索竞赛名称、简称或关键词" aria-label="搜索竞赛" />
           <button class="search-clear hidden" id="search-clear" type="button" aria-label="清空搜索">✕</button>
           <kbd class="kbd-hint" id="search-kbd" aria-hidden="true">/</kbd>
         </div>
 
-        <div class="toolbar-group">
-          <span class="mini-label" title="依据校发51号团队折算公式实时计算人均加分">主力人数</span>
-          <div class="segmented" id="team-size-switcher" role="group" aria-label="团队主力人数">
-            <button class="seg-btn active" data-size="1" type="button">1</button>
-            <button class="seg-btn" data-size="2" type="button">2</button>
-            <button class="seg-btn" data-size="3" type="button">3</button>
-            <button class="seg-btn" data-size="4" type="button">4</button>
-            <button class="seg-btn" data-size="5" type="button">5</button>
-            <button class="seg-btn" data-size="6" type="button">6</button>
-          </div>
-        </div>
+        <div class="filter-controls">
+          <select id="tier-select" class="ctrl-select" aria-label="按认定等级筛选">
+            <option value="all">全部等级</option>
+            <option value="S">S 级</option>
+            <option value="A+">A+ 级</option>
+            <option value="A">A 级</option>
+            <option value="B+">B+ 级</option>
+            <option value="B">B 级</option>
+          </select>
 
-        <div class="toolbar-group">
-          <select id="sort-select" class="compact-select" aria-label="排序方式">
-            <option value="deadline">按截止时间排序</option>
-            <option value="tier">按认定等级排序</option>
-            <option value="roi">按推荐层级排序</option>
+          <select id="cat-select" class="ctrl-select" aria-label="按学科方向筛选">
+            <option value="all">全部方向</option>
+          </select>
+
+          <select id="status-select" class="ctrl-select" aria-label="按状态范围筛选">
+            <option value="active">在办赛事</option>
+            <option value="confirmed">已公布日期</option>
+            <option value="soon90">90日内截止</option>
+            <option value="recommended">重点推荐</option>
+            <option value="fav">已收藏</option>
+            <option value="all-with-inactive">全部（含已停办）</option>
+          </select>
+
+          <select id="diff-select" class="ctrl-select hidden" aria-label="按跨院归属筛选">
+            <option value="all">两院全量</option>
+            <option value="both">两院共有</option>
+            <option value="scs-only">仅计算机院</option>
+            <option value="scss-only">仅网安院</option>
+          </select>
+
+          <select id="sort-select" class="ctrl-select" aria-label="排序方式">
+            <option value="deadline">按截止时间</option>
+            <option value="tier">按认定等级</option>
+            <option value="roi">按推荐层级</option>
             <option value="name">按名称排序</option>
           </select>
-          <div class="segmented" id="view-switcher" role="group" aria-label="视图切换">
-            <button class="seg-btn active" data-view="list" type="button">列表</button>
-            <button class="seg-btn" data-view="cards" type="button">卡片</button>
-            <button class="seg-btn" data-view="timeline" type="button">月历</button>
-          </div>
+
+          <select id="team-select" class="ctrl-select" aria-label="主力成员人数">
+            <option value="1">1人（个人/独享）</option>
+            <option value="2">2人主力均分</option>
+            <option value="3">3人主力均分</option>
+            <option value="4">4人主力均分</option>
+            <option value="5">5人主力均分</option>
+            <option value="6">6人主力均分</option>
+          </select>
+
+          <button class="reset-link hidden" id="reset-filters-inline" type="button">重置</button>
         </div>
-      </div>
-
-      <div class="toolbar-filters">
-        <div class="chip-row" id="tier-chips" role="group" aria-label="按等级筛选">
-          <button class="chip active" data-tier="all" type="button">全等级</button>
-          <button class="chip" data-tier="S" type="button">S</button>
-          <button class="chip" data-tier="A+" type="button">A+</button>
-          <button class="chip" data-tier="A" type="button">A</button>
-          <button class="chip" data-tier="B+" type="button">B+</button>
-          <button class="chip" data-tier="B" type="button">B</button>
-        </div>
-
-        <span class="chip-divider" aria-hidden="true"></span>
-
-        <div class="chip-row" id="status-chips" role="group" aria-label="按状态与推荐层级筛选">
-          <button class="chip active" data-status="all" type="button">全部</button>
-          <button class="chip chip-confirmed" data-status="confirmed" type="button">已公布日期 <span class="chip-count" id="cnt-confirmed">0</span></button>
-          <button class="chip" data-status="soon90" type="button">90日内截止 <span class="chip-count" id="cnt-soon90">0</span></button>
-          <button class="chip chip-recommended" data-status="recommended" type="button">重点推荐 <span class="chip-count" id="cnt-recommended">0</span></button>
-          <button class="chip" data-status="fav" type="button">★ 收藏 <span class="chip-count" id="cnt-fav">0</span></button>
-        </div>
-      </div>
-
-      <div class="toolbar-compare hidden" id="compare-row">
-        <span class="mini-label">跨院归属</span>
-        <div class="chip-row" id="compare-chips" role="group" aria-label="跨院归属筛选">
-          <button class="chip active" data-diff="all" type="button">两院全量</button>
-          <button class="chip" data-diff="both" type="button">两院共有</button>
-          <button class="chip" data-diff="scs-only" type="button">仅计算机院</button>
-          <button class="chip" data-diff="scss-only" type="button">仅网安院</button>
-        </div>
-      </div>
-
-      <div class="toolbar-tracks">
-        <div class="chip-row scroll-x" id="cat-chips" role="group" aria-label="按方向筛选"></div>
       </div>
     </section>
 
-    <!-- Status Strip & Active Filter Pills -->
-    <div class="status-strip">
-      <div class="status-left">
-        <span class="results-count" id="results-count">加载中...</span>
-        <span class="team-formula-note hidden" id="team-formula-note"></span>
-        <div class="active-filters hidden" id="active-filters" aria-label="当前生效筛选"></div>
-      </div>
-      <div class="status-right">
-        <label class="toggle-inactive">
-          <input type="checkbox" id="show-inactive-toggle" />
-          <span id="inactive-toggle-label">显示停办赛事</span>
-        </label>
-        <button class="link-btn hidden" id="clear-filters-inline" type="button">清空全部筛选</button>
-      </div>
-    </div>
+    <!-- Primary Workspace: Master-Detail Split View -->
+    <main class="workspace" id="directory-view">
+      <!-- Left Directory Column -->
+      <aside class="dir-pane" aria-label="竞赛目录列表">
+        <div class="dir-head">
+          <span class="dir-count" id="results-count">加载中...</span>
+          <span class="dir-formula" id="team-formula-note">↑ ↓ 键切换条目</span>
+        </div>
+        <div class="dir-list" id="dir-list" role="listbox" aria-label="竞赛条目"></div>
+        <div class="dir-empty hidden" id="empty-state">
+          <p class="empty-title">当前筛选条件下无匹配竞赛</p>
+          <p class="empty-sub">请调整筛选条件或重置后查看完整目录。</p>
+          <button class="btn-outline" id="reset-filters-btn" type="button">重置全部筛选</button>
+        </div>
+      </aside>
 
-    <!-- Views -->
-    <section id="list-view" class="comp-list" aria-label="竞赛列表"></section>
-    <section id="cards-view" class="cards-grid hidden" aria-label="竞赛卡片"></section>
-    <section id="timeline-view" class="timeline-wrap hidden" aria-label="2027月度时间轴"></section>
+      <!-- Right Persistent Detail Dossier -->
+      <section class="detail-pane" id="detail-pane" aria-label="竞赛详情档案">
+        <div class="mobile-detail-bar">
+          <button class="hdr-btn" id="mobile-back-btn" type="button">← 返回目录</button>
+          <div class="mobile-step-btns">
+            <button class="hdr-icon-btn" id="mobile-prev-btn" type="button" aria-label="上一项">↑</button>
+            <button class="hdr-icon-btn" id="mobile-next-btn" type="button" aria-label="下一项">↓</button>
+          </div>
+        </div>
+        <div class="detail-scroll" id="detail-scroll">
+          <div class="detail-inner" id="detail-content"></div>
+        </div>
+      </section>
+    </main>
 
-    <div id="empty-state" class="empty-state hidden">
-      <p class="empty-title">当前筛选条件下无匹配竞赛条目</p>
-      <p class="empty-sub">可调整认定等级、学科方向筛选条件，或勾选显示已停办赛事。</p>
-      <button class="btn-primary" id="reset-filters-btn" type="button">重置全部筛选</button>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>推免实践加分累计上限为 4 分 · 成果认定截止日期一般为当年 8 月 31 日 · 最终以学院当年正式通知为准</span>
-      <span>点击任一竞赛条目可查看完整日程、校内报名通道及参赛注意事项</span>
-    </div>
-  </footer>
-
-  <!-- Slide-over Detail Drawer -->
-  <div class="drawer-backdrop hidden" id="drawer-backdrop" aria-hidden="true"></div>
-  <aside class="drawer hidden" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <div class="drawer-header">
-      <div class="drawer-nav">
-        <button class="icon-btn" id="drawer-prev" type="button" title="上一项 (←)" aria-label="上一项">←</button>
-        <button class="icon-btn" id="drawer-next" type="button" title="下一项 (→)" aria-label="下一项">→</button>
-        <span class="drawer-pos" id="drawer-pos"></span>
+    <!-- Secondary View: Chronological Monthly Calendar -->
+    <section class="timeline-shell hidden" id="timeline-view" aria-label="2027年度月历排期">
+      <div class="timeline-inner">
+        <div class="timeline-head">
+          <div>
+            <h2>2027 年度月历排期</h2>
+            <p class="timeline-sub" id="timeline-sub">点击任意赛事条目将直接定位至目录详情。</p>
+          </div>
+          <span class="timeline-legend">
+            <span class="legend-item"><i class="dot confirmed"></i>已公布日期</span>
+            <span class="legend-item"><i class="dot estimated"></i>按往届预估</span>
+          </span>
+        </div>
+        <div class="timeline-list" id="timeline-list"></div>
       </div>
-      <div class="drawer-head-actions">
-        <button class="ghost-btn" id="drawer-share" type="button" title="复制直达该赛事的分享链接">复制链接</button>
-        <button class="icon-btn" id="drawer-fav" type="button" title="收藏" aria-label="收藏">☆</button>
-        <button class="icon-btn" id="drawer-close" type="button" title="关闭 (ESC)" aria-label="关闭">✕</button>
-      </div>
-    </div>
-    <div class="drawer-body" id="drawer-body"></div>
-  </aside>
+    </section>
+  </div>
 
   <!-- Rules & Policy Modal -->
   <div class="modal-backdrop hidden" id="rules-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="rules-modal-title">北京邮电大学推免竞赛加分认定规则说明</h2>
-        <button class="icon-btn" id="close-rules-btn" type="button" aria-label="关闭">✕</button>
+        <button class="hdr-icon-btn" id="close-rules-btn" type="button" aria-label="关闭">✕</button>
       </div>
       <div class="modal-body">
         <div class="modal-policy-note" id="modal-policy-note"></div>
         <div class="rules-list">
           <div class="rule-row">
-            <strong>加分上限与不重复认定原则</strong>
+            <strong>一、加分上限与不重复认定原则</strong>
             <p>学术竞赛与科研实践加分累计上限为 <b>4 分</b>；同一竞赛或同一作品仅按最高获奖等级计分一次，不重复累计。当年设立特等奖的竞赛，一般按一等奖标准认定（“挑战杯”全国大学生课外学术科技作品竞赛全国特等奖单列 S 级 3 分除外）。</p>
           </div>
           <div class="rule-row">
-            <strong>团队主力折算公式</strong>
+            <strong>二、团队主力成员折算公式</strong>
             <p>团队负责人须为北京邮电大学在校学生，仅前 6 名主力成员参与计分：<code>团队总额 = 个人额度 × (1 + (x - 1) × 0.6)</code>，由前 x 名主力成员平均分配。中国国际大学生创新大赛全国金奖不适用该公式，按团队排位分别认定 4、3、2.5、2 分，第 6 名以后不计分。</p>
           </div>
           <div class="rule-row">
-            <strong>校级通用目录与学院自选目录</strong>
-            <p><b>S、A+、B+ 级</b>赛事全校各本科专业通用；<b>A、B 级</b>赛事由各学院从《校发〔2021〕51号》校级备选目录中自行遴选不超过 30 项适用本院。跨学院组队时，可通过“跨院对比”视图核对两院共同认定的赛事。</p>
+            <strong>三、校级通用目录与学院自选目录</strong>
+            <p><b>S、A+、B+ 级</b>赛事全校各本科专业通用；<b>A、B 级</b>赛事由各学院从《校发〔2021〕51号》校级备选目录中自行遴选不超过 30 项适用本院。跨学院组队时，可切换至“跨院对比”口径核对两院共同认定的赛事。</p>
           </div>
           <div class="rule-row">
-            <strong>认定截止时间与回避要求</strong>
+            <strong>四、认定截止时间与回避要求</strong>
             <p>所有奖项均以主办方正式公布的结果为准，证明材料提交截止时间一般为推免当年 <b>8 月 31 日</b>。由学生直系亲属指导的项目不予认定推免加分。</p>
           </div>
         </div>
