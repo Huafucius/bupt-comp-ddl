@@ -10,11 +10,11 @@
   "teamSize": "2-4人/队",
   "cycle": "annual",
   "website": "http://www.robotmatch.cn/",
-  "buptChannel": "往届通过官网（http://www.robotmatch.cn/）开放高校团队在线注册报名，校内通常须向自动化院或计院相关指导教师备案。",
+  "buptChannel": "往届通过官网（http://www.robotmatch.cn/ ，仅支持HTTP访问且近期存在不可达情况）开放高校团队在线注册报名，校内通常须向自动化院或计院相关指导教师备案。",
   "deliverable": "涵盖双足竞步、搬运工程、视觉追踪、光电越野等实体工程机器人现场竞技及技术材料评审。",
   "dateStatus": "estimated",
   "nextDeadline": "2027-06-30T23:59:59+08:00",
-  "nextDeadlineLabel": "2026已暂停，2027待定（往届6月截止）",
+  "nextDeadlineLabel": "上届已暂停，2027复办待定（往届6月截报）",
   "timeline2027": "2026届已于2026年10月23日公告暂停举办；2027届是否恢复尚无官方消息，参考2025届周期为5月至6月报名、8月中旬举行决赛。",
   "prevSchedule": "2025届于2025年8月12日至18日在徐州举办；2026届于8月2日宣布延期，10月23日官网发布《2026工程赛暂停举办的通知》。",
   "months": [
@@ -55,5 +55,5 @@
   "competeMode": "skill",
   "aiRecommend": "AI 谨慎申报",
   "aiReason": "仅计院认定A级的硬件能力竞技类赛事，因2026届已公告暂停且2027届复办未明，建议谨慎申报。",
-  "maxTeamSize": 5
+  "maxTeamSize": 4
 }

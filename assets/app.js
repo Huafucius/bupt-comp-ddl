@@ -420,30 +420,40 @@ function getFilteredList() {
   return list;
 }
 
+function getDisplayTierObj(entry) {
+  if (state.tier !== "all" && entry.tiers) {
+    const matched = entry.tiers.find(t => t.tier === state.tier);
+    if (matched) return matched;
+  }
+  return entry.tiers[0];
+}
+
 function renderListBadge(entry) {
   if (state.policyId === "compare") {
     if (entry.scs && entry.scss) return `<span class="tier-badge tier-Bp">共有</span>`;
     if (entry.scs) return `<span class="tier-badge tier-A">计院</span>`;
     return `<span class="tier-badge tier-Ap">网安</span>`;
   }
-  return `<span class="tier-badge ${TIER_CLASS[entry.highestTier]}">${entry.highestTier}</span>`;
+  const tierName = getDisplayTierObj(entry).tier || entry.highestTier;
+  return `<span class="tier-badge ${TIER_CLASS[tierName]}">${tierName}</span>`;
 }
 
 function renderListScore(comp, entry) {
+  const capHint = state.teamSize > comp.maxTeamSize
+    ? (comp.maxTeamSize === 1 ? " (个人独享)" : ` (限${comp.maxTeamSize}人)`)
+    : "";
   if (state.policyId === "compare") {
     const s1 = entry.scs ? `计${entry.scs.highestTier}` : "计无";
     const s2 = entry.scss ? `网${entry.scss.highestTier}` : "网无";
-    const ref = (entry.scs || entry.scss).tiers[0];
-    return `${s1}/${s2} · ${formatCompactScore(ref, comp, state.teamSize)}`;
+    const refEntry = entry.scs || entry.scss;
+    const ref = getDisplayTierObj(refEntry);
+    return `${s1}/${s2} · ${formatCompactScore(ref, comp, state.teamSize)}${capHint}`;
   }
-  const top = entry.tiers[0];
+  const top = getDisplayTierObj(entry);
   let scope = top.scope.replace(/（各院遴选适用）/g, "").replace(/北京市赛\/北京赛区/g, "北京市赛");
   let scoreStr = formatCompactScore(top, comp, state.teamSize);
   if (scope.includes("O奖")) scoreStr = scoreStr.replace(/^O奖/, "");
   if (scope.includes("特等")) scoreStr = scoreStr.replace(/^特等/, "");
-  const capHint = state.teamSize > comp.maxTeamSize
-    ? (comp.maxTeamSize === 1 ? " (个人独享)" : ` (限${comp.maxTeamSize}人)`)
-    : "";
   return `${scope} ${scoreStr}${capHint}`;
 }
 
@@ -645,14 +655,21 @@ function renderScoreSection(comp) {
     blocksHtml = renderBlock("计算机学院（2026 推免）", scs) + renderBlock("网络空间安全学院（现行）", scss);
   }
 
-  let capNote = "";
+  const capNotes = [];
   if (isSoloComp(comp)) {
-    capNote = "该赛事为个人独立计分赛项，获奖分值由本人独享，不适用团队主力折算公式。";
-  } else if (state.teamSize > maxAllowed) {
-    capNote = `当前全局测算为 ${state.teamSize} 人，但该赛制单队上限为 ${maxAllowed} 人，已自动按上限 ${maxAllowed} 人折算。`;
-  } else if (comp.id === "ciiic") {
-    capNote = "国创赛全国金奖按团队排位直认（第1至6名分别为 4 / 3 / 2.5 / 2 分），不适用常规系数；银奖、铜奖及市赛按主力人数折算。";
+    capNotes.push("该赛事为个人独立计分赛项，获奖分值由本人独享，不适用团队主力折算公式。");
+  } else {
+    if (comp.teamType === "both") {
+      capNotes.push("该赛事兼含个人与团队赛项：个人参赛或个人子赛道独享全额分值，仅团队赛道按主力人数折算。");
+    }
+    if (state.teamSize > maxAllowed) {
+      capNotes.push(`当前全局测算为 ${state.teamSize} 人，但该赛制单队上限为 ${maxAllowed} 人，已自动按上限 ${maxAllowed} 人折算。`);
+    }
+    if (comp.id === "ciiic") {
+      capNotes.push("国创赛全国金奖按团队排位直认（第1至6名分别为 4 / 3 / 2.5 / 2 分），不适用常规系数；银奖、铜奖及市赛按主力人数折算。");
+    }
   }
+  const capNote = capNotes.join(" ");
 
   const sectionHeading = state.policyId === "bupt_school_2021" ? "校级认定框架与两院对照" : "两院推免认定分值";
   const teamBtns = [1, 2, 3, 4, 5, 6].map(n => {
@@ -690,7 +707,15 @@ function renderDetailPane() {
   const mFav = document.getElementById("mobile-fav-btn");
   mFav.textContent = fav ? "★ 已收藏" : "☆ 收藏";
   mFav.classList.toggle("faved", fav);
-  document.getElementById("mobile-website-btn").href = comp.website;
+  const mWeb = document.getElementById("mobile-website-btn");
+  if (comp.website) {
+    mWeb.href = comp.website;
+    mWeb.textContent = "官网 ↗";
+    mWeb.classList.remove("hidden");
+  } else {
+    mWeb.removeAttribute("href");
+    mWeb.classList.add("hidden");
+  }
 
   const milestonesHtml = (comp.milestones || []).map(m => `
     <tr>
@@ -735,7 +760,9 @@ function renderDetailPane() {
         <div class="doc-actions">
           <button class="btn-outline ${fav ? "faved" : ""}" id="detail-fav-btn" type="button">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
           <button class="btn-outline" id="detail-share-btn" type="button">复制链接</button>
-          <a class="btn-primary" href="${esc(comp.website)}" target="_blank" rel="noopener">竞赛官网 ↗</a>
+          ${comp.website
+            ? `<a class="btn-primary" href="${esc(comp.website)}" target="_blank" rel="noopener">竞赛官网 ↗</a>`
+            : `<button class="btn-outline" type="button" disabled title="该赛事已停办且原官网已下线">原官网已下线</button>`}
         </div>
       </div>
 
@@ -880,30 +907,91 @@ function renderDetailPane() {
 }
 
 function extractMilestoneMonths(m) {
-  const txt = m.time || "";
-  const isoMatch = txt.match(/(202[67])-(\d{2})(?:-(\d{2}))?/);
-  if (isoMatch) {
-    const ym = `${isoMatch[1]}-${isoMatch[2]}`;
-    const day = isoMatch[3] ? `${isoMatch[2]}-${isoMatch[3]}` : `${Number(isoMatch[2])}月`;
-    if (TIMELINE_MONTHS.includes(ym)) return [{ ym, dayLabel: day, sortDay: Number(isoMatch[3] || 32) }];
+  if (!m || m.status === "past") return [];
+  const rawTxt = m.time || "";
+  if (/暂无排期|尚未公布|暂无办赛/.test(rawTxt)) return [];
+  const txt = rawTxt.replace(/（[^）]*）|\([^)]*\)/g, "").trim();
+  if (!txt) return [];
+
+  const stageText = m.stage || "";
+  const isDeadlineLike = /截|提交|交稿|报名|审核|征集/.test(stageText + txt);
+  const firstYearMatch = txt.match(/(20\d{2})/);
+  let ctxYear = firstYearMatch ? firstYearMatch[1] : null;
+  const hitMap = new Map();
+
+  const addHit = (ym, dayLabel, sortDay, stageSuffix = "") => {
+    if (!TIMELINE_MONTHS.includes(ym)) return;
+    const prev = hitMap.get(ym);
+    if (!prev || sortDay < prev.sortDay) {
+      hitMap.set(ym, { ym, dayLabel, sortDay, stageSuffix });
+    }
+  };
+
+  const tokenRe = /(20\d{2})-(\d{2})(?:-(\d{2}))?|(20\d{2})年(\d{1,2})\s*(?:至|到|-)\s*(\d{1,2})月|(?:(20\d{2})年)?(\d{1,2})月(?:(\d{1,2})日)?/g;
+  const clauses = txt.split(/[，,；;]/);
+
+  for (const clause of clauses) {
+    const pts = [];
+    tokenRe.lastIndex = 0;
+    let match;
+    while ((match = tokenRe.exec(clause)) !== null) {
+      if (match[1]) {
+        ctxYear = match[1];
+        pts.push({ y: match[1], m: Number(match[2]), d: match[3] ? Number(match[3]) : null, idx: match.index });
+      } else if (match[4]) {
+        ctxYear = match[4];
+        pts.push({ y: match[4], m: Number(match[5]), d: null, idx: match.index, rangePair: true });
+        pts.push({ y: match[4], m: Number(match[6]), d: null, idx: match.index + match[0].length, rangePair: true });
+      } else if (match[8]) {
+        if (match[7]) ctxYear = match[7];
+        if (!ctxYear) continue;
+        pts.push({ y: ctxYear, m: Number(match[8]), d: match[9] ? Number(match[9]) : null, idx: match.index });
+      }
+    }
+    if (!pts.length) continue;
+
+    const toYm = p => `${p.y}-${String(p.m).padStart(2, "0")}`;
+    const toDayLabel = p => p.d ? `${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}` : `${p.m}月`;
+
+    if (pts.length === 1) {
+      const p = pts[0];
+      addHit(toYm(p), toDayLabel(p), p.d || 32);
+      continue;
+    }
+
+    const isRange = pts.some(p => p.rangePair) || /[至到-]/.test(clause);
+    if (!isRange) {
+      for (const p of pts) addHit(toYm(p), toDayLabel(p), p.d || 32);
+      continue;
+    }
+
+    const start = pts[0];
+    const end = pts[pts.length - 1];
+    const startYm = toYm(start);
+    const endYm = toYm(end);
+
+    if (startYm === endYm) {
+      addHit(startYm, toDayLabel(start), start.d || 32);
+    } else if (!TIMELINE_MONTHS.includes(startYm)) {
+      if (TIMELINE_MONTHS.includes(endYm)) {
+        const suffix = end.d ? (isDeadlineLike ? "截止" : "结束") : "";
+        addHit(endYm, toDayLabel(end), end.d || 32, suffix);
+      }
+    } else {
+      const startLabel = start.d
+        ? toDayLabel(start)
+        : (start.y === end.y ? `${start.m}-${end.m}月` : `${start.m}月起`);
+      addHit(startYm, startLabel, start.d || 1);
+      const shouldAddEnd = TIMELINE_MONTHS.includes(endYm) && (end.d !== null || start.y !== end.y || isDeadlineLike);
+      if (shouldAddEnd) {
+        const endLabel = end.d ? toDayLabel(end) : `${end.m}月`;
+        const suffix = isDeadlineLike ? "截止" : "结束";
+        addHit(endYm, endLabel, end.d || 32, suffix);
+      }
+    }
   }
-  const zhDate = txt.match(/(202[67])年(\d{1,2})月(?:(\d{1,2})日)?/);
-  if (zhDate) {
-    const mm = String(zhDate[2]).padStart(2, "0");
-    const ym = `${zhDate[1]}-${mm}`;
-    const day = zhDate[3] ? `${mm}-${String(zhDate[3]).padStart(2, "0")}` : `${zhDate[2]}月`;
-    if (TIMELINE_MONTHS.includes(ym)) return [{ ym, dayLabel: day, sortDay: Number(zhDate[3] || 32) }];
-  }
-  const monOnly = txt.match(/(\d{1,2})月(?:(\d{1,2})日)?/);
-  if (monOnly) {
-    const mNum = Number(monOnly[1]);
-    const y = txt.includes("2026") ? "2026" : "2027";
-    const mm = String(mNum).padStart(2, "0");
-    const ym = `${y}-${mm}`;
-    const day = monOnly[2] ? `${mm}-${String(monOnly[2]).padStart(2, "0")}` : `${mNum}月`;
-    if (TIMELINE_MONTHS.includes(ym)) return [{ ym, dayLabel: day, sortDay: Number(monOnly[2] || 32) }];
-  }
-  return [];
+
+  return Array.from(hitMap.values());
 }
 
 function renderTimeline(list) {
@@ -917,9 +1005,13 @@ function renderTimeline(list) {
     if (comp.dateStatus === "inactive") continue;
     let placedAny = false;
     for (const m of (comp.milestones || [])) {
+      if (m.status === "past") continue;
       for (const h of extractMilestoneMonths(m)) {
+        const stageLabel = h.stageSuffix && !m.stage.endsWith(h.stageSuffix)
+          ? `${m.stage}（${h.stageSuffix}）`
+          : m.stage;
         monthBuckets[h.ym].push({
-          comp, entry, stage: m.stage, dayLabel: h.dayLabel, sortDay: h.sortDay,
+          comp, entry, stage: stageLabel, dayLabel: h.dayLabel, sortDay: h.sortDay,
           status: m.status === "confirmed" ? "confirmed" : "estimated", fullTime: m.time
         });
         placedAny = true;
@@ -1151,7 +1243,10 @@ function tickCountdowns() {
     if (comp.dateStatus !== "confirmed") continue;
     const cd = getCountdown(comp, nowMs);
     const listNode = document.querySelector(`[data-cd-id="${comp.id}"]`);
-    if (listNode) listNode.innerHTML = `${cd.isUrgent ? '<span class="pulse-dot"></span>' : ""}${cd.main}`;
+    if (listNode) {
+      listNode.className = `dir-ddl ${cd.cls}`;
+      listNode.innerHTML = `${cd.isUrgent ? '<span class="pulse-dot"></span>' : ""}${cd.main}`;
+    }
     const detailNode = document.querySelector(`[data-cd-detail="${comp.id}"]`);
     if (detailNode) detailNode.textContent = cd.main;
   }

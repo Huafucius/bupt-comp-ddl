@@ -11,7 +11,7 @@
   "teamSize": "每队1至4人",
   "cycle": "irregular",
   "website": "https://www.caai.cn/",
-  "buptChannel": "原由中国人工智能学会（CAAI）主办，目前已处于停办状态，本校暂无对应报名通道，建议改选认定目录内其他在办人工智能类赛事。",
+  "buptChannel": "原由中国人工智能学会（CAAI）主办，目前已处于停办状态（所附网址仅为主办学会主页，无本赛事专题页），本校暂无对应报名通道，建议改选认定目录内其他在办人工智能类赛事。",
   "deliverable": "历史赛制要求提交人工智能软硬件系统作品与技术文档，并参加现场演示答辩（目前赛事已停办）。",
   "dateStatus": "inactive",
   "nextDeadline": "2027-12-31T23:59:59+08:00",
@@ -51,5 +51,5 @@
   "competeMode": "project",
   "aiRecommend": "已停办",
   "aiReason": "历史形态为项目作品类赛事，虽仍列于两院A级目录，但自2019年第九届后已停办，暂不可申报。",
-  "maxTeamSize": 5
+  "maxTeamSize": 4
 }

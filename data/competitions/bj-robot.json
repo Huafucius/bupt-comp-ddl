@@ -56,5 +56,5 @@
   "competeMode": "skill",
   "aiRecommend": "AI 专项选报",
   "aiReason": "两院B级能力竞技类赛事，上限1.0分且硬件投入高，建议依托既有机器人平台按需专项选报。",
-  "maxTeamSize": 3
+  "maxTeamSize": 5
 }

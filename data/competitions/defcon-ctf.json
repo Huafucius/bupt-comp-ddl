@@ -30,18 +30,13 @@
   "recommendedGrades": "大二及以上",
   "milestones": [
     {
-      "stage": "35届会期公布",
-      "time": "2027年8月5日至8日（已公布）",
-      "status": "confirmed"
-    },
-    {
       "stage": "35届资格赛",
       "time": "预计2027年5月（线上48小时）",
       "status": "estimated"
     },
     {
       "stage": "35届总决赛",
-      "time": "2027年8月5日至8日（拉斯维加斯）",
+      "time": "2027年8月5日至8日（拉斯维加斯，会期已公布）",
       "status": "confirmed"
     },
     {

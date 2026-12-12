@@ -79,7 +79,7 @@
 }
 
 [data-theme="dark"] {
-  /* === Semantic Role Tokens (Dark — Reduced Vividness, Verified >= 4.7:1) === */
+  /* === Semantic Role Tokens (Dark, Reduced Vividness, Verified >= 4.7:1) === */
   --bg: #0c1018;
   --surface: #131926;
   --surface-subtle: #1a2233;

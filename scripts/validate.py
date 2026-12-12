@@ -122,8 +122,12 @@ def main() -> int:
             errors.append(f"{cid}: invalid aiRecommend {c.get('aiRecommend')}")
         if c.get("dateStatus") == "inactive" and c.get("aiRecommend") != "已停办":
             errors.append(f"{cid}: inactive competition must have aiRecommend='已停办'")
-        if not str(c.get("website", "")).startswith(("http://", "https://")):
-            errors.append(f"{cid}: invalid website URL {c.get('website')}")
+        web = str(c.get("website", ""))
+        if c.get("dateStatus") == "inactive":
+            if web and not web.startswith(("http://", "https://")):
+                errors.append(f"{cid}: invalid inactive website URL {web}")
+        elif not web.startswith(("http://", "https://")):
+            errors.append(f"{cid}: invalid website URL {web}")
         try:
             dt.datetime.fromisoformat(c["nextDeadline"])
         except Exception as exc:
