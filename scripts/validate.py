@@ -13,13 +13,12 @@ DATA = ROOT / "data"
 VALID_TIERS = {"S", "A+", "A", "B+", "B"}
 VALID_STATUSES = {"confirmed", "estimated", "closed-season", "inactive"}
 VALID_DIFFICULTIES = {"低", "中", "高", "极高"}
-VALID_ROI_TAGS = {
-    "核心推荐",
-    "优先推荐",
-    "工程实践",
-    "高门槛",
-    "基础入门",
-    "谨慎申报",
+VALID_COMPETE_MODES = {"individual", "team-project", "team-contest", "mixed"}
+VALID_AI_RECOMMEND = {
+    "AI 重点推荐",
+    "AI 常规推荐",
+    "AI 专项选报",
+    "AI 谨慎申报",
     "已停办",
 }
 VALID_MILESTONE_STATUSES = {"confirmed", "estimated", "past"}
@@ -29,11 +28,14 @@ REQUIRED_COMP_FIELDS = {
     "shortName",
     "category",
     "teamType",
+    "competeMode",
+    "maxTeamSize",
     "teamSize",
     "website",
     "oneLiner",
     "difficulty",
-    "roiTag",
+    "aiRecommend",
+    "aiReason",
     "recommendedGrades",
     "milestones",
     "pitfalls",
@@ -82,8 +84,17 @@ def main() -> int:
             errors.append(f"{cid}: invalid dateStatus {c.get('dateStatus')}")
         if c.get("difficulty") not in VALID_DIFFICULTIES:
             errors.append(f"{cid}: invalid difficulty {c.get('difficulty')}")
-        if c.get("roiTag") not in VALID_ROI_TAGS:
-            errors.append(f"{cid}: invalid roiTag {c.get('roiTag')}")
+        if c.get("competeMode") not in VALID_COMPETE_MODES:
+            errors.append(f"{cid}: invalid competeMode {c.get('competeMode')}")
+        mts = c.get("maxTeamSize")
+        if not isinstance(mts, int) or not (1 <= mts <= 6):
+            errors.append(f"{cid}: invalid maxTeamSize {mts}")
+        if c.get("competeMode") == "individual" and mts != 1:
+            errors.append(f"{cid}: individual competition must have maxTeamSize=1")
+        if c.get("aiRecommend") not in VALID_AI_RECOMMEND:
+            errors.append(f"{cid}: invalid aiRecommend {c.get('aiRecommend')}")
+        if c.get("dateStatus") == "inactive" and c.get("aiRecommend") != "已停办":
+            errors.append(f"{cid}: inactive competition must have aiRecommend='已停办'")
         if not str(c.get("website", "")).startswith(("http://", "https://")):
             errors.append(f"{cid}: invalid website URL {c.get('website')}")
         try:
@@ -105,10 +116,9 @@ def main() -> int:
         if not isinstance(pitfalls, list) or len(pitfalls) < 2:
             errors.append(f"{cid}: pitfalls must be a list of >=2 warnings")
 
-        if not str(c.get("oneLiner", "")).strip():
-            errors.append(f"{cid}: empty oneLiner")
-        if not str(c.get("mentorAdvice", "")).strip():
-            errors.append(f"{cid}: empty mentorAdvice")
+        for field in ("oneLiner", "aiReason", "mentorAdvice"):
+            if not str(c.get(field, "")).strip():
+                errors.append(f"{cid}: empty {field}")
 
     idx = json.loads((DATA / "policies/index.json").read_text(encoding="utf-8"))
     policy_ids = set()
