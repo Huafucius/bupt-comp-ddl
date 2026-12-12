@@ -12,6 +12,17 @@ DATA = ROOT / "data"
 
 VALID_TIERS = {"S", "A+", "A", "B+", "B"}
 VALID_STATUSES = {"confirmed", "estimated", "closed-season", "inactive"}
+VALID_DIFFICULTIES = {"低", "中", "高", "极高"}
+VALID_ROI_TAGS = {
+    "推免核心",
+    "高性价比",
+    "工程实战",
+    "硬核高门槛",
+    "入门练手",
+    "慎入/极难",
+    "已停办",
+}
+VALID_MILESTONE_STATUSES = {"confirmed", "estimated", "past"}
 REQUIRED_COMP_FIELDS = {
     "id",
     "name",
@@ -20,6 +31,13 @@ REQUIRED_COMP_FIELDS = {
     "teamType",
     "teamSize",
     "website",
+    "oneLiner",
+    "difficulty",
+    "roiTag",
+    "recommendedGrades",
+    "milestones",
+    "pitfalls",
+    "mentorAdvice",
     "buptChannel",
     "deliverable",
     "dateStatus",
@@ -34,7 +52,11 @@ REQUIRED_COMP_FIELDS = {
 def main() -> int:
     errors: list[str] = []
 
-    comp_doc = json.loads((DATA / "competitions.json").read_text(encoding="utf-8"))
+    raw_text = (DATA / "competitions.json").read_text(encoding="utf-8")
+    if "—" in raw_text:
+        errors.append("competitions.json contains forbidden em dash (—)")
+
+    comp_doc = json.loads(raw_text)
     cats = {c["id"] for c in comp_doc["meta"]["categories"]}
     comps = comp_doc["competitions"]
 
@@ -58,12 +80,35 @@ def main() -> int:
             errors.append(f"{cid}: unknown category {c.get('category')}")
         if c.get("dateStatus") not in VALID_STATUSES:
             errors.append(f"{cid}: invalid dateStatus {c.get('dateStatus')}")
+        if c.get("difficulty") not in VALID_DIFFICULTIES:
+            errors.append(f"{cid}: invalid difficulty {c.get('difficulty')}")
+        if c.get("roiTag") not in VALID_ROI_TAGS:
+            errors.append(f"{cid}: invalid roiTag {c.get('roiTag')}")
         if not str(c.get("website", "")).startswith(("http://", "https://")):
             errors.append(f"{cid}: invalid website URL {c.get('website')}")
         try:
             dt.datetime.fromisoformat(c["nextDeadline"])
         except Exception as exc:
             errors.append(f"{cid}: invalid ISO nextDeadline {c.get('nextDeadline')}: {exc}")
+
+        milestones = c.get("milestones")
+        if not isinstance(milestones, list) or not (2 <= len(milestones) <= 6):
+            errors.append(f"{cid}: milestones must be a list of 2-6 items")
+        else:
+            for idx_m, m in enumerate(milestones):
+                if not isinstance(m, dict) or not m.get("stage") or not m.get("time"):
+                    errors.append(f"{cid}: milestones[{idx_m}] invalid object")
+                elif m.get("status") not in VALID_MILESTONE_STATUSES:
+                    errors.append(f"{cid}: milestones[{idx_m}] invalid status {m.get('status')}")
+
+        pitfalls = c.get("pitfalls")
+        if not isinstance(pitfalls, list) or len(pitfalls) < 2:
+            errors.append(f"{cid}: pitfalls must be a list of >=2 warnings")
+
+        if not str(c.get("oneLiner", "")).strip():
+            errors.append(f"{cid}: empty oneLiner")
+        if not str(c.get("mentorAdvice", "")).strip():
+            errors.append(f"{cid}: empty mentorAdvice")
 
     idx = json.loads((DATA / "policies/index.json").read_text(encoding="utf-8"))
     policy_ids = set()
