@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BUPT CompDDL · 北邮推免竞赛截止日期雷达</title>
-  <meta name="description" content="北京邮电大学本科生推免竞赛加分与截止日期看板，支持计算机学院、网安学院与校级框架切换、团队加分速算与学长备赛避坑指南。" />
+  <title>BUPT CompDDL · 北京邮电大学本科生推免竞赛认定目录与日程看板</title>
+  <meta name="description" content="北京邮电大学本科生推荐免试研究生竞赛加分认定目录与赛事日程看板，支持计算机学院、网络空间安全学院及校级框架口径切换与团队分值测算。" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -41,7 +41,7 @@
       <div class="toolbar-primary">
         <div class="search-box">
           <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="search-input" placeholder="搜索竞赛名称、别名、赛道或避坑关键词" aria-label="搜索竞赛" />
+          <input type="search" id="search-input" placeholder="搜索竞赛名称、简称、类别或规则关键词" aria-label="搜索竞赛" />
           <button class="search-clear hidden" id="search-clear" type="button" aria-label="清空搜索">✕</button>
           <kbd class="kbd-hint" id="search-kbd" aria-hidden="true">/</kbd>
         </div>
@@ -60,10 +60,10 @@
 
         <div class="toolbar-group">
           <select id="sort-select" class="compact-select" aria-label="排序方式">
-            <option value="deadline">按截稿时间</option>
-            <option value="tier">按加分等级</option>
-            <option value="roi">按学长推荐度</option>
-            <option value="name">按名称</option>
+            <option value="deadline">按截止时间排序</option>
+            <option value="tier">按认定等级排序</option>
+            <option value="roi">按推荐层级排序</option>
+            <option value="name">按名称排序</option>
           </select>
           <div class="segmented" id="view-switcher" role="group" aria-label="视图切换">
             <button class="seg-btn active" data-view="list" type="button">列表</button>
@@ -85,11 +85,11 @@
 
         <span class="chip-divider" aria-hidden="true"></span>
 
-        <div class="chip-row" id="status-chips" role="group" aria-label="按状态与策略筛选">
+        <div class="chip-row" id="status-chips" role="group" aria-label="按状态与推荐层级筛选">
           <button class="chip active" data-status="all" type="button">全部</button>
-          <button class="chip chip-confirmed" data-status="confirmed" type="button">已官宣 <span class="chip-count" id="cnt-confirmed">0</span></button>
-          <button class="chip" data-status="soon90" type="button">90天内 <span class="chip-count" id="cnt-soon90">0</span></button>
-          <button class="chip chip-recommended" data-status="recommended" type="button">高推免价值 <span class="chip-count" id="cnt-recommended">0</span></button>
+          <button class="chip chip-confirmed" data-status="confirmed" type="button">已公布日期 <span class="chip-count" id="cnt-confirmed">0</span></button>
+          <button class="chip" data-status="soon90" type="button">90日内截止 <span class="chip-count" id="cnt-soon90">0</span></button>
+          <button class="chip chip-recommended" data-status="recommended" type="button">重点推荐 <span class="chip-count" id="cnt-recommended">0</span></button>
           <button class="chip" data-status="fav" type="button">★ 收藏 <span class="chip-count" id="cnt-fav">0</span></button>
         </div>
       </div>
@@ -131,16 +131,16 @@
     <section id="timeline-view" class="timeline-wrap hidden" aria-label="2027月度时间轴"></section>
 
     <div id="empty-state" class="empty-state hidden">
-      <p class="empty-title">当前筛选条件下没有匹配的竞赛</p>
-      <p class="empty-sub">试试放宽等级、方向筛选，或勾选显示停办赛事。</p>
+      <p class="empty-title">当前筛选条件下无匹配竞赛条目</p>
+      <p class="empty-sub">可调整认定等级、学科方向筛选条件，或勾选显示已停办赛事。</p>
       <button class="btn-primary" id="reset-filters-btn" type="button">重置全部筛选</button>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>推免累计封顶 4 分 · 每年 8 月 31 日成果截点 · 最终以学院当年通知为准</span>
-      <span>点击任意竞赛展开完整时间线、北邮报名通道与学长避坑建议</span>
+      <span>推免实践加分累计上限为 4 分 · 成果认定截止日期一般为当年 8 月 31 日 · 最终以学院当年正式通知为准</span>
+      <span>点击任一竞赛条目可查看完整日程、校内报名通道及参赛注意事项</span>
     </div>
   </footer>
 
@@ -166,27 +166,27 @@
   <div class="modal-backdrop hidden" id="rules-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="rules-modal-title">北邮推免竞赛加分规则与口径说明</h2>
+        <h2 id="rules-modal-title">北京邮电大学推免竞赛加分认定规则说明</h2>
         <button class="icon-btn" id="close-rules-btn" type="button" aria-label="关闭">✕</button>
       </div>
       <div class="modal-body">
         <div class="modal-policy-note" id="modal-policy-note"></div>
         <div class="rules-list">
           <div class="rule-row">
-            <strong>加分上限与不重复原则</strong>
-            <p>学术竞赛与科研实践累计封顶 <b>4 分</b>；同赛或同作品仅按最高奖项计一次，不重复累加。当年设特等奖的按一等奖认定（大挑国特单列 S 级 3 分除外）。</p>
+            <strong>加分上限与不重复认定原则</strong>
+            <p>学术竞赛与科研实践加分累计上限为 <b>4 分</b>；同一竞赛或同一作品仅按最高获奖等级计分一次，不重复累计。当年设立特等奖的竞赛，一般按一等奖标准认定（“挑战杯”全国大学生课外学术科技作品竞赛全国特等奖单列 S 级 3 分除外）。</p>
           </div>
           <div class="rule-row">
             <strong>团队主力折算公式</strong>
-            <p>负责人须为北邮学生，仅前 6 名主力计分：<code>总额 = 个人额度 × (1 + (x - 1) × 0.6)</code>，前 x 名均分。国创赛国金特例：按排位直认 4 / 3 / 2.5 / 2 分，不套用系数。</p>
+            <p>团队负责人须为北京邮电大学在校学生，仅前 6 名主力成员参与计分：<code>团队总额 = 个人额度 × (1 + (x - 1) × 0.6)</code>，由前 x 名主力成员平均分配。中国国际大学生创新大赛全国金奖不适用该公式，按团队排位分别认定 4、3、2.5、2 分，第 6 名以后不计分。</p>
           </div>
           <div class="rule-row">
-            <strong>校级通用 vs 学院自选</strong>
-            <p><b>S / A+ / B+</b> 全校所有本科专业通用；<b>A / B 级</b>由各学院从校发〔2021〕51号大池中自选不超过 30 项适用本院。跨院组队请切换到“跨院对比”核对双方均认可的赛事。</p>
+            <strong>校级通用目录与学院自选目录</strong>
+            <p><b>S、A+、B+ 级</b>赛事全校各本科专业通用；<b>A、B 级</b>赛事由各学院从《校发〔2021〕51号》校级备选目录中自行遴选不超过 30 项适用本院。跨学院组队时，可通过“跨院对比”视图核对两院共同认定的赛事。</p>
           </div>
           <div class="rule-row">
-            <strong>材料截点与回避要求</strong>
-            <p>认定均以正式公布结果为准，材料截点通常为推免当年 <b>8 月 31 日</b>。直系亲属指导不认定推免加分。</p>
+            <strong>认定截止时间与回避要求</strong>
+            <p>所有奖项均以主办方正式公布的结果为准，证明材料提交截止时间一般为推免当年 <b>8 月 31 日</b>。由学生直系亲属指导的项目不予认定推免加分。</p>
           </div>
         </div>
       </div>

@@ -14,12 +14,12 @@ VALID_TIERS = {"S", "A+", "A", "B+", "B"}
 VALID_STATUSES = {"confirmed", "estimated", "closed-season", "inactive"}
 VALID_DIFFICULTIES = {"低", "中", "高", "极高"}
 VALID_ROI_TAGS = {
-    "推免核心",
-    "高性价比",
-    "工程实战",
-    "硬核高门槛",
-    "入门练手",
-    "慎入/极难",
+    "核心推荐",
+    "优先推荐",
+    "工程实践",
+    "高门槛",
+    "基础入门",
+    "谨慎申报",
     "已停办",
 }
 VALID_MILESTONE_STATUSES = {"confirmed", "estimated", "past"}

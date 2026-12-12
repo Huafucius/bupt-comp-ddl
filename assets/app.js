@@ -1,21 +1,21 @@
 const TIER_RANK = { "S": 5, "A+": 4, "A": 3, "B+": 2, "B": 1 };
 const TIER_CLASS = { "S": "tier-S", "A+": "tier-Ap", "A": "tier-A", "B+": "tier-Bp", "B": "tier-B" };
 const ROI_CLASS = {
-  "推免核心": "roi-core",
-  "高性价比": "roi-good",
-  "工程实战": "roi-eng",
-  "入门练手": "roi-good",
-  "硬核高门槛": "roi-hard",
-  "慎入/极难": "roi-warn",
+  "核心推荐": "roi-core",
+  "优先推荐": "roi-good",
+  "工程实践": "roi-eng",
+  "基础入门": "roi-good",
+  "高门槛": "roi-hard",
+  "谨慎申报": "roi-warn",
   "已停办": "roi-mute"
 };
 const ROI_RANK = {
-  "推免核心": 6,
-  "高性价比": 5,
-  "工程实战": 4,
-  "入门练手": 3,
-  "硬核高门槛": 2,
-  "慎入/极难": 1,
+  "核心推荐": 6,
+  "优先推荐": 5,
+  "工程实践": 4,
+  "基础入门": 3,
+  "高门槛": 2,
+  "谨慎申报": 1,
   "已停办": 0
 };
 const AWARD_LABELS = { special: "特等", first: "一等", second: "二等", third: "三等", awarded: "获奖", selected: "入选", oPrize: "O奖" };
@@ -23,7 +23,7 @@ const TIMELINE_MONTHS = [
   "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05",
   "2027-06", "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12"
 ];
-const STATUS_LABELS = { confirmed: "已官宣", soon90: "90天内", recommended: "高推免价值", fav: "已收藏" };
+const STATUS_LABELS = { confirmed: "已公布日期", soon90: "90日内截止", recommended: "重点推荐", fav: "已收藏" };
 const DIFF_LABELS = { both: "两院共有", "scs-only": "仅计算机院", "scss-only": "仅网安院" };
 
 const state = {
@@ -211,15 +211,15 @@ function catLabel(id) {
 
 function getShortTeam(comp) {
   if (comp.teamType === "individual") return "个人";
-  const m = comp.teamSize.match(/(\d+(?:-\d+)?人|<=?\d+人)/);
-  if (m) return m[1];
-  const m2 = comp.teamSize.match(/(?:不超过|最多|至多)(\d+)人/);
-  if (m2) return `<=${m2[1]}人`;
+  const m = comp.teamSize.match(/(\d+(?:[-至]\d+)?)[人名]/);
+  if (m) return `${m[1]}人`;
+  const m2 = comp.teamSize.match(/(?:<=?|不超过|最多|至多)(\d+)人/);
+  if (m2) return `不超过${m2[1]}人`;
   return "团队";
 }
 
 function isRecommendedComp(comp) {
-  return comp.roiTag === "推免核心" || comp.roiTag === "高性价比";
+  return comp.roiTag === "核心推荐" || comp.roiTag === "优先推荐";
 }
 
 function getFilteredList() {
@@ -600,7 +600,7 @@ function openDrawer(compId, triggerEl = null) {
   const pitfallsHtml = Array.isArray(comp.pitfalls) && comp.pitfalls.length
     ? `
       <div class="pitfall-box">
-        <div class="pitfall-box-title">避坑提醒</div>
+        <div class="pitfall-box-title">注意事项</div>
         <ul class="pitfall-list">${comp.pitfalls.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       </div>
     `
@@ -609,7 +609,7 @@ function openDrawer(compId, triggerEl = null) {
   const mentorHtml = comp.mentorAdvice
     ? `
       <div class="mentor-box">
-        <div class="mentor-box-title">学长实战建议</div>
+        <div class="mentor-box-title">参赛建议</div>
         <p>${esc(comp.mentorAdvice)}</p>
       </div>
     `
@@ -658,15 +658,15 @@ function openDrawer(compId, triggerEl = null) {
 
     <div>
       <div class="drawer-section-head">
-        <h3 class="drawer-section-title">2027 赛季节奏</h3>
+        <h3 class="drawer-section-title">2027 赛季日程安排</h3>
       </div>
       ${renderMilestones(comp)}
     </div>
 
     <div class="kv-list">
-      <div class="kv-item"><strong>北邮报名与选拔通道</strong>${esc(comp.buptChannel)}</div>
-      <div class="kv-item"><strong>作品与考核形式</strong>${esc(comp.deliverable)}</div>
-      <div class="kv-item"><strong>上届赛程参考</strong>${esc(comp.prevSchedule)}</div>
+      <div class="kv-item"><strong>校内报名与选拔通道</strong>${esc(comp.buptChannel)}</div>
+      <div class="kv-item"><strong>提交材料与考核形式</strong>${esc(comp.deliverable)}</div>
+      <div class="kv-item"><strong>往届赛程参考</strong>${esc(comp.prevSchedule)}</div>
     </div>
 
     ${comp.notes ? `<div class="drawer-note">${esc(comp.notes)}</div>` : ""}
@@ -733,7 +733,7 @@ function stepDrawer(delta) {
 function openRulesModal() {
   const noteEl = document.getElementById("modal-policy-note");
   if (state.policyId === "compare") {
-    noteEl.innerHTML = "<strong>当前口径：跨院对比（计算机学院 2026 vs 网安学院现行）</strong><br/>跨院组队请优先选“两院共有”赛事，避免同赛仅一方加分。";
+    noteEl.innerHTML = "<strong>当前口径：跨院对比（计算机学院 2026 推免标准与网络空间安全学院现行标准）</strong><br/>跨学院组队建议优先选择两院共同认定的赛事，以免出现单一学院不予认定的情况。";
   } else {
     const p = state.policies[state.policyId];
     noteEl.innerHTML = `<strong>当前口径：${esc(p.fullName)}</strong><br/>${esc(p.sourceNote)}`;
